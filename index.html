@@ -92,13 +92,13 @@
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen">
 
     <!-- Top Official Affiliation Strip -->
-    <div class="bg-athleticNavy text-slate-200 text-xs py-2 px-4 border-b border-saffron-500/40">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-saffron-500 animate-pulse"></span>
-                <span>Regd. No. <strong>S/M/2340 of 2017</strong> • Affiliated to <strong>West Bengal Athletic Association (WBAA)</strong></span>
+    <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 sm:py-2 px-3 sm:px-4 border-b border-saffron-500/40">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-0.5 sm:gap-1 text-center sm:text-left">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <span class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-saffron-500 animate-pulse flex-shrink-0"></span>
+                <span>Regd. No. <strong>S/M/2340 of 2017</strong> <span class="hidden sm:inline">• Affiliated to <strong>West Bengal Athletic Association (WBAA)</strong></span></span>
             </div>
-            <div class="flex items-center gap-4 text-slate-300">
+            <div class="hidden sm:flex items-center gap-4 text-slate-300">
                 <span><i class="fa-solid fa-location-dot text-saffron-400 mr-1"></i>Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</span>
                 <span class="hidden md:inline">|</span>
                 <span class="hidden md:inline"><i class="fa-solid fa-phone text-saffron-400 mr-1"></i>9434228808 / 7001443522</span>
@@ -109,21 +109,24 @@
     <!-- Main Official Banner & Navigation Header -->
     <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200">
         <!-- Organization Identity Banner -->
-        <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-3 px-4">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <div class="flex items-center gap-4 sm:gap-5">
+        <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2 sm:py-3 px-3 sm:px-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
+                <div class="flex items-center gap-2.5 sm:gap-5 min-w-0">
                     <!-- Unchanged Official DSGA Logo -->
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full shadow-xl flex-shrink-0 overflow-hidden bg-white">
+                    <div class="w-12 h-12 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full shadow-lg sm:shadow-xl flex-shrink-0 overflow-hidden bg-white">
                         <img src="DSGA logo.jpeg" alt="Alipurduar District Sports & Games Association Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
                     </div>
-                    <div>
-                        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-100">Regd. No. S/M/2340 of 2017 • Official Athletics Portal</p>
-                        <h1 class="font-display text-base sm:text-xl md:text-2xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
+                    <div class="min-w-0">
+                        <p class="hidden sm:block text-xs font-bold uppercase tracking-widest text-amber-100">Regd. No. S/M/2340 of 2017 • Official Athletics Portal</p>
+                        <h1 class="font-display text-xs sm:text-xl md:text-2xl font-extrabold tracking-tight leading-snug sm:leading-tight drop-shadow-sm">
                             ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
                         </h1>
-                        <div class="flex flex-wrap items-center gap-2 mt-1">
-                            <span class="bg-athleticNavy/95 text-amber-300 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full tracking-wide uppercase">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">
+                            <span class="bg-athleticNavy/95 text-amber-300 text-[9px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 rounded-full tracking-wide uppercase">
                                 Athletics Wing
+                            </span>
+                            <span class="text-[10px] sm:text-xs text-white/95 sm:hidden font-medium truncate">
+                                • 12th Chairman Cup 2027
                             </span>
                             <span class="text-xs text-white/95 hidden sm:inline font-medium">
                                 • Alipurduar District 12th Chairman Cup Inter Club Athletic Meet 2027
@@ -133,8 +136,8 @@
                 </div>
 
                 <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-3 rounded-xl bg-white/15 hover:bg-white/25 text-white transition focus:outline-none focus:ring-2 focus:ring-white">
-                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 sm:p-3 rounded-xl bg-white/15 hover:bg-white/25 text-white transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-white">
+                    <i class="fa-solid fa-bars text-base sm:text-xl" id="mobile-menu-icon"></i>
                 </button>
             </div>
         </div>
