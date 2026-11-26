@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -27,15 +27,14 @@
                             100: '#FFE0B2',
                             200: '#FFCC80',
                             300: '#FFB74D',
-                            400: '#FF9933', // Warm Amber / Indian Saffron
-                            500: '#FF671F', // Deep Vibrant Saffron
-                            600: '#E65100', // Burnt Saffron
+                            400: '#FF9933',
+                            500: '#FF671F',
+                            600: '#E65100',
                             700: '#BF360C',
                             800: '#9A3412',
                             900: '#7C2D12',
                         },
                         athleticNavy: '#1E293B',
-                        athleticGold: '#D97706',
                     }
                 }
             }
@@ -92,610 +91,326 @@
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen">
 
     <!-- Top Official Affiliation Strip -->
-    <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 sm:py-2 px-3 sm:px-4 border-b border-saffron-500/40">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-0.5 sm:gap-1 text-center sm:text-left">
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <span class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-saffron-500 animate-pulse flex-shrink-0"></span>
-                <span>Regd. No. <strong>S/M/2340 of 2017</strong> <span class="hidden sm:inline">• Affiliated to <strong>West Bengal Athletic Association (WBAA)</strong></span></span>
+    <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-0.5 text-center sm:text-left">
+            <div class="flex items-center gap-1.5">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-saffron-500 animate-pulse"></span>
+                <span>Regd. No. <strong>S/M/2340 of 2017</strong> <span class="hidden sm:inline">• Affiliated to <strong>WBAA</strong></span></span>
             </div>
-            <div class="hidden sm:flex items-center gap-4 text-slate-300">
-                <span><i class="fa-solid fa-location-dot text-saffron-400 mr-1"></i>Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</span>
-                <span class="hidden md:inline">|</span>
-                <span class="hidden md:inline"><i class="fa-solid fa-phone text-saffron-400 mr-1"></i>9434228808 / 7001443522</span>
+            <div class="hidden sm:flex items-center gap-3 text-slate-300">
+                <span><i class="fa-solid fa-location-dot text-saffron-400 mr-1"></i>DSGA Office, Indoor Stadium, Alipurduar Court, Pin-736122</span>
+                <span>|</span>
+                <span><i class="fa-solid fa-phone text-saffron-400 mr-1"></i>9434228808 / 7001443522</span>
             </div>
         </div>
     </div>
 
-    <!-- Main Official Banner & Navigation Header -->
+    <!-- Header & Navigation -->
     <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200">
-        <!-- Organization Identity Banner -->
-        <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2 sm:py-3 px-3 sm:px-4">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
-                <div class="flex items-center gap-2.5 sm:gap-5 min-w-0">
+        <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2 px-3 sm:px-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
                     <!-- Unchanged Official DSGA Logo -->
-                    <div class="w-12 h-12 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full shadow-lg sm:shadow-xl flex-shrink-0 overflow-hidden bg-white">
+                    <div class="w-11 h-11 sm:w-20 sm:h-20 rounded-full shadow-md flex-shrink-0 overflow-hidden bg-white">
                         <img src="DSGA logo.jpeg" alt="Alipurduar District Sports & Games Association Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
                     </div>
                     <div class="min-w-0">
-                        <p class="hidden sm:block text-xs font-bold uppercase tracking-widest text-amber-100">Regd. No. S/M/2340 of 2017 • Official Athletics Portal</p>
-                        <h1 class="font-display text-xs sm:text-xl md:text-2xl font-extrabold tracking-tight leading-snug sm:leading-tight drop-shadow-sm">
+                        <h1 class="font-display text-xs sm:text-lg md:text-xl font-extrabold tracking-tight leading-snug drop-shadow-sm truncate">
                             ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
                         </h1>
-                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">
-                            <span class="bg-athleticNavy/95 text-amber-300 text-[9px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 rounded-full tracking-wide uppercase">
-                                Athletics Wing
-                            </span>
-                            <span class="text-[10px] sm:text-xs text-white/95 sm:hidden font-medium truncate">
-                                • 12th Chairman Cup 2027
-                            </span>
-                            <span class="text-xs text-white/95 hidden sm:inline font-medium">
-                                • Alipurduar District 12th Chairman Cup Inter Club Athletic Meet 2027
-                            </span>
-                        </div>
+                        <p class="text-[10px] sm:text-xs text-white/95 font-medium truncate">
+                            Athletics Wing • 12th Chairman Cup Inter Club Athletic Meet 2027 (26–28 Dec 2026)
+                        </p>
                     </div>
                 </div>
 
-                <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 sm:p-3 rounded-xl bg-white/15 hover:bg-white/25 text-white transition flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-white">
-                    <i class="fa-solid fa-bars text-base sm:text-xl" id="mobile-menu-icon"></i>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition flex-shrink-0">
+                    <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
                 </button>
             </div>
         </div>
 
-        <!-- TOP MENU BAR (Home, Results Dropdown [2026-2022], Notice, Find Registration Number -> registraion.html) -->
+        <!-- Top Menu Bar: Home, Results (2026-2022 Sub-Menus), Official Circular, Find Registration No. -->
         <nav class="bg-white border-t border-saffron-100" aria-label="Main Navigation">
-            <div class="max-w-7xl mx-auto px-4">
-                <!-- Desktop Top Menu Bar -->
-                <div class="hidden lg:flex items-center justify-between py-2">
-                    <div class="flex items-center gap-2">
-                        <a href="#home" data-nav="home" class="nav-link active-nav px-4 py-2 rounded-xl font-bold text-sm transition flex items-center gap-2 bg-saffron-50 text-saffron-600 border border-saffron-200">
+            <div class="max-w-7xl mx-auto px-3 sm:px-4">
+                <div class="hidden lg:flex items-center justify-between py-1.5">
+                    <div class="flex items-center gap-1.5">
+                        <a href="#home" data-nav="home" class="nav-link px-3.5 py-1.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-house"></i>
                             <span>Home</span>
                         </a>
 
-                        <!-- Results Year Dropdown Menu -->
+                        <!-- Results Dropdown with All Year Sub-Menus -->
                         <div class="relative" id="results-dropdown-wrapper">
                             <button type="button" id="results-dropdown-btn" aria-expanded="false" aria-haspopup="true"
-                                class="px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2 border border-transparent hover:border-saffron-200">
+                                class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5 border border-transparent hover:border-saffron-200">
                                 <i class="fa-solid fa-trophy text-saffron-500"></i>
                                 <span>Results</span>
                                 <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" id="results-dropdown-chevron"></i>
                             </button>
 
-                            <div id="results-dropdown-menu" class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-white shadow-2xl border border-saffron-200 py-2 z-50">
-                                <div class="px-4 py-1.5 border-b border-slate-100">
-                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-saffron-600">Select Championship Year</p>
-                                </div>
-                                <a href="result2026.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">
-                                    <span class="flex items-center gap-2.5">
-                                        <i class="fa-solid fa-trophy text-saffron-500 w-4 text-center"></i>
-                                        <span>2026 Results</span>
-                                    </span>
+                            <div id="results-dropdown-menu" class="hidden absolute left-0 mt-1.5 w-56 rounded-2xl bg-white shadow-2xl border border-saffron-200 py-1.5 z-50">
+                                <a href="result2026.html" class="flex items-center justify-between px-4 py-2 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
+                                    <span>2026 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
                                 </a>
-                                <a href="result2025.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">
-                                    <span class="flex items-center gap-2.5">
-                                        <i class="fa-solid fa-medal text-amber-500 w-4 text-center"></i>
-                                        <span>2025 Results</span>
-                                    </span>
+                                <a href="result2025.html" class="flex items-center justify-between px-4 py-2 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
+                                    <span>2025 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
                                 </a>
-                                <a href="result2024.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">
-                                    <span class="flex items-center gap-2.5">
-                                        <i class="fa-solid fa-medal text-amber-500 w-4 text-center"></i>
-                                        <span>2024 Results</span>
-                                    </span>
+                                <a href="result2024.html" class="flex items-center justify-between px-4 py-2 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
+                                    <span>2024 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
                                 </a>
-                                <a href="result2023.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">
-                                    <span class="flex items-center gap-2.5">
-                                        <i class="fa-solid fa-medal text-amber-500 w-4 text-center"></i>
-                                        <span>2023 Results</span>
-                                    </span>
+                                <a href="result2023.html" class="flex items-center justify-between px-4 py-2 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
+                                    <span>2023 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
                                 </a>
-                                <a href="result2022.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">
-                                    <span class="flex items-center gap-2.5">
-                                        <i class="fa-solid fa-medal text-amber-500 w-4 text-center"></i>
-                                        <span>2022 Results</span>
-                                    </span>
+                                <a href="result2022.html" class="flex items-center justify-between px-4 py-2 text-sm font-bold text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
+                                    <span>2022 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
                                 </a>
                             </div>
                         </div>
 
-                        <a href="#notice" data-nav="notice" class="nav-link px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2">
+                        <a href="#notice" data-nav="notice" class="nav-link px-3.5 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-bullhorn text-saffron-500"></i>
-                            <span>Notice</span>
-                            <span class="bg-saffron-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">UPCOMING</span>
+                            <span>Official Circular</span>
                         </a>
-                        <a href="registraion.html" class="px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2 border border-transparent hover:border-saffron-200">
+
+                        <a href="registraion.html" class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-id-card text-saffron-500"></i>
-                            <span>Find Registration Number</span>
+                            <span>Find Registration No.</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-saffron-500"></i>
                         </a>
                     </div>
 
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold text-saffron-800 bg-saffron-50 border border-saffron-200 px-3 py-1.5 rounded-lg">
-                            <i class="fa-solid fa-calendar-days text-saffron-500 mr-1.5"></i>26–28 Dec 2026 • Alipurduar High School Playground
-                        </span>
-                    </div>
+                    <span class="text-xs font-semibold text-saffron-800 bg-saffron-50 border border-saffron-200 px-3 py-1 rounded-lg">
+                        <i class="fa-solid fa-calendar-days text-saffron-500 mr-1"></i>26–28 Dec 2026 • Alipurduar High School (HS) Playground
+                    </span>
                 </div>
 
-                <!-- Mobile Collapsible Top Menu -->
-                <div id="mobile-menu" class="hidden lg:hidden py-3 space-y-2 border-t border-slate-100">
-                    <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600">
-                        <i class="fa-solid fa-house w-6"></i> Home
+                <!-- Mobile Collapsible Menu -->
+                <div id="mobile-menu" class="hidden lg:hidden py-2 space-y-1.5 border-t border-slate-100">
+                    <a href="#home" class="mobile-nav-link block px-3.5 py-2 rounded-xl font-bold text-xs bg-saffron-50 text-saffron-600">
+                        <i class="fa-solid fa-house w-5"></i> Home
                     </a>
-                    <div class="rounded-2xl bg-saffron-50/70 border border-saffron-200 p-2.5 space-y-1.5">
-                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-saffron-800 px-2 flex items-center justify-between">
-                            <span><i class="fa-solid fa-trophy text-saffron-600 mr-1.5"></i>Results (Select Year)</span>
-                            <span class="text-[10px] text-slate-500 font-semibold">2022 – 2026</span>
-                        </p>
-                        <div class="grid grid-cols-5 gap-1.5">
-                            <a href="result2026.html" class="text-center py-2.5 rounded-xl font-bold text-xs bg-white text-saffron-800 border border-saffron-200">2026</a>
-                            <a href="result2025.html" class="text-center py-2.5 rounded-xl font-bold text-xs bg-white text-saffron-800 border border-saffron-200">2025</a>
-                            <a href="result2024.html" class="text-center py-2.5 rounded-xl font-bold text-xs bg-white text-saffron-800 border border-saffron-200">2024</a>
-                            <a href="result2023.html" class="text-center py-2.5 rounded-xl font-bold text-xs bg-white text-saffron-800 border border-saffron-200">2023</a>
-                            <a href="result2022.html" class="text-center py-2.5 rounded-xl font-bold text-xs bg-white text-saffron-800 border border-saffron-200">2022</a>
+
+                    <div class="rounded-xl border border-saffron-200 overflow-hidden">
+                        <button type="button" id="mobile-results-toggle" aria-expanded="false"
+                            class="w-full flex items-center justify-between px-3.5 py-2 font-bold text-xs text-slate-800 bg-saffron-50/60">
+                            <span><i class="fa-solid fa-trophy text-saffron-500 w-5"></i> Results</span>
+                            <i class="fa-solid fa-chevron-down text-[11px] text-saffron-600 transition-transform duration-200" id="mobile-results-chevron"></i>
+                        </button>
+                        <div id="mobile-results-submenu" class="hidden bg-white divide-y divide-slate-100 border-t border-saffron-100">
+                            <a href="result2026.html" class="block px-5 py-2 text-xs font-bold text-slate-700 hover:bg-saffron-50">2026 Results</a>
+                            <a href="result2025.html" class="block px-5 py-2 text-xs font-bold text-slate-700 hover:bg-saffron-50">2025 Results</a>
+                            <a href="result2024.html" class="block px-5 py-2 text-xs font-bold text-slate-700 hover:bg-saffron-50">2024 Results</a>
+                            <a href="result2023.html" class="block px-5 py-2 text-xs font-bold text-slate-700 hover:bg-saffron-50">2023 Results</a>
+                            <a href="result2022.html" class="block px-5 py-2 text-xs font-bold text-slate-700 hover:bg-saffron-50">2022 Results</a>
                         </div>
                     </div>
-                    <a href="#notice" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
-                        <span><i class="fa-solid fa-bullhorn text-saffron-500 w-6"></i> Notice</span>
-                        <span class="bg-saffron-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">UPCOMING</span>
+
+                    <a href="#notice" class="mobile-nav-link block px-3.5 py-2 rounded-xl font-bold text-xs text-slate-700 hover:bg-saffron-50">
+                        <i class="fa-solid fa-bullhorn text-saffron-500 w-5"></i> Official Circular
                     </a>
-                    <a href="registraion.html" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600">
-                        <span><i class="fa-solid fa-id-card text-saffron-500 w-6"></i> Find Registration Number</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-500"></i>
+                    <a href="registraion.html" class="mobile-nav-link flex items-center justify-between px-3.5 py-2 rounded-xl font-bold text-xs text-slate-700 hover:bg-saffron-50">
+                        <span><i class="fa-solid fa-id-card text-saffron-500 w-5"></i> Find Registration No.</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-saffron-500"></i>
                     </a>
                 </div>
             </div>
         </nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow">
+    <!-- Main Compressed Content -->
+    <main id="home" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-6">
 
-        <!-- HERO SECTION -->
-        <section id="home" class="relative overflow-hidden bg-gradient-to-br from-saffron-50 via-white to-amber-50 border-b border-saffron-200/80">
-            <!-- Decorative Saffron Track Lines -->
-            <div class="absolute inset-0 pointer-events-none opacity-25 overflow-hidden">
-                <svg class="w-full h-full" viewBox="0 0 1200 500" fill="none" preserveAspectRatio="none">
-                    <path d="M-100 450 Q 400 100 1300 320" stroke="#FF6B00" stroke-width="6" fill="none"/>
-                    <path d="M-100 475 Q 400 125 1300 345" stroke="#FF9933" stroke-width="4" fill="none"/>
-                    <path d="M-100 500 Q 400 150 1300 370" stroke="#FDBA74" stroke-width="3" fill="none"/>
-                </svg>
+        <!-- Compact Quick-Action Bar -->
+        <section class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex-shrink-0 bg-white shadow-sm">
+                    <img src="DSGA logo.jpeg" alt="DSGA Emblem" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+                </div>
+                <div>
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-saffron-600">Regd. No. S/M/2340 of 2017 • Alipurduar District</p>
+                    <p class="font-display text-sm sm:text-base font-extrabold text-slate-900">12th Chairman Cup Inter Club Athletic Meet 2027 • 26–28 Dec 2026</p>
+                    <p class="text-xs text-slate-600 font-medium">Alipurduar High School (HS) Playground, Alipurduar • Reporting: 10:00 AM</p>
+                </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 py-10 sm:py-14 lg:py-16 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left Hero Content -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex flex-wrap items-center gap-2 bg-saffron-100 border border-saffron-300 text-saffron-900 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm">
-                            <i class="fa-solid fa-medal text-saffron-600"></i>
-                            <span>Alipurduar District 12th Chairman Cup Inter Club Athletic Meet 2027</span>
-                        </div>
-
-                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
-                            Empowering Track &amp; Field Excellence Across <span class="text-transparent bg-clip-text bg-gradient-to-r from-saffron-600 to-amber-500">Alipurduar District</span>
-                        </h2>
-
-                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                            Official circular and registration portal of the <strong>Alipurduar District Sports &amp; Games Association (DSGA)</strong>. The <strong>12th Chairman Cup Inter Club Athletic Meet</strong> will be held on <strong>26th, 27th &amp; 28th December 2026</strong> at <strong>Alipurduar High School (HS) Playground, Alipurduar</strong>.
-                        </p>
-
-                        <!-- Primary Quick-Jump Action Buttons -->
-                        <div class="flex flex-wrap gap-2.5 pt-2">
-                            <a href="#notice" class="inline-flex items-center gap-2 bg-gradient-to-r from-saffron-500 to-saffron-600 hover:from-saffron-600 hover:to-saffron-700 text-white font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-saffron-500/30 transition transform hover:-translate-y-0.5">
-                                <i class="fa-solid fa-file-lines"></i>
-                                <span>Official Circular &amp; Rules</span>
-                            </a>
-                            <a href="registraion.html" class="inline-flex items-center gap-2 bg-athleticNavy hover:bg-slate-800 text-white font-bold px-5 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-                                <i class="fa-solid fa-id-card text-saffron-400"></i>
-                                <span>Find Registration No.</span>
-                            </a>
-                            <a href="result2026.html" class="inline-flex items-center gap-2 bg-white hover:bg-saffron-50 text-saffron-700 border-2 border-saffron-300 font-bold px-5 py-3 rounded-xl transition">
-                                <i class="fa-solid fa-trophy"></i>
-                                <span>2026 Results</span>
-                            </a>
-                        </div>
-
-                        <!-- Multi-Year Result Portal Quick Links (2026 - 2022) -->
-                        <div class="pt-2">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                                <i class="fa-solid fa-clock-rotate-left text-saffron-600 mr-1"></i>Official Championship Results by Year:
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <a href="result2026.html" class="px-3.5 py-2 rounded-xl bg-white hover:bg-saffron-50 text-saffron-800 border border-saffron-300 font-bold text-xs sm:text-sm transition">2026 Results</a>
-                                <a href="result2025.html" class="px-3.5 py-2 rounded-xl bg-white hover:bg-saffron-50 text-saffron-800 border border-saffron-300 font-bold text-xs sm:text-sm transition">2025 Results</a>
-                                <a href="result2024.html" class="px-3.5 py-2 rounded-xl bg-white hover:bg-saffron-50 text-saffron-800 border border-saffron-300 font-bold text-xs sm:text-sm transition">2024 Results</a>
-                                <a href="result2023.html" class="px-3.5 py-2 rounded-xl bg-white hover:bg-saffron-50 text-saffron-800 border border-saffron-300 font-bold text-xs sm:text-sm transition">2023 Results</a>
-                                <a href="result2022.html" class="px-3.5 py-2 rounded-xl bg-white hover:bg-saffron-50 text-saffron-800 border border-saffron-300 font-bold text-xs sm:text-sm transition">2022 Results</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Quick Service Cards & Upcoming Championship Highlights -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-white rounded-3xl p-6 shadow-xl shadow-saffron-900/5 border border-saffron-200 space-y-5">
-                            <div class="flex items-center justify-between border-b border-slate-100 pb-4 gap-3">
-                                <div>
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-saffron-600">Official Meet Circular</span>
-                                    <h3 class="font-display text-lg font-extrabold text-slate-900">12th Chairman Cup Inter Club Athletic Meet 2027</h3>
-                                </div>
-                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full shadow-md flex-shrink-0 overflow-hidden bg-white">
-                                    <img src="DSGA logo.jpeg" alt="DSGA Alipurduar Emblem" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                                <div class="bg-saffron-50/70 p-3.5 rounded-2xl border border-saffron-100">
-                                    <p class="text-xs text-slate-500 font-medium"><i class="fa-regular fa-calendar text-saffron-600 mr-1"></i>Meet Dates &amp; Reporting</p>
-                                    <p class="font-bold text-slate-800 mt-0.5">26th, 27th &amp; 28th Dec 2026 (10:00 AM)</p>
-                                </div>
-                                <div class="bg-saffron-50/70 p-3.5 rounded-2xl border border-saffron-100">
-                                    <p class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-location-dot text-saffron-600 mr-1"></i>Playground Venue</p>
-                                    <p class="font-bold text-slate-800 mt-0.5">Alipurduar High School (HS) Playground, Alipurduar</p>
-                                </div>
-                                <div class="bg-amber-50/80 p-3.5 rounded-2xl border border-amber-200 sm:col-span-2">
-                                    <p class="text-xs text-amber-800 font-bold"><i class="fa-solid fa-clipboard-check text-saffron-600 mr-1"></i>Registration &amp; Athlete Entry Dates</p>
-                                    <p class="font-bold text-slate-800 text-xs sm:text-sm mt-0.5">22nd &amp; 23rd December 2026 (12:00 Noon to 4:00 PM) at DSGA Office, Alipurduar Indoor Stadium, Alipurduar Court</p>
-                                </div>
-                            </div>
-
-                            <!-- Quick Access Mini Cards -->
-                            <div class="space-y-2.5 pt-1">
-                                <a href="#notice" class="group flex items-center justify-between p-3 rounded-xl bg-saffron-50 hover:bg-saffron-500 hover:text-white transition border border-saffron-200">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-9 h-9 rounded-lg bg-saffron-500 text-white group-hover:bg-white/20 flex items-center justify-center font-bold">
-                                            <i class="fa-solid fa-file-signature"></i>
-                                        </span>
-                                        <div>
-                                            <p class="font-bold text-sm">Events, Age Cut-Offs &amp; Terms</p>
-                                            <p class="text-xs text-slate-600 group-hover:text-saffron-100">Men, Women, U-20, U-18, U-16 &amp; U-14 rules</p>
-                                        </div>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right text-sm text-saffron-600 group-hover:text-white"></i>
-                                </a>
-
-                                <a href="registraion.html" class="group flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-athleticNavy hover:text-white transition border border-slate-200/70">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 group-hover:bg-saffron-500 group-hover:text-white flex items-center justify-center font-bold">
-                                            <i class="fa-solid fa-fingerprint"></i>
-                                        </span>
-                                        <div>
-                                            <p class="font-bold text-sm">Check Existing DSGA Registration No.</p>
-                                            <p class="text-xs text-slate-500 group-hover:text-slate-300">Required on entry form for returning athletes up to 2026</p>
-                                        </div>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-sm text-saffron-600 group-hover:text-saffron-400"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="registraion.html" class="inline-flex items-center gap-1.5 bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                    <i class="fa-solid fa-id-card text-saffron-400"></i>
+                    <span>Find Registration No.</span>
+                </a>
+                <a href="result2026.html" class="inline-flex items-center gap-1.5 bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>2026 Results</span>
+                </a>
             </div>
         </section>
 
         <!-- OFFICIAL CIRCULAR & UPCOMING COMPETITION ANNOUNCEMENT SECTION -->
-        <section id="notice" class="py-12 sm:py-16 bg-gradient-to-b from-saffron-50/60 to-slate-50 border-b border-slate-200 scroll-mt-24">
-            <div class="max-w-7xl mx-auto px-4 space-y-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-saffron-600 font-bold text-xs uppercase tracking-wider mb-1">
-                            <i class="fa-solid fa-bullhorn"></i> Official Circular &amp; Announcement
-                        </div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
-                            Alipurduar District 12th Chairman Cup Inter Club Athletic Meet 2027
-                        </h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-1">
-                            Under the Auspices of Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)
-                        </p>
+        <section id="notice" class="space-y-4 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-saffron-600 font-extrabold text-xs uppercase tracking-wider">
+                        <i class="fa-solid fa-bullhorn"></i> Official Circular &amp; Announcement
+                    </span>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                        12th Chairman Cup Inter Club Athletic Meet, 2026 / 2027
+                    </h2>
+                </div>
+                <span class="text-xs font-bold text-slate-500">Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</span>
+            </div>
+
+            <article class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-saffron-300 shadow-sm space-y-5">
+                <!-- Schedule & Entry Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-2xl bg-saffron-50/80 border border-saffron-200">
+                        <p class="text-[11px] font-extrabold uppercase text-saffron-700">Competition Dates</p>
+                        <p class="font-extrabold text-slate-900 mt-0.5">26th, 27th &amp; 28th December 2026</p>
+                        <p class="text-xs text-slate-600 font-semibold">Reporting Time: 10:00 AM</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-saffron-50/80 border border-saffron-200">
+                        <p class="text-[11px] font-extrabold uppercase text-saffron-700">Venue</p>
+                        <p class="font-extrabold text-slate-900 mt-0.5">Alipurduar High School (HS) Playground, Alipurduar</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <p class="text-[11px] font-extrabold uppercase text-amber-800">Registration &amp; Entry</p>
+                        <p class="font-extrabold text-slate-900 mt-0.5">22nd &amp; 23rd December 2026</p>
+                        <p class="text-xs text-slate-700 font-semibold">12:00 Noon – 4:00 PM at DSGA Office, Alipurduar Indoor Stadium, Alipurduar Court</p>
                     </div>
                 </div>
 
-                <!-- COMPLETE OFFICIAL CIRCULAR CARD -->
-                <article class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-saffron-300 shadow-lg space-y-7">
-                    <!-- Circular Header Banner -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden flex-shrink-0 shadow bg-white">
-                                <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
-                            </div>
-                            <div>
-                                <p class="text-xs font-extrabold uppercase tracking-wider text-saffron-600">To: The Secretary / President, All Affiliated Clubs &amp; Units</p>
-                                <h3 class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
-                                    12th Chairman Cup Inter Club Athletic Meet, 2026 / 2027
-                                </h3>
-                                <p class="text-xs text-slate-500 font-semibold">Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</p>
-                            </div>
-                        </div>
+                <!-- Assistance Contacts -->
+                <div class="bg-slate-900 text-white rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-extrabold text-saffron-300 uppercase"><i class="fa-solid fa-headset mr-1.5"></i>Assistance:</span>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+                        <span>Sri Parag Bhowmick: <a href="tel:7001443522" class="text-amber-300 hover:underline">7001443522</a></span>
+                        <span>Sri Anil Chandra Talukdar: <a href="tel:9735435221" class="text-amber-300 hover:underline">9735435221</a></span>
+                        <span>Sri Kinkar Biswas: <a href="tel:8927126640" class="text-amber-300 hover:underline">8927126640</a></span>
+                    </div>
+                </div>
+
+                <!-- Compressed Groups, DOB & Events Table -->
+                <div class="overflow-x-auto rounded-2xl border border-saffron-200">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-athleticNavy text-white uppercase tracking-wider text-[11px]">
+                                <th class="py-2.5 px-3.5 font-bold whitespace-nowrap">Group</th>
+                                <th class="py-2.5 px-3.5 font-bold whitespace-nowrap">Date of Birth</th>
+                                <th class="py-2.5 px-3.5 font-bold">Events</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="hover:bg-saffron-50/50">
+                                <td class="py-2.5 px-3.5 font-extrabold text-slate-900 whitespace-nowrap">Men &amp; Women</td>
+                                <td class="py-2.5 px-3.5 font-bold text-saffron-700 whitespace-nowrap">On or before 31-12-2007</td>
+                                <td class="py-2.5 px-3.5 text-slate-700">100M, 200M, 400M, 800M, 1500M, 5000M, Shot Put, Discus, Javelin, High Jump, Long Jump, Triple Jump</td>
+                            </tr>
+                            <tr class="hover:bg-saffron-50/50">
+                                <td class="py-2.5 px-3.5 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (20 Years)</td>
+                                <td class="py-2.5 px-3.5 font-bold text-saffron-700 whitespace-nowrap">01-01-2008 to 31-12-2009</td>
+                                <td class="py-2.5 px-3.5 text-slate-700">100M, 200M, 400M, 800M, 1500M, 5000M, Shot Put, Discus, Javelin, High Jump, Long Jump, Triple Jump</td>
+                            </tr>
+                            <tr class="hover:bg-saffron-50/50">
+                                <td class="py-2.5 px-3.5 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (18 Years)</td>
+                                <td class="py-2.5 px-3.5 font-bold text-saffron-700 whitespace-nowrap">01-01-2010 to 31-12-2011</td>
+                                <td class="py-2.5 px-3.5 text-slate-700">100M, 200M, 400M, 1000M, Shot Put, Discus, Javelin, High Jump, Long Jump</td>
+                            </tr>
+                            <tr class="hover:bg-saffron-50/50">
+                                <td class="py-2.5 px-3.5 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (16 Years)</td>
+                                <td class="py-2.5 px-3.5 font-bold text-saffron-700 whitespace-nowrap">01-01-2012 to 31-12-2013</td>
+                                <td class="py-2.5 px-3.5 text-slate-700">60M, 600M, 1000M Race Walking, High Jump (Scissors), Long Jump (5M run-up), Standing Shot Put (4 kg Boys, 3 kg Girls), Javelin Throw (10M run-up; Wt.: Boys - 600g, Girls - 500g)</td>
+                            </tr>
+                            <tr class="hover:bg-saffron-50/50">
+                                <td class="py-2.5 px-3.5 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (14 Years)</td>
+                                <td class="py-2.5 px-3.5 font-bold text-saffron-700 whitespace-nowrap">01-01-2014 to 31-12-2015</td>
+                                <td class="py-2.5 px-3.5 text-slate-700 space-y-0.5">
+                                    <p><strong>1) Triathlon-A:</strong> 60M, Long Jump (5M run-up), High Jump | <strong>Triathlon-B:</strong> 60M, Long Jump (5M run-up), Shot back throw (1 kg) | <strong>Triathlon-C:</strong> 60M, Long Jump (5M run-up), 600M</p>
+                                    <p><strong>2) Kids' Javelin</strong></p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Compressed Terms & Age Proof Rules -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-800">
+                    <div class="bg-saffron-50/60 rounded-2xl p-4 border border-saffron-200 space-y-2">
+                        <h3 class="font-display text-sm font-extrabold text-slate-900 border-b border-saffron-200 pb-1.5">Terms &amp; Conditions</h3>
+                        <ul class="space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li>প্রত্যেক প্রতিযোগী/প্রতিযোগিনীর ইভেন্ট চলাকালীন খেলার জুতো (Shoe) পরিধান করা বাধ্যতামূলক।</li>
+                            <li>১৮ বছর গ্রুপের প্রতিযোগীরা 400 মি, 1000 মি — এই ইভেন্ট দুটির মধ্যে যেকোন একটি ইভেন্ট বেছে নিতে হবে।</li>
+                            <li>আলিপুরদুয়ার বাদে অন্য জেলার বাসিন্দা নতুন খেলোয়াড়রা শুধুমাত্র 14 বছর গ্রুপে অংশ নিতে পারবে।</li>
+                            <li>১৮ এবং তদূর্ধ্ব গ্রুপের ক্ষেত্রে বাইরের জেলার কোন নতুন খেলোয়াড় সুযোগ পাবে না।</li>
+                            <li>কোন খেলোয়াড় বর্তমান অথবা পূর্ববর্তী বছরে অন্য জেলায় অংশগ্রহণ করে এই বছর আলিপুরদুয়ার জেলায় অংশগ্রহণ করলে তার বিরুদ্ধে কঠোর পদক্ষেপ গ্রহণ করা হবে।</li>
+                            <li><strong>Reporting Time:</strong> 10:00 AM. Clubs should bring their respective club flags for the March Past.</li>
+                            <li>Max <strong>2 events</strong> per athlete; max <strong>3 athletes</strong> per club per event &amp; group; <strong>no spot entry</strong>; no alteration after submission (entry closes at <strong>4:00 PM</strong>).</li>
+                            <li>Food/Tiffin will be provided on competition days. Protest/appeal within <strong>1 hour</strong> of result declaration to Chairman of Jury Board with <strong>Rs. 300/-</strong> fee (decision final).</li>
+                        </ul>
                     </div>
 
-                    <!-- Key Schedule & Venue Highlights -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                        <div class="p-4 rounded-2xl bg-saffron-50/80 border border-saffron-200">
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-saffron-700 mb-1">
-                                <i class="fa-solid fa-calendar-days mr-1"></i> Competition Dates
-                            </p>
-                            <p class="font-display font-extrabold text-sm sm:text-base text-slate-900">
-                                26th, 27th &amp; 28th December 2026
-                            </p>
-                            <p class="text-xs text-slate-600 font-semibold mt-0.5">Reporting Time: 10:00 AM</p>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <h3 class="font-display text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-1.5">Documentary Proof for Age Verification</h3>
+                            <ol class="space-y-1.5 list-decimal pl-4 leading-relaxed">
+                                <li><strong>New Registration:</strong> Original Birth Certificate (Form No. 9 / Form No. 5) / Madhyamik Pass Certificate and Aadhar Card must be shown and a Xerox copy submitted at entry (and original produced if protested).</li>
+                                <li><strong>Up to 2026 Participants:</strong> ২০২৬ সাল পর্যন্ত যারা অংশগ্রহণ করেছিল, তাদের রেজিস্ট্রেশন ফর্মে <strong>DSGA রেজিস্ট্রেশন নম্বর</strong> উল্লেখ করলে সাথে শুধুমাত্র এককপি ফটো জমা দিতে হবে, ডকুমেন্টের কপি লাগবে না।</li>
+                                <li class="bg-red-50 border border-red-200 text-red-900 p-2.5 rounded-xl font-semibold">
+                                    <strong>"ADMIT CARD", "REGISTRATION CERTIFICATE", "AFFIDAVIT", "ID-CARD"</strong> of Institutions or others <strong>ARE NOT ALLOWED AS AGE PROOF DOCUMENT FOR ANY GROUP OF ATHLETES</strong>.
+                                </li>
+                            </ol>
                         </div>
 
-                        <div class="p-4 rounded-2xl bg-saffron-50/80 border border-saffron-200">
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-saffron-700 mb-1">
-                                <i class="fa-solid fa-location-dot mr-1"></i> Competition Venue
-                            </p>
-                            <p class="font-display font-extrabold text-sm sm:text-base text-slate-900">
-                                Alipurduar High School (HS) Playground, Alipurduar
-                            </p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 mb-1">
-                                <i class="fa-solid fa-user-pen mr-1"></i> Registration &amp; Entry
-                            </p>
-                            <p class="font-display font-extrabold text-sm text-slate-900">
-                                22nd &amp; 23rd December 2026
-                            </p>
-                            <p class="text-xs text-slate-700 font-semibold mt-0.5">12:00 Noon to 4:00 PM at DSGA Office, Alipurduar Indoor Stadium, Alipurduar Court (No Spot Entry)</p>
-                        </div>
-                    </div>
-
-                    <!-- Assistance Contacts Bar -->
-                    <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
-                        <span class="font-extrabold text-saffron-300 uppercase tracking-wider">
-                            <i class="fa-solid fa-headset mr-1.5"></i>For Any Assistance Contact:
-                        </span>
-                        <div class="flex flex-wrap gap-x-5 gap-y-1.5 font-semibold">
-                            <span><strong>Sri Parag Bhowmick:</strong> <a href="tel:7001443522" class="text-amber-300 hover:underline">7001443522</a></span>
-                            <span><strong>Sri Anil Chandra Talukdar:</strong> <a href="tel:9735435221" class="text-amber-300 hover:underline">9735435221</a></span>
-                            <span><strong>Sri Kinkar Biswas:</strong> <a href="tel:8927126640" class="text-amber-300 hover:underline">8927126640</a></span>
-                        </div>
-                    </div>
-
-                    <!-- GROUP, DATE OF BIRTH & EVENTS TABLE -->
-                    <div class="space-y-2.5">
-                        <h4 class="font-display text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-list-check text-saffron-600"></i>
-                            <span>Age Groups, Date of Birth Eligibility &amp; Events</span>
-                        </h4>
-                        <div class="overflow-x-auto rounded-2xl border border-saffron-200">
-                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                                <thead>
-                                    <tr class="bg-athleticNavy text-white uppercase tracking-wider text-[11px]">
-                                        <th class="py-3 px-4 font-bold whitespace-nowrap">Group</th>
-                                        <th class="py-3 px-4 font-bold whitespace-nowrap">Date of Birth</th>
-                                        <th class="py-3 px-4 font-bold">Events</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-200 bg-white">
-                                    <tr class="hover:bg-saffron-50/50">
-                                        <td class="py-3.5 px-4 font-extrabold text-slate-900 whitespace-nowrap">Men &amp; Women</td>
-                                        <td class="py-3.5 px-4 font-bold text-saffron-700 whitespace-nowrap">On or before 31-12-2007</td>
-                                        <td class="py-3.5 px-4 text-slate-700 font-medium">100M, 200M, 400M, 800M, 1500M, 5000M, Shot Put, Discus, Javelin, High Jump, Long Jump, Triple Jump</td>
-                                    </tr>
-                                    <tr class="hover:bg-saffron-50/50">
-                                        <td class="py-3.5 px-4 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (20 Years)</td>
-                                        <td class="py-3.5 px-4 font-bold text-saffron-700 whitespace-nowrap">01-01-2008 to 31-12-2009</td>
-                                        <td class="py-3.5 px-4 text-slate-700 font-medium">100M, 200M, 400M, 800M, 1500M, 5000M, Shot Put, Discus, Javelin, High Jump, Long Jump, Triple Jump</td>
-                                    </tr>
-                                    <tr class="hover:bg-saffron-50/50">
-                                        <td class="py-3.5 px-4 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (18 Years)</td>
-                                        <td class="py-3.5 px-4 font-bold text-saffron-700 whitespace-nowrap">01-01-2010 to 31-12-2011</td>
-                                        <td class="py-3.5 px-4 text-slate-700 font-medium">100M, 200M, 400M, 1000M, Shot Put, Discus, Javelin, High Jump, Long Jump</td>
-                                    </tr>
-                                    <tr class="hover:bg-saffron-50/50">
-                                        <td class="py-3.5 px-4 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (16 Years)</td>
-                                        <td class="py-3.5 px-4 font-bold text-saffron-700 whitespace-nowrap">01-01-2012 to 31-12-2013</td>
-                                        <td class="py-3.5 px-4 text-slate-700 font-medium">60M, 600M, 1000M Race Walking, High Jump (Scissors), Long Jump (5M run-up), Standing Shot Put (4 kg Boys, 3 kg Girls), Javelin Throw (10M run-up; Wt.: Boys - 600g, Girls - 500g)</td>
-                                    </tr>
-                                    <tr class="hover:bg-saffron-50/50">
-                                        <td class="py-3.5 px-4 font-extrabold text-slate-900 whitespace-nowrap">Boys &amp; Girls (14 Years)</td>
-                                        <td class="py-3.5 px-4 font-bold text-saffron-700 whitespace-nowrap">01-01-2014 to 31-12-2015</td>
-                                        <td class="py-3.5 px-4 text-slate-700 font-medium space-y-1">
-                                            <p><strong>1) Triathlon-A:</strong> 60M, Long Jump (5M run-up), High Jump</p>
-                                            <p><strong>Triathlon-B:</strong> 60M, Long Jump (5M run-up), Shot back throw (1 kg)</p>
-                                            <p><strong>Triathlon-C:</strong> 60M, Long Jump (5M run-up), 600M</p>
-                                            <p><strong>2) Kids' Javelin</strong></p>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- TERMS & CONDITIONS AND IMPORTANT INSTRUCTIONS -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-                        <!-- Terms & Conditions -->
-                        <div class="bg-saffron-50/60 rounded-2xl p-5 border border-saffron-200 space-y-3">
-                            <h4 class="font-display text-base sm:text-lg font-extrabold text-slate-900 border-b border-saffron-200 pb-2 flex items-center gap-2">
-                                <i class="fa-solid fa-scale-balanced text-saffron-600"></i>
-                                <span>Terms &amp; Conditions</span>
-                            </h4>
-                            <ul class="space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed list-disc pl-5">
-                                <li>প্রত্যেক প্রতিযোগী/প্রতিযোগিনীর ইভেন্ট চলাকালীন খেলার জুতো (Shoe) পরিধান করা বাধ্যতামূলক।</li>
-                                <li>১৮ বছর গ্রুপের প্রতিযোগীরা 400 মি, 1000 মি — এই ইভেন্ট দুটির মধ্যে যেকোন একটি ইভেন্ট বেছে নিতে হবে।</li>
-                                <li>আলিপুরদুয়ার বাদে অন্য জেলার বাসিন্দা নতুন খেলোয়াড়রা শুধুমাত্র 14 বছর গ্রুপে অংশ নিতে পারবে।</li>
-                                <li>১৮ এবং তদূর্ধ্ব গ্রুপের ক্ষেত্রে বাইরের জেলার কোন নতুন খেলোয়াড় সুযোগ পাবে না।</li>
-                                <li>কোন খেলোয়াড় বর্তমান অথবা পূর্ববর্তী বছরে অন্য জেলায় অংশগ্রহণ করে এই বছর আলিপুরদুয়ার জেলায় অংশগ্রহণ করলে তার বিরুদ্ধে কঠোর পদক্ষেপ গ্রহণ করা হবে।</li>
-                                <li><strong>Reporting Time:</strong> 10:00 AM.</li>
-                                <li>All clubs are requested to bring their respective club flags for the purpose of participating in the March Past.</li>
-                                <li>No individual athlete will be allowed to participate in more than <strong>2 (two) events</strong>.</li>
-                                <li>No Club will be allowed to send more than <strong>3 (three) athletes</strong> to an event and group.</li>
-                                <li>There will be no alteration after submitting the entries. Entry will be closed at <strong>4:00 PM</strong> on the final entry date.</li>
-                                <li>Registration &amp; Entry form must be filled up properly according to age group and section separately.</li>
-                                <li><strong>No spot entry</strong> will be entertained.</li>
-                                <li>Organizing committee shall provide food/Tiffin for the athlete on the days of competition.</li>
-                                <li>Any protest or appeal may be lodged within <strong>1 (one) hour</strong> from the declaration of result to the Chairman of Jury Board along with fees of <strong>Rs. 300/-</strong> (Three hundred) only. The decision of the Jury Board is Final.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Important Instructions: Documentary Proof for Age Verification -->
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between space-y-5">
-                            <div class="space-y-3">
-                                <h4 class="font-display text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
-                                    <i class="fa-solid fa-id-card-clip text-saffron-600"></i>
-                                    <span>Important Instructions — Documentary Proof for Age Verification</span>
-                                </h4>
-                                <ol class="space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed list-decimal pl-5">
-                                    <li>
-                                        <strong>Only for New Registration:</strong> Original Birth Certificate (in Form No. 9 / Form No. 5) / Madhyamik Pass Certificate and Aadhar Card should be shown at the time of entry and Xerox copy will have to be produced at the time of entry. In case of any protest, relevant participant may have to produce their original Date of Birth Certificate (Form No. 5 or 9 / Madhyamik Pass Certificate &amp; Aadhar Card).
-                                    </li>
-                                    <li>
-                                        <strong>Returning Athletes (Up to 2026):</strong> ২০২৬ সাল পর্যন্ত যারা অংশগ্রহণ করেছিল, তাদের রেজিস্ট্রেশন ফর্মে <strong>DSGA রেজিস্ট্রেশন নম্বর</strong> উল্লেখ করলে সাথে শুধুমাত্র এককপি ফটো জমা দিতে হবে, ডকুমেন্টের কপি লাগবে না।
-                                    </li>
-                                    <li class="bg-red-50 border border-red-200 text-red-900 p-3 rounded-xl font-semibold">
-                                        Please note that <strong>"ADMIT CARD", "REGISTRATION CERTIFICATE", "AFFIDAVIT", "ID-CARD"</strong> of Institutions or others <strong>ARE NOT ALLOWED AS AGE PROOF DOCUMENT FOR ANY GROUP OF ATHLETES</strong>.
-                                    </li>
-                                </ol>
-                            </div>
-
-                            <!-- Signatories -->
-                            <div class="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                                <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3.5 shadow-sm">
-                                    <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/120x120/FF671F/FFFFFF?text=MG'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-top border-2 border-saffron-400 flex-shrink-0 shadow-md">
-                                    <div class="min-w-0">
-                                        <p class="font-display font-extrabold text-slate-900">Sri Manoj Guha</p>
-                                        <p class="text-saffron-700 font-bold text-xs">Hon' General Secretary, DSGA, Alipurduar</p>
-                                        <p class="text-slate-600 font-semibold text-xs mt-1"><i class="fa-solid fa-phone text-saffron-500 mr-1"></i>9434228808</p>
-                                    </div>
+                        <div class="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-2.5">
+                                <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FF671F/FFFFFF?text=MG'" class="w-12 h-12 rounded-xl object-cover object-top border border-saffron-400 flex-shrink-0">
+                                <div class="min-w-0">
+                                    <p class="font-display font-extrabold text-slate-900 text-xs">Sri Manoj Guha</p>
+                                    <p class="text-saffron-700 font-bold text-[11px] truncate">Hon' General Secretary</p>
+                                    <p class="text-slate-600 font-semibold text-[11px]">9434228808</p>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3.5 shadow-sm">
-                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-saffron-100 text-saffron-700 border-2 border-saffron-300 flex items-center justify-center font-display font-extrabold text-lg flex-shrink-0">
-                                        PB
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="font-display font-extrabold text-slate-900">Sri Parag Bhowmick</p>
-                                        <p class="text-saffron-700 font-bold text-xs">Hon' Athletic Secretary, DSGA, Alipurduar</p>
-                                        <p class="text-slate-600 font-semibold text-xs mt-1"><i class="fa-solid fa-phone text-saffron-500 mr-1"></i>7001443522</p>
-                                    </div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-2.5">
+                                <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-700 flex items-center justify-center font-display font-extrabold text-sm flex-shrink-0">PB</div>
+                                <div class="min-w-0">
+                                    <p class="font-display font-extrabold text-slate-900 text-xs">Sri Parag Bhowmick</p>
+                                    <p class="text-saffron-700 font-bold text-[11px] truncate">Hon' Athletic Secretary</p>
+                                    <p class="text-slate-600 font-semibold text-[11px]">7001443522</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                        <span class="text-xs font-semibold text-slate-600">
-                            <i class="fa-solid fa-circle-info text-saffron-500 mr-1"></i>Athletes who participated up to 2026 only need their DSGA Registration No. &amp; 1 photo (no document copies required).
-                        </span>
-                        <a href="registraion.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs sm:text-sm shadow transition">
-                            <i class="fa-solid fa-id-card"></i>
-                            <span>Find Your DSGA Registration Number</span>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- DEDICATED PLAYER REGISTRATION PORTAL BANNER (LINKS TO registraion.html) -->
-        <section class="py-10 sm:py-12 bg-white">
-            <div class="max-w-7xl mx-auto px-4">
-                <div class="bg-gradient-to-r from-athleticNavy via-slate-900 to-slate-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-saffron-500/40 flex flex-col lg:flex-row items-center justify-between gap-6">
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
-                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full flex-shrink-0 shadow-lg overflow-hidden bg-white">
-                            <img src="DSGA logo.jpeg" alt="DSGA Alipurduar Emblem" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
-                        </div>
-                        <div class="space-y-1.5">
-                            <span class="inline-flex items-center gap-1.5 bg-saffron-500/20 border border-saffron-400/40 text-saffron-300 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">
-                                <i class="fa-solid fa-id-card"></i> Official Athlete Database
-                            </span>
-                            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">
-                                Player Registration Search &amp; Verification Portal
-                            </h3>
-                            <p class="text-slate-300 text-sm max-w-2xl">
-                                Search by Player Name or Registration Number (e.g., AMRITA, 26200) to verify official Alipurduar District Sports &amp; Games Association registration details and athlete photo records.
-                            </p>
-                        </div>
-                    </div>
-
-                    <a href="registraion.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-saffron-500 to-amber-500 hover:from-saffron-600 hover:to-amber-600 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-lg shadow-saffron-500/30 transition transform hover:-translate-y-0.5 flex-shrink-0">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span>Open Registration Lookup</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
                 </div>
-            </div>
+            </article>
         </section>
-
     </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500">
-        <div class="max-w-7xl mx-auto px-4 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Col 1: Association Info -->
-                <div class="lg:col-span-2 space-y-3">
-                    <div class="flex items-center gap-4">
-                        <div class="w-20 h-20 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden shadow bg-white">
-                            <img src="DSGA logo.jpeg" alt="D.S.G.A Alipurduar Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
-                        </div>
-                        <div>
-                            <h3 class="font-display font-extrabold text-white text-base sm:text-lg leading-tight">
-                                ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
-                            </h3>
-                            <p class="text-xs text-saffron-400 font-bold uppercase tracking-wider">Regd. No. S/M/2340 of 2017 • Est. 2014</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed max-w-xl pt-1">
-                        Dedicated to identifying, nurturing, and promoting track and field talent across Alipurduar district—from grassroots school competitions to State and National Athletics Championships.
-                    </p>
-                </div>
-
-                <!-- Col 2: Quick Navigation -->
+    <!-- Compact Footer with Manoj Guha Photo -->
+    <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FF671F/FFFFFF?text=MG'" class="w-12 h-12 rounded-xl object-cover object-top border-2 border-saffron-400 flex-shrink-0">
                 <div>
-                    <h4 class="font-display font-bold text-white uppercase text-xs tracking-wider mb-4 border-l-4 border-saffron-500 pl-2.5">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#home" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> Home</a></li>
-                        <li><a href="result2026.html" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> 2026 Results</a></li>
-                        <li><a href="result2025.html" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> 2025 Results</a></li>
-                        <li><a href="result2024.html" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> 2024 Results</a></li>
-                        <li><a href="result2023.html" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> 2023 Results</a></li>
-                        <li><a href="result2022.html" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> 2022 Results</a></li>
-                        <li><a href="#notice" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> Official Circular &amp; Rules</a></li>
-                        <li><a href="registraion.html" class="hover:text-saffron-400 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-saffron-500"></i> Find Registration Number</a></li>
-                    </ul>
-                </div>
-
-                <!-- Col 3: Office Bearers & Contact Details -->
-                <div>
-                    <h4 class="font-display font-bold text-white uppercase text-xs tracking-wider mb-4 border-l-4 border-saffron-500 pl-2.5">Office Bearers &amp; Venue</h4>
-                    <div class="mb-3.5 p-3 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center gap-3">
-                        <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/120x120/FF671F/FFFFFF?text=MG'" class="w-14 h-14 rounded-xl object-cover object-top border-2 border-saffron-400 flex-shrink-0 shadow">
-                        <div class="min-w-0">
-                            <p class="font-display font-bold text-white text-sm leading-tight">Sri Manoj Guha</p>
-                            <p class="text-saffron-400 font-semibold text-xs">Hon' General Secretary</p>
-                            <p class="text-slate-300 text-xs mt-0.5"><i class="fa-solid fa-phone text-saffron-500 mr-1"></i>9434228808</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2.5 text-sm text-slate-300">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-building text-saffron-500 mt-1"></i>
-                            <span>DSGA Office: Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-saffron-500 mt-1"></i>
-                            <span>Meet Venue: Alipurduar High School (HS) Playground, Alipurduar</span>
-                        </li>
-                    </ul>
+                    <p class="font-display font-bold text-white text-sm">Sri Manoj Guha • Hon' General Secretary (9434228808)</p>
+                    <p class="text-slate-400">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
                 </div>
             </div>
-
-            <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
-                <p>&copy; 2026 Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017). All Rights Reserved.</p>
-                <p>Affiliated to West Bengal Athletic Association (WBAA)</p>
+            <div class="flex flex-wrap gap-3 font-semibold">
+                <a href="registraion.html" class="hover:text-saffron-400 transition">Find Reg. No.</a>
+                <a href="result2026.html" class="hover:text-saffron-400 transition">2026</a>
+                <a href="result2025.html" class="hover:text-saffron-400 transition">2025</a>
+                <a href="result2024.html" class="hover:text-saffron-400 transition">2024</a>
+                <a href="result2023.html" class="hover:text-saffron-400 transition">2023</a>
+                <a href="result2022.html" class="hover:text-saffron-400 transition">2022</a>
             </div>
         </div>
     </footer>
 
-    <!-- APPLICATION LOGIC -->
     <script>
-        // ==========================================
-        // RESULTS DROPDOWN, MOBILE MENU & ACTIVE NAVIGATION
-        // ==========================================
         const resultsDropdownWrapper = document.getElementById("results-dropdown-wrapper");
         const resultsDropdownBtn = document.getElementById("results-dropdown-btn");
         const resultsDropdownMenu = document.getElementById("results-dropdown-menu");
@@ -708,9 +423,7 @@
                 : resultsDropdownMenu.classList.contains("hidden");
             resultsDropdownMenu.classList.toggle("hidden", !shouldOpen);
             resultsDropdownBtn.setAttribute("aria-expanded", String(shouldOpen));
-            if (resultsDropdownChevron) {
-                resultsDropdownChevron.classList.toggle("rotate-180", shouldOpen);
-            }
+            resultsDropdownChevron?.classList.toggle("rotate-180", shouldOpen);
         }
 
         resultsDropdownBtn?.addEventListener("click", (e) => {
@@ -733,14 +446,22 @@
         });
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                toggleResultsDropdown(false);
-            }
+            if (e.key === "Escape") toggleResultsDropdown(false);
         });
 
         const mobileMenuBtn = document.getElementById("mobile-menu-btn");
         const mobileMenu = document.getElementById("mobile-menu");
         const mobileMenuIcon = document.getElementById("mobile-menu-icon");
+        const mobileResultsToggle = document.getElementById("mobile-results-toggle");
+        const mobileResultsSubmenu = document.getElementById("mobile-results-submenu");
+        const mobileResultsChevron = document.getElementById("mobile-results-chevron");
+
+        mobileResultsToggle?.addEventListener("click", () => {
+            const isHidden = mobileResultsSubmenu.classList.contains("hidden");
+            mobileResultsSubmenu.classList.toggle("hidden");
+            mobileResultsToggle.setAttribute("aria-expanded", String(isHidden));
+            mobileResultsChevron?.classList.toggle("rotate-180", isHidden);
+        });
 
         mobileMenuBtn?.addEventListener("click", () => {
             const isHidden = mobileMenu.classList.contains("hidden");
@@ -755,36 +476,6 @@
                 mobileMenuIcon.classList.add("fa-bars");
                 mobileMenuIcon.classList.remove("fa-xmark");
             });
-        });
-
-        // Highlight active top menu link on click/scroll
-        const navLinks = document.querySelectorAll(".nav-link");
-        function setActiveNav(targetId) {
-            navLinks.forEach(link => {
-                if (link.dataset.nav === targetId) {
-                    link.classList.add("bg-saffron-50", "text-saffron-600", "border", "border-saffron-200");
-                    link.classList.remove("text-slate-700");
-                } else {
-                    link.classList.remove("bg-saffron-50", "text-saffron-600", "border", "border-saffron-200");
-                    link.classList.add("text-slate-700");
-                }
-            });
-        }
-
-        navLinks.forEach(link => {
-            link.addEventListener("click", () => setActiveNav(link.dataset.nav));
-        });
-
-        window.addEventListener("scroll", () => {
-            const sections = ["home", "notice"];
-            let current = "home";
-            for (const id of sections) {
-                const el = document.getElementById(id);
-                if (el && window.scrollY >= el.offsetTop - 160) {
-                    current = id;
-                }
-            }
-            setActiveNav(current);
         });
     </script>
 </body>
