@@ -35,6 +35,40 @@
       margin: 0 auto;
     }
 
+    .top-nav {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .home-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--card-bg);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .home-tab svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .home-tab:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
@@ -252,6 +286,20 @@
         padding: 8px;
       }
 
+      .top-nav {
+        margin-bottom: 6px;
+      }
+
+      .home-tab {
+        font-size: 0.8rem;
+        padding: 5px 11px;
+      }
+
+      .home-tab svg {
+        width: 14px;
+        height: 14px;
+      }
+
       header {
         padding: 8px 10px;
         border-radius: 8px;
@@ -301,6 +349,15 @@
 </head>
 <body>
   <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="home-tab" aria-label="Back to Home">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3.172 3 10.672V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.328l-9-7.5Z"/>
+        </svg>
+        <span>Home</span>
+      </a>
+    </nav>
+
     <header>
       <h1>DISTRICT SPORTS &amp; GAMES ASSOCIATION, ALIPURDUAR</h1>
       <p>Player Registration Search &amp; Verification Portal</p>

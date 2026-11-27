@@ -1,2172 +1,731 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2022 Official Results — Athletics Championship | DSGA Alipurduar</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2022 Athletic Meet Results — District Sports & Games Association, Alipurduar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        saffron: {
-                            50: '#FFF3E0',
-                            100: '#FFE0B2',
-                            200: '#FFCC80',
-                            300: '#FFB74D',
-                            400: '#FF9933',
-                            500: '#FF671F',
-                            600: '#E65100',
-                            700: '#BF360C',
-                            800: '#9A3412',
-                            900: '#7C2D12',
-                        },
-                        athleticNavy: '#1E293B',
-                    }
-                }
-            }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            saffron: {
+              50: '#FFF3E0',
+              100: '#FFE0B2',
+              200: '#FFCC80',
+              300: '#FFB74D',
+              400: '#FF9933',
+              500: '#FF671F',
+              600: '#E65100',
+              700: '#BF360C',
+              800: '#9A3412',
+              900: '#7C2D12',
+            },
+            athleticNavy: '#1E293B',
+          }
         }
-    </script>
-    <style>
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
-            #print-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: white !important;
-            }
-            .no-print { display: none !important; }
-        }
-    </style>
-    <script>
-        function applyLogoFallback(imgEl) {
-            if (!imgEl || imgEl.dataset.fallbackApplied) return;
-            imgEl.dataset.fallbackApplied = "true";
-            const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-                <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
-                <circle cx="100" cy="100" r="85" fill="none" stroke="#0f172a" stroke-width="3"/>
-                <circle cx="100" cy="100" r="58" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
-                <circle cx="100" cy="100" r="50" fill="none" stroke="#0f172a" stroke-width="2"/>
-                <defs>
-                    <path id="topArc" d="M 32,100 A 68,68 0 1,1 168,100" />
-                    <path id="botArc" d="M 34,112 A 68,68 0 0,0 166,112" />
-                </defs>
-                <text font-family="Arial, sans-serif" font-weight="800" font-size="11.2" fill="#0f172a" letter-spacing="0.6">
-                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">11TH CHAIRMAN CUP ATHLETICS COMPETITION</textPath>
-                </text>
-                <text font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#ef4444" letter-spacing="1.2">
-                    <textPath href="#botArc" startOffset="50%" text-anchor="middle">ALIPURDUAR</textPath>
-                </text>
-                <line x1="66" y1="106" x2="108" y2="62" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="103" cy="68" r="5" fill="#2563eb"/>
-                <path d="M90 92 L102 77 L115 80 L125 69" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <path d="M102 77 L98 95 L86 112" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <path d="M98 95 L112 106 L122 114" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <text x="100" y="136" font-family="Georgia, serif" font-weight="900" font-size="18" fill="#ef4444" text-anchor="middle" letter-spacing="1">D.S.G.A</text>
-            </svg>`;
-            imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
-        }
-    </script>
+      }
+    }
+  </script>
+  <script>
+    function applyLogoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="#0c3b1e" stroke-width="5"/>
+        <circle cx="120" cy="120" r="99" fill="none" stroke="#0c3b1e" stroke-width="24"/>
+        <circle cx="120" cy="120" r="86" fill="#ffffff" stroke="#0c3b1e" stroke-width="2"/>
+        <defs>
+          <path id="dsgaTopArc" d="M 22,120 A 98,98 0 1,1 218,120" />
+          <path id="dsgaBotArc" d="M 32,140 A 96,96 0 0,0 208,140" />
+        </defs>
+        <text font-family="Arial, sans-serif" font-weight="800" font-size="13.5" fill="#ffffff" letter-spacing="0.7">
+          <textPath href="#dsgaTopArc" startOffset="50%" text-anchor="middle">ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION</textPath>
+        </text>
+        <text font-family="Arial, sans-serif" font-weight="900" font-size="15.5" fill="#ffffff" letter-spacing="1.2">
+          <textPath href="#dsgaBotArc" startOffset="50%" text-anchor="middle">★ ESTD. - 2014 ★</textPath>
+        </text>
+        <ellipse cx="120" cy="156" rx="34" ry="18" fill="#64748b"/>
+        <circle cx="152" cy="152" r="12" fill="#64748b"/>
+      </svg>`;
+      imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; font-size: 11px; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- Top Official Affiliation Strip -->
-    <div class="bg-athleticNavy text-slate-200 text-xs py-1.5 px-4 border-b border-saffron-500/40 no-print">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                <span>Auto-Synced 2022 Championship Result Archive • <strong>DSGA, Alipurduar District</strong></span>
-            </div>
-            <div class="flex items-center gap-3 text-slate-300">
-                <span><i class="fa-solid fa-location-dot text-saffron-400 mr-1"></i>Alipurduar District, WB</span>
-                <span class="hidden sm:inline">|</span>
-                <span class="hidden sm:inline">Affiliated to WBAA</span>
-            </div>
+  <!-- Top Affiliation Strip -->
+  <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40 no-print">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <span>Regd. No. <strong>S/M/2340 of 2017</strong> • Affiliated to <strong>WBAA</strong></span>
+      <span class="hidden sm:inline text-slate-300">7th Chairman Cup Inter Club Athletics Competition — 2022 Official Archive</span>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200">
+    <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2.5 px-3 sm:px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full shadow-md flex-shrink-0 overflow-hidden bg-white">
+            <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-xs sm:text-lg font-extrabold tracking-tight leading-snug drop-shadow-sm truncate">
+              ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
+            </h1>
+            <p class="text-[11px] sm:text-xs text-white/95 font-semibold truncate">
+              7th Chairman Cup Inter Club Athletic Meet — Official Results (2022)
+            </p>
+          </div>
         </div>
+
+        <div class="flex items-center gap-2 no-print">
+          <a href="index.html" class="inline-flex items-center gap-1.5 bg-white text-saffron-700 hover:bg-saffron-50 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="athlete-profile.html" class="inline-flex items-center gap-1.5 bg-athleticNavy text-white hover:bg-slate-800 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-medal text-saffron-400"></i>
+            <span>Athlete Profile</span>
+          </a>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 text-white font-bold text-xs px-3 py-2 rounded-xl transition">
+            <i class="fa-solid fa-print"></i>
+            <span class="hidden sm:inline">Print</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Header & Top Navigation -->
-    <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200 no-print">
-        <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-3 px-4">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-                <a href="index.html" class="flex items-center gap-3.5 group">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1 shadow-md flex-shrink-0 border-2 border-amber-200 overflow-hidden">
-                        <img src="logo.png" alt="DSGA Alipurduar Athletics Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
-                    </div>
-                    <div>
-                        <p class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-100">Official 2022 Result Portal</p>
-                        <h1 id="meet-main-title" class="font-display text-sm sm:text-lg md:text-xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
-                            DISTRICT ATHLETICS CHAMPIONSHIP 2022 — OFFICIAL RESULTS
-                        </h1>
-                        <p class="text-[11px] sm:text-xs text-white/95 font-medium">
-                            District Sports and Games Association (DSGA), Alipurduar District
-                        </p>
-                    </div>
-                </a>
-
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="refreshLiveSheet(true)" title="Sync Latest Results & Photos" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
-                        <i class="fa-solid fa-rotate" id="sync-icon"></i>
-                        <span class="hidden sm:inline">Refresh</span>
-                    </button>
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
-                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
-                    </button>
-                </div>
-            </div>
+    <!-- Year Quick-Switcher Bar -->
+    <div class="bg-white border-t border-saffron-100 no-print">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 overflow-x-auto py-0.5">
+          <span class="font-extrabold text-slate-500 uppercase text-[11px] mr-1">Years:</span>
+          <a href="result2026.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2026</a>
+          <a href="result2025.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2025</a>
+          <a href="result2024.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2024</a>
+          <a href="result2023.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2023</a>
+          <a href="result2022.html" class="px-2.5 py-1 rounded-lg font-extrabold bg-saffron-500 text-white shadow-sm">2022</a>
         </div>
 
-        <!-- TOP MENU BAR -->
-        <nav class="bg-white border-t border-saffron-100" aria-label="Main Navigation">
-            <div class="max-w-7xl mx-auto px-4">
-                <div class="hidden lg:flex items-center justify-between py-2">
-                    <div class="flex items-center flex-wrap gap-1">
-                        <a href="index.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-house text-saffron-500"></i>
-                            <span>Home</span>
-                        </a>
-                        <a href="result2026.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-trophy text-saffron-500"></i>
-                            <span>2026</span>
-                            <span class="bg-emerald-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">LIVE</span>
-                        </a>
-                        <a href="result2025.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2025</a>
-                        <a href="result2024.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2024</a>
-                        <a href="result2023.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2023</a>
-                        <a href="result2022.html" class="px-3 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
-                            <i class="fa-solid fa-medal text-saffron-500"></i>
-                            <span>2022</span>
-                        </a>
-                        <a href="index.html#notice" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-bullhorn text-saffron-500"></i>
-                            <span>Notice</span>
-                        </a>
-                        <a href="registraion.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-id-card text-saffron-500"></i>
-                            <span>Find Reg. No.</span>
-                        </a>
-                    </div>
-
-                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
-                        <span id="photo-sync-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">
-                            <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Syncing Reg. Photos...
-                        </span>
-                        <span id="last-updated-text" class="bg-saffron-50 text-saffron-800 border border-saffron-200 px-2.5 py-1 rounded-lg">
-                            <i class="fa-solid fa-database text-saffron-500 mr-1"></i>Connecting 2022 Sheet...
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Mobile Menu -->
-                <div id="mobile-menu" class="hidden lg:hidden py-2.5 space-y-1.5 border-t border-slate-100">
-                    <a href="index.html" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <i class="fa-solid fa-house text-saffron-500 w-6"></i> Home
-                    </a>
-                    <div class="grid grid-cols-5 gap-1.5 px-2 py-1">
-                        <a href="result2026.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2026</a>
-                        <a href="result2025.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2025</a>
-                        <a href="result2024.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2024</a>
-                        <a href="result2023.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2023</a>
-                        <a href="result2022.html" class="text-center py-2 rounded-xl font-bold text-xs bg-saffron-500 text-white shadow-sm">2022</a>
-                    </div>
-                    <a href="index.html#notice" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <i class="fa-solid fa-bullhorn text-saffron-500 w-6"></i> Notice
-                    </a>
-                    <a href="registraion.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <span><i class="fa-solid fa-id-card text-saffron-500 w-6"></i> Find Registration Number</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-500"></i>
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- MAIN CONTENT -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-5">
-
-        <!-- SUMMARY STATS & CHAMPION CLUB/UNIT BANNER -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center font-bold text-lg flex-shrink-0">
-                    <i class="fa-solid fa-medal"></i>
-                </div>
-                <div class="min-w-0">
-                    <p class="text-[11px] font-bold uppercase text-slate-500">Total Medalists</p>
-                    <p id="stat-total-results" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
-                    <i class="fa-solid fa-stopwatch"></i>
-                </div>
-                <div class="min-w-0">
-                    <p class="text-[11px] font-bold uppercase text-slate-500">Completed Events</p>
-                    <p id="stat-total-events" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</p>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div class="min-w-0">
-                    <p class="text-[11px] font-bold uppercase text-slate-500">Participating Clubs</p>
-                    <p id="stat-total-clubs" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</p>
-                </div>
-            </div>
-
-            <div class="bg-gradient-to-br from-athleticNavy to-slate-800 text-white rounded-2xl p-3.5 sm:p-4 border border-saffron-500/40 shadow-sm flex items-center gap-3">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-saffron-500 text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
-                    <i class="fa-solid fa-crown"></i>
-                </div>
-                <div class="min-w-0">
-                    <p class="text-[10px] sm:text-[11px] font-bold uppercase text-saffron-300">Overall Leading Club</p>
-                    <p id="stat-top-club" class="font-display text-xs sm:text-sm font-extrabold text-white truncate">Loading...</p>
-                    <p id="stat-top-club-pts" class="text-[11px] text-amber-300 font-semibold">—</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SMART CASCADING FILTER & SEARCH PANEL -->
-        <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-saffron-200 shadow-md space-y-4 no-print">
-            <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-                <div class="relative flex-grow">
-                    <input
-                        type="text"
-                        id="quickSearchInput"
-                        placeholder="Quick Search by Athlete Name, Bib No., Reg. No., Club/School, or Event..."
-                        autocomplete="off"
-                        class="w-full rounded-xl border-2 border-saffron-200 bg-saffron-50/40 focus:bg-white pl-10 pr-10 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-saffron-500 transition"
-                    >
-                    <i class="fa-solid fa-magnifying-glass text-saffron-500 absolute left-3.5 top-3.5 text-sm"></i>
-                    <button type="button" id="clearSearchBtn" onclick="clearQuickSearch()" title="Clear search" class="hidden absolute right-3 top-2.5 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <!-- View Mode Tabs -->
-                <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto overflow-x-auto max-w-full">
-                    <button type="button" data-view="podium" onclick="switchViewMode('podium')" class="view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Event Podium View</span>
-                    </button>
-                    <button type="button" data-view="table" onclick="switchViewMode('table')" class="view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition">
-                        <i class="fa-solid fa-table-list"></i>
-                        <span>Table View</span>
-                    </button>
-                    <button type="button" data-view="clubtable" onclick="switchViewMode('clubtable')" class="view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition">
-                        <i class="fa-solid fa-ranking-star"></i>
-                        <span>Club Points</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Cascading Dropdown Filters -->
-            <div id="athlete-filter-controls" class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div>
-                        <label for="groupSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">1. Age Group</label>
-                        <select id="groupSelect" onchange="onGroupFilterChange()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
-                            <option value="ALL">All Age Groups</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="eventSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">2. Event / Discipline</label>
-                        <select id="eventSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
-                            <option value="ALL">All Events</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="clubSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">3. Affiliated Club / School</label>
-                        <select id="clubSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
-                            <option value="ALL">All Clubs / Units</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="rankSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">4. Position / Medal</label>
-                        <select id="rankSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
-                            <option value="ALL">All Positions</option>
-                            <option value="1ST">1ST Place (Gold)</option>
-                            <option value="2ND">2ND Place (Silver)</option>
-                            <option value="3RD">3RD Place (Bronze)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Active Filter Chips, Photo Toggle & Match Counter Row -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-                    <div class="flex flex-wrap items-center gap-1.5" id="active-filter-chips">
-                        <span class="font-bold text-slate-700" id="match-count-label">Loading 2022 results...</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" id="photoOnlyToggleBtn" onclick="togglePhotoOnlyFilter()" aria-pressed="false"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition">
-                            <i class="fa-solid fa-camera text-saffron-600"></i>
-                            <span id="photoOnlyToggleLabel">All Candidates</span>
-                        </button>
-                        <button type="button" onclick="resetAllFilters()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-saffron-100 hover:bg-saffron-200 text-saffron-900 font-extrabold transition">
-                            <i class="fa-solid fa-rotate-left"></i>
-                            <span>Reset All Filters</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- LOADING / ERROR STATE -->
-        <div id="loading-state" class="bg-white rounded-2xl p-10 text-center border border-saffron-200 shadow-sm space-y-3">
-            <div class="w-12 h-12 mx-auto rounded-full bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl animate-spin">
-                <i class="fa-solid fa-circle-notch"></i>
-            </div>
-            <h3 class="font-display text-lg font-extrabold text-slate-900">Syncing 2022 Official Results, Age Groups &amp; Club Records...</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Auto-syncing live records from your 2022 Google Spreadsheet and linking athlete registration photos.</p>
+        <div id="statusBadge" class="text-xs font-semibold text-slate-500 flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+          <span>Loading 2022 Results &amp; Athlete Photos...</span>
         </div>
-
-        <div id="error-state" class="hidden bg-red-50 rounded-2xl p-6 text-center border border-red-200 space-y-3">
-            <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
-            <h3 class="font-display text-base font-extrabold text-red-900" id="error-title">Unable to connect to 2022 Google Sheet</h3>
-            <p class="text-xs sm:text-sm text-red-700 max-w-lg mx-auto" id="error-desc">Please verify your internet connection or sheet sharing permissions and click Retry.</p>
-            <button type="button" onclick="refreshLiveSheet(true)" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">
-                <i class="fa-solid fa-rotate-right mr-1.5"></i>Retry Connection
-            </button>
-        </div>
-
-        <!-- VIEW 1: EVENT-WISE PODIUM CARDS -->
-        <section id="podium-view-container" class="hidden space-y-5"></section>
-
-        <!-- VIEW 2: COMPACT DATA TABLE VIEW -->
-        <section id="table-view-container" class="hidden space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-saffron-200 shadow-sm no-print">
-                <span class="text-xs font-bold text-slate-700" id="table-summary-text">Showing all filtered rows</span>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
-                        <i class="fa-solid fa-print"></i>
-                        <span>Print</span>
-                    </button>
-                </div>
-            </div>
-
-            <div id="print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-athleticNavy text-white text-[11px] uppercase tracking-wider">
-                                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('group')">Age Group <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
-                                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('event')">Event <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
-                                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('rankOrder')">Pos <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
-                                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('bib')">Bib <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
-                                <th class="py-3 px-3 font-bold">Photo</th>
-                                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('name')">Competitor Name <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
-                                <th class="py-3 px-3 font-bold">Reg. No.</th>
-                                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('club')">Club / School <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
-                                <th class="py-3 px-3 font-bold">Performance</th>
-                                <th class="py-3 px-3 font-bold text-center">Pts</th>
-                                <th class="py-3 px-3 font-bold text-center no-print">Card</th>
-                            </tr>
-                        </thead>
-                        <tbody id="results-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIEW 3: CLUB-WISE POINT TABLE -->
-        <section id="clubtable-view-container" class="hidden space-y-4">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-saffron-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-saffron-600">2022 Championship Club Standings</span>
-                    <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Club / School-Wise Point Table — 2022 Athletics</h2>
-                    <p class="text-xs text-slate-500">Points Breakdown: 1st = 5 pts, 2nd = 3 pts, 3rd = 1 pt across all participating divisions.</p>
-                </div>
-                <div class="relative w-full sm:w-64">
-                    <input type="text" id="clubTableSearch" oninput="renderClubPointsTable()" placeholder="Filter club / school name..." class="w-full rounded-xl border border-saffron-200 bg-saffron-50/40 pl-9 pr-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
-                    <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3 top-2.5 text-xs"></i>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-athleticNavy text-white uppercase tracking-wider text-[11px]">
-                                <th class="py-3 px-3 font-bold text-center">Rank</th>
-                                <th class="py-3 px-3 font-bold min-w-[200px]">Club / School / Unit</th>
-                                <th class="py-3 px-2.5 font-bold text-center">1st</th>
-                                <th class="py-3 px-2.5 font-bold text-center">2nd</th>
-                                <th class="py-3 px-2.5 font-bold text-center">3rd</th>
-                                <th class="py-3 px-2.5 font-bold text-center">Medals</th>
-                                <th class="py-3 px-3 font-bold text-center bg-saffron-600 text-white">TOTAL PTS</th>
-                            </tr>
-                        </thead>
-                        <tbody id="club-points-tbody" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- EMPTY SEARCH RESULT MESSAGE -->
-        <div id="empty-filter-state" class="hidden bg-white rounded-2xl p-10 text-center border border-dashed border-saffron-300 space-y-3">
-            <div class="w-12 h-12 mx-auto rounded-full bg-saffron-50 text-saffron-500 flex items-center justify-center text-xl">
-                <i class="fa-solid fa-filter-circle-xmark"></i>
-            </div>
-            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900">No Matching 2022 Results Found</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Try clearing one of your dropdown filters or searching with a different athlete name, Bib No., or Registration Number.</p>
-            <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs shadow">
-                Reset All Filters
-            </button>
-        </div>
-
-    </main>
-
-    <!-- ATHLETE OFFICIAL RESULT CARD MODAL -->
-    <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-saffron-300">
-            <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 p-4 text-white flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Result Verification Slip</p>
-                        <h3 class="font-display text-sm sm:text-base font-extrabold leading-tight">DSGA, Alipurduar — 2022 Athletics</h3>
-                    </div>
-                </div>
-                <button type="button" onclick="closeAthleteModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div id="athlete-modal-body" class="p-5 space-y-4"></div>
-
-            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <a id="modal-reg-link" href="registraion.html" class="text-xs font-bold text-saffron-700 hover:text-saffron-900 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-id-card"></i>
-                    <span>Open Registration Portal</span>
-                </a>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="printSingleCard()" class="px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-print"></i>
-                        <span>Print Slip</span>
-                    </button>
-                    <button type="button" onclick="closeAthleteModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
-                        Close
-                    </button>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
+  </header>
 
-    <!-- FOOTER -->
-    <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-10 no-print">
-        <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-            <div class="flex items-center gap-3">
-                <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain">
-                <div>
-                    <p class="font-display font-bold text-white text-sm">District Sports &amp; Games Association, Alipurduar District</p>
-                    <p class="text-slate-400">2022 Athletics Championship Official Results • Auto-Synced Google Sheets</p>
-                </div>
-            </div>
-            <div class="flex flex-wrap gap-3.5 font-semibold">
-                <a href="index.html" class="hover:text-saffron-400 transition">Home</a>
-                <a href="result2026.html" class="hover:text-saffron-400 transition">2026</a>
-                <a href="result2025.html" class="hover:text-saffron-400 transition">2025</a>
-                <a href="result2024.html" class="hover:text-saffron-400 transition">2024</a>
-                <a href="result2023.html" class="hover:text-saffron-400 transition">2023</a>
-                <a href="result2022.html" class="text-saffron-400">2022</a>
-                <a href="registraion.html" class="hover:text-saffron-400 transition">Find Reg. No.</a>
-            </div>
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4">
+
+    <!-- View Mode Switcher & Summary Pills -->
+    <section class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+      <div class="flex flex-wrap gap-2">
+        <button id="tabEvents" onclick="switchView('events')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-saffron-500 text-white shadow-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-person-running"></i>
+          <span>Event-Wise Results</span>
+        </button>
+        <button id="tabCards" onclick="switchView('cards')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-id-badge text-saffron-500"></i>
+          <span>Podium Photo Cards</span>
+        </button>
+        <button id="tabClubs" onclick="switchView('clubs')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-trophy text-saffron-500"></i>
+          <span>Club-Wise Point Table</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span id="summaryEvents" class="px-3 py-1 rounded-lg bg-saffron-50 text-saffron-800 border border-saffron-200">0 Events</span>
+        <span id="summaryMedals" class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">0 Medalists</span>
+        <span id="summaryClubs" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">0 Clubs</span>
+      </div>
+    </section>
+
+    <!-- FILTER CONTROLS (Shown for Table & Photo Cards Views) -->
+    <section id="filterBar" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <div class="lg:col-span-2">
+          <label for="searchBox" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Search Athlete / Reg. No / Bib / Club</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchBox" placeholder="Type name, Reg. No (e.g., 22411), or Bib..." autocomplete="off"
+              class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl focus:border-saffron-500 focus:outline-none">
+          </div>
         </div>
-    </footer>
-
-    <!-- LIVE GOOGLE SHEETS ENGINE FOR 2022 ATHLETICS DATABASE -->
-    <script>
-        // ============================================================
-        // 1. SPREADSHEET CONFIGURATION
-        // ============================================================
-        const RESULT_YEAR = "2022";
-        const RESULT_SHEET_ID = "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4";
-
-        // Probe consolidated tabs as well as division-named tabs
-        const CANDIDATE_TABS = [
-            "RESULT 2022", "FINAL RESULT", "RESULT", "Sheet1",
-            "14 Y BOYS", "14 Y GIRLS",
-            "16 Y BOYS", "16 Y GIRLS",
-            "18 Y BOYS", "18 Y GIRLS",
-            "20 Y BOYS", "20 Y GIRLS",
-            "MEN", "WOMEN"
-        ];
-        const AUX_ENTRY_TABS = ["ENTRY 2022", "ENTRY", "CLUB", "CLUB LIST", "TEAM", "MASTER 2022", "Sheet2"];
-
-        // Registration Database for Candidate Photos & Profile Enrichment
-        const REG_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
-        const MASTER_TAB = "MASTER";
-        const PHOTO_INDEX_TAB = "PHOTO_INDEX";
-
-        const STANDARD_AGE_GROUPS = [
-            "14 Y BOYS", "14 Y GIRLS",
-            "16 Y BOYS", "16 Y GIRLS",
-            "18 Y BOYS", "18 Y GIRLS",
-            "20 Y BOYS", "20 Y GIRLS",
-            "MEN", "WOMEN"
-        ];
-
-        // Global State
-        let allResults = [];
-        let filteredResults = [];
-        let clubPointRows = [];
-        const parsedTabSignatures = new Set();
-
-        // Lookup Maps for Photos & Club Names
-        const photoIdMap = {};        // RegNo -> Drive File ID
-        const masterPhotoMap = {};    // RegNo -> Photo URL/ID
-        const masterProfileMap = {};  // RegNo -> { name, fatherName, dob, club }
-        const namePhotoMap = {};      // Normalized Name -> Photo URL
-        const auxClubByReg = {};      // RegNo -> Club Name from Entry/Aux tabs
-        const auxClubByBib = {};      // Bib -> Club Name from Entry/Aux tabs
-        const auxClubByName = {};     // Normalized Name -> Club Name from Entry/Aux tabs
-        const masterClubByName = {};  // Normalized Name -> Club Name from MASTER
-        const clubCodeMap = {};       // Short Code -> Full Club Name
-
-        let currentViewMode = "podium";
-        let currentSortCol = "group";
-        let currentSortAsc = true;
-        let photoOnlyFilter = false;
-        let resultSheetLoaded = false;
-        let activeModalRecordId = null;
-        let completedTabRequests = 0;
-        let fallbackTimer = null;
-
-        // ============================================================
-        // 2. NORMALIZATION & PATTERN RECOGNITION HELPERS
-        // ============================================================
-        function getCellText(cell) {
-            if (!cell) return "";
-            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") {
-                return String(cell.f).trim();
-            }
-            if (cell.v !== undefined && cell.v !== null) {
-                return String(cell.v).trim();
-            }
-            return "";
-        }
-
-        function formatCellDate(cell) {
-            if (!cell) return "N/A";
-            if (cell.f && String(cell.f).trim()) return String(cell.f).trim();
-            if (cell.v === null || cell.v === undefined) return "N/A";
-            const strVal = String(cell.v);
-            const dateMatch = strVal.match(/^Date\((\d+),(\d+),(\d+)\)/);
-            if (dateMatch) {
-                const year = dateMatch[1];
-                const month = String(parseInt(dateMatch[2], 10) + 1).padStart(2, "0");
-                const day = String(parseInt(dateMatch[3], 10)).padStart(2, "0");
-                return `${day}/${month}/${year}`;
-            }
-            return strVal.trim() || "N/A";
-        }
-
-        function normalizeRegNo(rawReg) {
-            if (rawReg === null || rawReg === undefined) return "";
-            return String(rawReg).trim().replace(/\.0$/, "").toUpperCase();
-        }
-
-        function normalizeBib(rawBib) {
-            if (rawBib === null || rawBib === undefined) return "";
-            return String(rawBib).trim().replace(/\.0$/, "").toUpperCase();
-        }
-
-        function normalizePersonKey(rawName) {
-            return String(rawName || "").trim().toUpperCase().replace(/\s+/g, " ");
-        }
-
-        function normalizeCodeKey(rawCode) {
-            return String(rawCode || "").trim().toUpperCase().replace(/\s+/g, " ");
-        }
-
-        function normalizeGroupLabel(rawGroup) {
-            let s = String(rawGroup || "").toUpperCase().replace(/\s+/g, " ").trim();
-            if (!s) return "";
-            s = s.replace(/^UNDER[-\s]?(\d{2})/, "$1 Y").replace(/^U[-\s]?(\d{2})/, "$1 Y");
-            s = s.replace(/^(\d{2})\s*YRS?\s*/, "$1 Y ").replace(/^(\d{2})\s*YEARS?\s*/, "$1 Y ");
-            s = s.replace(/^(\d{2})\s*Y\s*B$/, "$1 Y BOYS").replace(/^(\d{2})\s*Y\s*G$/, "$1 Y GIRLS");
-            s = s.replace(/\bBOYS\s*(\d{2})\s*Y\b/, "$1 Y BOYS").replace(/\bGIRLS\s*(\d{2})\s*Y\b/, "$1 Y GIRLS");
-            s = s.replace(/\s+/g, " ").trim();
-            if (s === "OPEN MEN" || s === "SENIOR MEN" || s === "MEN OPEN") return "MEN";
-            if (s === "OPEN WOMEN" || s === "SENIOR WOMEN" || s === "WOMEN OPEN") return "WOMEN";
-            return s;
-        }
-
-        function looksLikeAgeGroup(val) {
-            const s = normalizeGroupLabel(val);
-            if (!s || s.length > 32) return false;
-            return /^(\d{2}\s*Y)\s*(BOYS|GIRLS|MEN|WOMEN)$/.test(s) ||
-                   /^(MEN|WOMEN)$/.test(s);
-        }
-
-        function normalizeEventLabel(rawEvent) {
-            const s = String(rawEvent || "").toUpperCase().replace(/\s+/g, " ").trim();
-            const aliasMap = {
-                "LJ": "LONG JUMP",
-                "HJ": "HIGH JUMP",
-                "TJ": "TRIPLE JUMP",
-                "PV": "POLE VAULT",
-                "SP": "SHOT PUT",
-                "DT": "DISCUS THROW",
-                "JT": "JAVELIN THROW",
-                "JAV": "JAVELIN THROW",
-                "HT": "HAMMER THROW",
-                "TRA": "TRIATHLON-A",
-                "TRB": "TRIATHLON-B",
-                "TRC": "TRIATHLON-C",
-                "KIJ": "KIDS JAVELIN"
-            };
-            return aliasMap[s] || s;
-        }
-
-        function looksLikeAthleticsEvent(val) {
-            const s = String(val || "").toUpperCase().replace(/\s+/g, " ").trim();
-            if (!s || s.length > 65 || looksLikeAgeGroup(s) || looksLikeRankToken(s) || looksLikeRegNumber(s)) return false;
-            if (/^\d+(\.\d+)?$/.test(s)) return false;
-            if (/(FINAL RESULT|CHAIRMAN CUP|ATHLETICS COMPETITION|ALIPURDUAR|DISTRICT SPORTS|POINT TABLE|COMPETITOR|FATHER|BIRTH|CLUB|SCHOOL|BIB|RANK|POSITION|SCORE|RECORD)/.test(s)) return false;
-            return /\b(\d{2,5}\s*M(ETER|ETRE|TS|TRS)?|RUN|SPRINT|HURDLE|RELAY|WALK|JUMP|THROW|SHOT\s*PUT|DISCUS|JAVELIN|HAMMER|POLE\s*VAULT|TRIATHLON|PENTATHLON|HEPTATHLON|DECATHLON|CROSS\s*COUNTRY|MEDLEY|STEEPLE|LJ|HJ|TJ|PV|SP|DT|JT|HT|KIJ|TRA|TRB|TRC)\b/.test(s) ||
-                   /^\d+X\d+M?/.test(s) ||
-                   /^\d+W$/.test(s);
-        }
-
-        function looksLikeRankToken(val) {
-            const s = String(val || "").toUpperCase().trim();
-            return /^(1|2|3|4|5|6|7|8)(ST|ND|RD|TH)?$/.test(s);
-        }
-
-        function looksLikeRegNumber(val) {
-            const s = String(val || "").trim();
-            return /^\d{5}$/.test(s) || /^\d{2}-\d{2}-\d{2}-\d{2}-\d{4,}$/.test(s);
-        }
-
-        function looksLikePerformanceMark(val) {
-            const s = String(val || "").trim();
-            return /^\d{1,2}[:.]\d{1,2}([:.]\d{1,2})?$/.test(s) || /^\d{3,4}$/.test(s);
-        }
-
-        function getRankOrder(rankStr) {
-            const r = String(rankStr || "").toUpperCase().trim();
-            if (r.startsWith("1")) return 1;
-            if (r.startsWith("2")) return 2;
-            if (r.startsWith("3")) return 3;
-            const num = parseInt(r, 10);
-            return isNaN(num) ? 99 : num;
-        }
-
-        function formatRankLabel(rankStr, rankOrder) {
-            const clean = String(rankStr || "").toUpperCase().trim();
-            if (clean === "1" || clean === "1ST") return "1ST";
-            if (clean === "2" || clean === "2ND") return "2ND";
-            if (clean === "3" || clean === "3RD") return "3RD";
-            if (clean) return clean;
-            if (rankOrder === 1) return "1ST";
-            if (rankOrder === 2) return "2ND";
-            if (rankOrder === 3) return "3RD";
-            return "—";
-        }
-
-        function getPointsForRank(rankOrder, explicitPts) {
-            const parsed = parseFloat(explicitPts);
-            if (!isNaN(parsed)) return parsed;
-            if (rankOrder === 1) return 5;
-            if (rankOrder === 2) return 3;
-            if (rankOrder === 3) return 1;
-            return 0;
-        }
-
-        function escapeHtml(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function getInitials(name) {
-            const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
-            if (parts.length === 0) return "AT";
-            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-        }
-
-        // ============================================================
-        // 3. PHOTO & CLUB NAME RESOLUTION
-        // ============================================================
-        function extractDriveFileId(rawValue) {
-            if (!rawValue) return "";
-            const val = String(rawValue).trim();
-            const patterns = [
-                /\/file\/d\/([a-zA-Z0-9_-]+)/,
-                /[?&]id=([a-zA-Z0-9_-]+)/,
-                /\/d\/([a-zA-Z0-9_-]+)/
-            ];
-            for (const regex of patterns) {
-                const match = val.match(regex);
-                if (match && match[1]) return match[1];
-            }
-            if (/^[a-zA-Z0-9_-]{20,}$/.test(val)) return val;
-            return "";
-        }
-
-        function buildDrivePhotoUrl(rawValue) {
-            if (!rawValue) return "";
-            const fid = extractDriveFileId(rawValue);
-            if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s300`;
-            const val = String(rawValue).trim();
-            if (val.startsWith("http")) return val;
-            return "";
-        }
-
-        function resolveAthletePhoto(record) {
-            const regKey = normalizeRegNo(record.regNo);
-            if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
-                return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
-            }
-            if (regKey && regKey !== "N/A" && masterPhotoMap[regKey]) {
-                const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey]);
-                if (masterUrl) return masterUrl;
-            }
-            if (record.rawPhoto) {
-                const resUrl = buildDrivePhotoUrl(record.rawPhoto);
-                if (resUrl) return resUrl;
-            }
-            const nameKey = normalizePersonKey(record.name);
-            if (nameKey && namePhotoMap[nameKey]) {
-                return namePhotoMap[nameKey];
-            }
-            return "";
-        }
-
-        function isInvalidClubPlaceholder(val) {
-            const s = String(val || "").trim().toUpperCase();
-            return !s || s === "N/A" || s === "NA" || s === "NONE" || s === "NIL" || s === "-" || s === "—" ||
-                   s === "#N/A" || s === "#REF!" || s === "#VALUE!" || s === "UNATTACHED" ||
-                   looksLikeAgeGroup(s) || looksLikeAthleticsEvent(s);
-        }
-
-        function resolveClubDisplayName(rawClub, regNo, athleteName, bib) {
-            let cleaned = String(rawClub || "").replace(/\s+/g, " ").trim();
-
-            if (!isInvalidClubPlaceholder(cleaned)) {
-                const codeKey = normalizeCodeKey(cleaned);
-                if (clubCodeMap[codeKey]) return clubCodeMap[codeKey];
-                return cleaned;
-            }
-
-            const regKey = normalizeRegNo(regNo);
-            const bibKey = normalizeBib(bib);
-            const nameKey = normalizePersonKey(athleteName);
-
-            if (regKey && regKey !== "N/A" && auxClubByReg[regKey]) return auxClubByReg[regKey];
-            if (bibKey && bibKey !== "—" && auxClubByBib[bibKey]) return auxClubByBib[bibKey];
-            if (nameKey && auxClubByName[nameKey]) return auxClubByName[nameKey];
-            if (regKey && regKey !== "N/A" && masterProfileMap[regKey]?.club) return masterProfileMap[regKey].club;
-            if (nameKey && masterClubByName[nameKey]) return masterClubByName[nameKey];
-
-            return "Unattached";
-        }
-
-        // ============================================================
-        // 4. SMART COLUMN DETECTION & MULTI-FORMAT SHEET PARSER
-        // ============================================================
-        function detectColumnMapping(colLabels, rawGridRows) {
-            const map = {
-                headerRowIndex: -1,
-                group: 2,
-                event: 3,
-                rank: 4,
-                bib: 5,
-                score: 6,
-                scoreUnit: 7,
-                record: 8,
-                name: 9,
-                dob: 10,
-                father: 11,
-                regNo: 12,
-                photo: 13,
-                club: 14,
-                points: 16
-            };
-
-            const matchHeaderCells = (cellTexts) => {
-                let foundScoreIdx = -1;
-                let foundUnitIdx = -1;
-                const found = {};
-
-                cellTexts.forEach((raw, idx) => {
-                    const h = String(raw || "").toUpperCase().replace(/\s+/g, " ").trim();
-                    if (!h) return;
-
-                    if (h === "GROUP" || h.endsWith("/GROUP") || h.includes("AGE GROUP")) found.group = idx;
-                    else if (h === "EVENTS" || h === "EVENT" || h.endsWith("/EVENTS") || h.endsWith("/EVENT")) found.event = idx;
-                    else if (h === "RANK" || h === "POSITION" || h === "POS" || h.endsWith("/POSITION") || h.endsWith("/RANK")) found.rank = idx;
-                    else if (h.includes("BIB") || h === "CHEST NO" || h === "CHEST NO.") found.bib = idx;
-                    else if (h === "SCORE" || h.endsWith("/SCORE") || h.includes("TIMING") || h.includes("TIME") || h.includes("DISTANCE") || h.includes("MARK") || h.includes("PERFORMANCE")) {
-                        if (foundScoreIdx === -1) {
-                            foundScoreIdx = idx;
-                            found.score = idx;
-                        } else if (foundUnitIdx === -1) {
-                            foundUnitIdx = idx;
-                            found.scoreUnit = idx;
-                        }
-                    }
-                    else if (h.includes("RECORD")) found.record = idx;
-                    else if (h.includes("COMPETITOR") || h.includes("ATHLETE") || h.includes("PLAYER") || h === "NAME" || h.endsWith("/NAME OF COMPETITOR")) {
-                        if (found.name === undefined) found.name = idx;
-                    }
-                    else if (h.includes("BIRTH") || h === "DOB") {
-                        if (found.dob === undefined) found.dob = idx;
-                    }
-                    else if (h.includes("FATHER")) {
-                        if (found.father === undefined) found.father = idx;
-                    }
-                    else if (h.includes("REG")) found.regNo = idx;
-                    else if (h.includes("PHOTO")) found.photo = idx;
-                    else if (
-                        (h.includes("CLUB") && !h.includes("CODE")) ||
-                        h.includes("SCHOOL") ||
-                        h.includes("UNIT") ||
-                        h.includes("INSTITUTION") ||
-                        h.includes("TEAM")
-                    ) {
-                        if (found.club === undefined) found.club = idx;
-                    }
-                    else if (h === "POINT" || h === "POINTS" || h === "PTS" || h.endsWith("/POINT")) found.points = idx;
-                });
-
-                if (found.name !== undefined || found.group !== undefined || found.event !== undefined) {
-                    return found;
-                }
-                return null;
-            };
-
-            const fromCols = matchHeaderCells(colLabels);
-            if (fromCols) {
-                Object.assign(map, fromCols);
-                if (fromCols.scoreUnit === undefined) map.scoreUnit = -1;
-                return map;
-            }
-
-            const scanLimit = Math.min(rawGridRows.length, 20);
-            for (let r = 0; r < scanLimit; r++) {
-                const cells = rawGridRows[r] || [];
-                const fromRow = matchHeaderCells(cells);
-                if (fromRow && Object.keys(fromRow).length >= 3) {
-                    Object.assign(map, fromRow);
-                    map.headerRowIndex = r;
-                    if (fromRow.scoreUnit === undefined) map.scoreUnit = -1;
-                    return map;
-                }
-            }
-
-            // Content-based column inference when headers are merged or unlabeled
-            const maxCols = rawGridRows.reduce((m, r) => Math.max(m, (r || []).length), 0);
-            const stats = Array.from({ length: maxCols }, (_, idx) => ({
-                idx,
-                nonEmpty: 0,
-                groupHits: 0,
-                eventHits: 0,
-                rankHits: 0,
-                regHits: 0,
-                perfHits: 0,
-                alphaHits: 0,
-                distinctAlpha: new Set()
-            }));
-
-            rawGridRows.forEach((row) => {
-                (row || []).forEach((raw, idx) => {
-                    const val = String(raw || "").trim();
-                    if (!val) return;
-                    const st = stats[idx];
-                    st.nonEmpty++;
-                    if (looksLikeAgeGroup(val)) st.groupHits++;
-                    if (looksLikeAthleticsEvent(val)) st.eventHits++;
-                    if (looksLikeRankToken(val)) st.rankHits++;
-                    if (looksLikeRegNumber(val)) st.regHits++;
-                    if (looksLikePerformanceMark(val)) st.perfHits++;
-                    if (/^[A-Za-z][A-Za-z\s.'()-]{2,}$/.test(val) && !looksLikeAgeGroup(val) && !looksLikeAthleticsEvent(val)) {
-                        st.alphaHits++;
-                        st.distinctAlpha.add(val.toUpperCase());
-                    }
-                });
-            });
-
-            const bestGroup = [...stats].sort((a, b) => b.groupHits - a.groupHits)[0];
-            const bestEvent = [...stats].filter(s => s.idx !== bestGroup?.idx).sort((a, b) => b.eventHits - a.eventHits)[0];
-            const bestRank = [...stats].filter(s => s.idx !== bestGroup?.idx && s.idx !== bestEvent?.idx).sort((a, b) => b.rankHits - a.rankHits)[0];
-
-            if (bestGroup && bestGroup.groupHits >= 2) map.group = bestGroup.idx;
-            if (bestEvent && bestEvent.eventHits >= 2) map.event = bestEvent.idx;
-            if (bestRank && bestRank.rankHits >= 2) map.rank = bestRank.idx;
-
-            const alphaCols = stats
-                .filter(s => s.idx !== map.group && s.idx !== map.event && s.idx !== map.rank && s.alphaHits >= 3)
-                .sort((a, b) => b.distinctAlpha.size - a.distinctAlpha.size);
-
-            if (alphaCols.length >= 1) map.name = alphaCols[0].idx;
-            if (alphaCols.length >= 2) {
-                const clubCandidate = alphaCols[alphaCols.length - 1];
-                if (clubCandidate.idx !== map.name) map.club = clubCandidate.idx;
-            }
-
-            const bestReg = [...stats].filter(s => s.idx !== map.name && s.idx !== map.club).sort((a, b) => b.regHits - a.regHits)[0];
-            if (bestReg && bestReg.regHits >= 2) map.regNo = bestReg.idx;
-
-            const bestPerf = [...stats].filter(s => s.idx !== map.name && s.idx !== map.club && s.idx !== map.regNo && s.idx !== map.rank).sort((a, b) => b.perfHits - a.perfHits)[0];
-            if (bestPerf && bestPerf.perfHits >= 2) {
-                map.score = bestPerf.idx;
-                map.scoreUnit = -1;
-            }
-
-            return map;
-        }
-
-        function extractMeetTitle(colLabels, rawGridRows) {
-            const candidates = [...colLabels];
-            for (let r = 0; r < Math.min(rawGridRows.length, 5); r++) {
-                (rawGridRows[r] || []).forEach(v => { if (v) candidates.push(v); });
-            }
-            for (const txt of candidates) {
-                const lines = String(txt).split(/[\n\/]/).map(s => s.trim()).filter(Boolean);
-                for (const line of lines) {
-                    if (/athletics|competition|championship|chairman cup|school games/i.test(line) && line.length > 12 && line.length < 110) {
-                        return line.toUpperCase();
-                    }
-                }
-            }
-            return "";
-        }
-
-        function processRawGridRows(colLabels, rawGridRows, tabHint = "") {
-            const colMap = detectColumnMapping(colLabels, rawGridRows);
-            const detectedTitle = extractMeetTitle(colLabels, rawGridRows);
-            if (detectedTitle) {
-                document.getElementById("meet-main-title").textContent = detectedTitle;
-            }
-
-            // Capture any side-by-side club code legend on the sheet
-            for (let i = 0; i < rawGridRows.length; i++) {
-                const row = rawGridRows[i] || [];
-                for (let colIdx = 16; colIdx < row.length - 1; colIdx++) {
-                    const codeVal = String(row[colIdx] || "").trim();
-                    const fullNameVal = String(row[colIdx + 1] || "").trim();
-                    if (
-                        codeVal && fullNameVal && codeVal.length <= 16 && fullNameVal.length > 4 &&
-                        !/^\d+(\.\d+)?$/.test(fullNameVal) &&
-                        !["CLUB", "RANK", "GROUP", "EVENTS", "TOTAL"].includes(codeVal.toUpperCase())
-                    ) {
-                        clubCodeMap[normalizeCodeKey(codeVal)] = fullNameVal.replace(/\s+/g, " ");
-                    }
-                }
-            }
-
-            const defaultTabGroup = looksLikeAgeGroup(tabHint) ? normalizeGroupLabel(tabHint) : "";
-            const parsedResults = [];
-            let lastValidGroup = defaultTabGroup;
-            let lastValidEvent = "";
-
-            for (let i = 0; i < rawGridRows.length; i++) {
-                const row = rawGridRows[i] || [];
-                const nonEmpty = row.map(c => String(c || "").trim()).filter(Boolean);
-                if (nonEmpty.length === 0) continue;
-
-                // Detect standalone section banners (e.g., "14 Y BOYS" or "100M" above medalist rows)
-                const bannerGroup = nonEmpty.find(c => looksLikeAgeGroup(c));
-                const bannerEvent = nonEmpty.find(c => looksLikeAthleticsEvent(c));
-                const hasRankToken = nonEmpty.some(c => looksLikeRankToken(c));
-
-                if (nonEmpty.length <= 3 && (bannerGroup || bannerEvent) && !hasRankToken) {
-                    if (bannerGroup) lastValidGroup = normalizeGroupLabel(bannerGroup);
-                    if (bannerEvent) lastValidEvent = normalizeEventLabel(bannerEvent);
-                    continue;
-                }
-
-                if (i <= colMap.headerRowIndex) continue;
-
-                let group = String(row[colMap.group] || "").trim();
-                let eventName = String(row[colMap.event] || "").trim();
-                const rankRaw = String(row[colMap.rank] || "").trim().toUpperCase();
-                const bib = colMap.bib >= 0 ? String(row[colMap.bib] || "").trim() : "";
-                const scoreVal = colMap.score >= 0 ? String(row[colMap.score] || "").trim() : "";
-                const scoreUnit = colMap.scoreUnit >= 0 ? String(row[colMap.scoreUnit] || "").trim() : "";
-                const dsgaRecord = colMap.record >= 0 ? String(row[colMap.record] || "").trim() : "";
-                let athleteName = String(row[colMap.name] || "").trim();
-                const dob = colMap.dob >= 0 ? (String(row[colMap.dob] || "").trim() || "N/A") : "N/A";
-                const fatherName = colMap.father >= 0 ? String(row[colMap.father] || "").trim() : "";
-                const regNo = colMap.regNo >= 0 ? String(row[colMap.regNo] || "").trim() : "";
-                const rawPhoto = colMap.photo >= 0 ? String(row[colMap.photo] || "").trim() : "";
-                let rawClubName = colMap.club >= 0 ? String(row[colMap.club] || "").trim() : "";
-                const pointsRaw = colMap.points >= 0 ? String(row[colMap.points] || "").trim() : "";
-
-                // Auto-fix swapped or shifted Group / Event cells on the row
-                if (looksLikeAthleticsEvent(group) && looksLikeAgeGroup(eventName)) {
-                    const tmp = group;
-                    group = eventName;
-                    eventName = tmp;
-                }
-                if (!looksLikeAgeGroup(group)) {
-                    const altGroup = row.find((cell, idx) => idx !== colMap.name && idx !== colMap.club && looksLikeAgeGroup(cell));
-                    if (altGroup) group = altGroup.trim();
-                }
-                if (!eventName || !looksLikeAthleticsEvent(eventName)) {
-                    const altEvent = row.find((cell, idx) =>
-                        idx !== colMap.name && idx !== colMap.club && idx !== colMap.group && idx !== colMap.rank &&
-                        looksLikeAthleticsEvent(cell)
-                    );
-                    if (altEvent) eventName = altEvent.trim();
-                }
-
-                // Fill-down merged/blank Group & Event headers
-                if (group && looksLikeAgeGroup(group)) {
-                    group = normalizeGroupLabel(group);
-                    lastValidGroup = group;
-                } else if (lastValidGroup) {
-                    group = lastValidGroup;
-                } else if (defaultTabGroup) {
-                    group = defaultTabGroup;
-                }
-
-                if (eventName && eventName.toUpperCase() !== "EVENTS" && eventName.toUpperCase() !== "EVENT" && !looksLikeAgeGroup(eventName)) {
-                    eventName = normalizeEventLabel(eventName);
-                    lastValidEvent = eventName;
-                } else if (athleteName && lastValidEvent) {
-                    eventName = lastValidEvent;
-                }
-
-                // Recover athleteName if columns shifted on this row
-                if (!athleteName || looksLikeAgeGroup(athleteName) || looksLikeAthleticsEvent(athleteName) || looksLikeRankToken(athleteName)) {
-                    const candidates = row
-                        .map((cell, idx) => ({ txt: String(cell || "").trim(), idx }))
-                        .filter(item =>
-                            item.idx !== colMap.club &&
-                            item.txt.length >= 3 &&
-                            /[A-Za-z]{3,}/.test(item.txt) &&
-                            !looksLikeAgeGroup(item.txt) &&
-                            !looksLikeAthleticsEvent(item.txt) &&
-                            !looksLikeRankToken(item.txt) &&
-                            !looksLikeRegNumber(item.txt) &&
-                            !looksLikePerformanceMark(item.txt)
-                        );
-                    athleteName = candidates.length > 0 ? candidates[0].txt : "";
-                }
-
-                // Prevent Age Group or Event tokens from leaking into Club
-                if (looksLikeAgeGroup(rawClubName) || looksLikeAthleticsEvent(rawClubName)) {
-                    rawClubName = "";
-                }
-
-                const isHeaderRow =
-                    group.toUpperCase() === "GROUP" ||
-                    athleteName.toUpperCase().includes("NAME OF") ||
-                    athleteName.toUpperCase() === "COMPETITOR" ||
-                    group.toUpperCase().includes("FINAL RESULT") ||
-                    group.toUpperCase().includes("DSGA") ||
-                    group.toUpperCase().includes("DISTRICT COUNCIL");
-
-                if (!isHeaderRow && group && eventName && athleteName) {
-                    const rankOrder = getRankOrder(rankRaw);
-                    const rank = formatRankLabel(rankRaw, rankOrder);
-                    const performance = [scoreVal, scoreUnit].filter(Boolean).join(" ").trim() || "—";
-                    const pts = getPointsForRank(rankOrder, pointsRaw);
-                    const resolvedClub = resolveClubDisplayName(rawClubName, regNo, athleteName, bib);
-
-                    parsedResults.push({
-                        id: 0,
-                        group: normalizeGroupLabel(group),
-                        event: normalizeEventLabel(eventName),
-                        rank,
-                        rankOrder,
-                        bib: bib || "—",
-                        scoreVal,
-                        scoreUnit,
-                        performance,
-                        record: dsgaRecord,
-                        name: athleteName,
-                        dob,
-                        fatherName: fatherName || "N/A",
-                        regNo: regNo || "N/A",
-                        rawPhoto,
-                        rawClub: rawClubName,
-                        club: resolvedClub,
-                        points: pts
-                    });
-                }
-            }
-
-            return parsedResults;
-        }
-
-        function rebuildClubPointRows() {
-            const unitStatsMap = {};
-            allResults.forEach(r => {
-                const cleanClub = r.club || "Unattached";
-                if (!cleanClub || cleanClub === "Unattached") return;
-                if (!unitStatsMap[cleanClub]) {
-                    unitStatsMap[cleanClub] = { club: cleanClub, gold: 0, silver: 0, bronze: 0, medals: 0, total: 0 };
-                }
-                if (r.rankOrder === 1) { unitStatsMap[cleanClub].gold++; unitStatsMap[cleanClub].medals++; }
-                else if (r.rankOrder === 2) { unitStatsMap[cleanClub].silver++; unitStatsMap[cleanClub].medals++; }
-                else if (r.rankOrder === 3) { unitStatsMap[cleanClub].bronze++; unitStatsMap[cleanClub].medals++; }
-                unitStatsMap[cleanClub].total += r.points;
-            });
-
-            const sortedUnits = Object.values(unitStatsMap).sort((a, b) =>
-                b.total - a.total || b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze || a.club.localeCompare(b.club)
-            );
-            clubPointRows = sortedUnits.map((u, idx) => ({ rank: idx + 1, ...u }));
-        }
-
-        function mergeParsedTabRows(newRows) {
-            if (!newRows || newRows.length === 0) return 0;
-
-            const sig = newRows
-                .slice(0, 6)
-                .map(r => `${r.group}|${r.event}|${r.rank}|${r.name}`)
-                .join("||");
-            if (parsedTabSignatures.has(sig)) return 0;
-            parsedTabSignatures.add(sig);
-
-            const existingKeys = new Set(
-                allResults.map(r => `${r.group}|${r.event}|${r.rank}|${normalizePersonKey(r.name)}`)
-            );
-
-            let addedCount = 0;
-            newRows.forEach(r => {
-                const rowKey = `${r.group}|${r.event}|${r.rank}|${normalizePersonKey(r.name)}`;
-                if (!existingKeys.has(rowKey)) {
-                    existingKeys.add(rowKey);
-                    r.id = allResults.length + 1;
-                    allResults.push(r);
-                    addedCount++;
-                }
-            });
-
-            if (addedCount > 0) {
-                rebuildClubPointRows();
-                resultSheetLoaded = true;
-                onDataReady();
-            }
-            return addedCount;
-        }
-
-        // ============================================================
-        // 5. LIVE JSONP & CSV FALLBACK DATA SYNC
-        // ============================================================
-        function parseCsvGrid(csvText) {
-            const rows = [];
-            let currentRow = [];
-            let currentCell = "";
-            let inQuotes = false;
-
-            for (let i = 0; i < csvText.length; i++) {
-                const ch = csvText[i];
-                const next = csvText[i + 1];
-                if (inQuotes) {
-                    if (ch === '"' && next === '"') {
-                        currentCell += '"';
-                        i++;
-                    } else if (ch === '"') {
-                        inQuotes = false;
-                    } else {
-                        currentCell += ch;
-                    }
-                } else if (ch === '"') {
-                    inQuotes = true;
-                } else if (ch === ",") {
-                    currentRow.push(currentCell.trim());
-                    currentCell = "";
-                } else if (ch === "\r" && next === "\n") {
-                    currentRow.push(currentCell.trim());
-                    rows.push(currentRow);
-                    currentRow = [];
-                    currentCell = "";
-                    i++;
-                } else if (ch === "\n" || ch === "\r") {
-                    currentRow.push(currentCell.trim());
-                    rows.push(currentRow);
-                    currentRow = [];
-                    currentCell = "";
-                } else {
-                    currentCell += ch;
-                }
-            }
-            if (currentCell.length > 0 || currentRow.length > 0) {
-                currentRow.push(currentCell.trim());
-                rows.push(currentRow);
-            }
-            return rows;
-        }
-
-        async function tryCsvFallbackFetch() {
-            const syncIcon = document.getElementById("sync-icon");
-            try {
-                const csvUrl = `https://docs.google.com/spreadsheets/d/${RESULT_SHEET_ID}/gviz/tq?tqx=out:csv&_ts=${Date.now()}`;
-                const resp = await fetch(csvUrl, { cache: "no-store" });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const csvText = await resp.text();
-                if (!csvText || csvText.trim().startsWith("<!DOCTYPE html")) {
-                    throw new Error("Sheet is not publicly accessible.");
-                }
-                const grid = parseCsvGrid(csvText);
-                if (grid.length > 1) {
-                    const parsed = processRawGridRows(grid[0], grid, "");
-                    if (parsed.length > 0) {
-                        if (syncIcon) syncIcon.classList.remove("fa-spin");
-                        mergeParsedTabRows(parsed);
-                        return;
-                    }
-                }
-            } catch (err) {
-                console.warn("2022 CSV fallback error:", err);
-            }
-
-            if (syncIcon) syncIcon.classList.remove("fa-spin");
-            if (allResults.length === 0) {
-                showErrorState(
-                    "Unable to sync 2022 Result Sheet",
-                    "Please make sure the 2022 Google Spreadsheet sharing is set to 'Anyone with the link can view' and click Retry."
-                );
-            }
-        }
-
-        window.handleTabResultResponse = function (response, tabHint = "") {
-            completedTabRequests++;
-            const syncIcon = document.getElementById("sync-icon");
-
-            if (response && response.status === "ok" && response.table) {
-                const colLabels = (response.table.cols || []).map(c => (c && c.label) ? c.label : "");
-                const rawGridRows = (response.table.rows || []).map(r => {
-                    const cells = r.c || [];
-                    return cells.map(cell => {
-                        const txt = getCellText(cell);
-                        if (/^\d{4}-\d{2}-\d{2}$/.test(txt) || (cell && typeof cell.v === "string" && cell.v.startsWith("Date("))) {
-                            return formatCellDate(cell);
-                        }
-                        return txt;
-                    });
-                });
-
-                const parsedResults = processRawGridRows(colLabels, rawGridRows, tabHint);
-                mergeParsedTabRows(parsedResults);
-            }
-
-            if (completedTabRequests >= CANDIDATE_TABS.length) {
-                if (fallbackTimer) {
-                    clearTimeout(fallbackTimer);
-                    fallbackTimer = null;
-                }
-                if (allResults.length === 0) {
-                    tryCsvFallbackFetch();
-                } else if (syncIcon) {
-                    syncIcon.classList.remove("fa-spin");
-                }
-            }
-        };
-
-        CANDIDATE_TABS.forEach((tabName, idx) => {
-            window[`handle2022Tab_${idx}`] = function (response) {
-                window.handleTabResultResponse(response, tabName);
-            };
+        <div>
+          <label for="groupFilter" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Age Group</label>
+          <select id="groupFilter" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
+            <option value="">All Age Groups</option>
+          </select>
+        </div>
+        <div>
+          <label for="eventFilter" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Event</label>
+          <select id="eventFilter" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
+            <option value="">All Events</option>
+          </select>
+        </div>
+        <div>
+          <label for="rankFilter" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Position / Medal</label>
+          <select id="rankFilter" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
+            <option value="">All Positions</option>
+            <option value="1ST">1st Place (Gold)</option>
+            <option value="2ND">2nd Place (Silver)</option>
+            <option value="3RD">3rd Place (Bronze)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div class="flex-1 max-w-md">
+          <select id="clubFilter" class="w-full px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
+            <option value="">All Participating Clubs / Schools</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span id="filteredCount" class="text-xs font-extrabold text-saffron-700">Showing 0 records</span>
+          <button onclick="resetFilters()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: EVENT-WISE RESULTS TABLE WITH PHOTOS -->
+    <section id="eventsView" class="bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden print-shadow-none">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-athleticNavy text-white uppercase text-[11px] tracking-wider">
+              <th class="py-3 px-3 font-bold whitespace-nowrap">Group</th>
+              <th class="py-3 px-3 font-bold whitespace-nowrap">Event</th>
+              <th class="py-3 px-3 font-bold whitespace-nowrap">Rank</th>
+              <th class="py-3 px-3 font-bold whitespace-nowrap">Bib</th>
+              <th class="py-3 px-3 font-bold whitespace-nowrap">Score / Timing</th>
+              <th class="py-3 px-3 font-bold">Athlete &amp; Photo</th>
+              <th class="py-3 px-3 font-bold whitespace-nowrap">Reg. No.</th>
+              <th class="py-3 px-3 font-bold">Father's Name</th>
+              <th class="py-3 px-3 font-bold whitespace-nowrap">DOB</th>
+              <th class="py-3 px-3 font-bold">Club / Institution</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+      <div id="emptyTableNotice" class="hidden p-8 text-center text-sm text-slate-500">
+        No matching records found for the selected filter criteria.
+      </div>
+    </section>
+
+    <!-- VIEW 2: PODIUM PHOTO CARDS GRID -->
+    <section id="cardsView" class="hidden">
+      <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="emptyCardsNotice" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center text-sm text-slate-500">
+        No matching athletes found for the selected filter criteria.
+      </div>
+    </section>
+
+    <!-- VIEW 3: CLUB-WISE POINT TABLE -->
+    <section id="clubsView" class="hidden bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden print-shadow-none">
+      <div class="bg-athleticNavy text-white px-4 py-3 flex items-center justify-between">
+        <h2 class="font-display text-sm sm:text-base font-extrabold">
+          <i class="fa-solid fa-ranking-star text-saffron-400 mr-2"></i>2022 Club-Wise Point Table
+        </h2>
+        <span class="text-xs text-slate-300 font-semibold">7th Chairman Cup Inter Club Athletic Meet</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 uppercase text-[10px] sm:text-[11px] font-extrabold border-b border-slate-200">
+              <th class="py-2.5 px-3">Rank</th>
+              <th class="py-2.5 px-3">Name of the Club</th>
+              <th class="py-2.5 px-2 text-center">14Y B</th>
+              <th class="py-2.5 px-2 text-center">14Y G</th>
+              <th class="py-2.5 px-2 text-center">16Y B</th>
+              <th class="py-2.5 px-2 text-center">16Y G</th>
+              <th class="py-2.5 px-2 text-center">18Y B</th>
+              <th class="py-2.5 px-2 text-center">18Y G</th>
+              <th class="py-2.5 px-2 text-center">20Y B</th>
+              <th class="py-2.5 px-2 text-center">20Y G</th>
+              <th class="py-2.5 px-2 text-center">Men</th>
+              <th class="py-2.5 px-2 text-center">Women</th>
+              <th class="py-2.5 px-3 text-center bg-saffron-50 text-saffron-800">Total</th>
+            </tr>
+          </thead>
+          <tbody id="clubPointsBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
+      <p class="font-semibold text-white">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
+      <div class="flex flex-wrap gap-3 font-semibold">
+        <a href="index.html" class="hover:text-saffron-400">Home</a>
+        <a href="athlete-profile.html" class="hover:text-saffron-400">Athlete Profile</a>
+        <a href="registraion.html" class="hover:text-saffron-400">Find Reg. No.</a>
+        <a href="result2026.html" class="hover:text-saffron-400">2026</a>
+        <a href="result2025.html" class="hover:text-saffron-400">2025</a>
+        <a href="result2024.html" class="hover:text-saffron-400">2024</a>
+        <a href="result2023.html" class="hover:text-saffron-400">2023</a>
+        <a href="result2022.html" class="text-saffron-400 font-bold">2022</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const RESULT_2022_SHEET_ID = "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4";
+    const RESULT_2022_TAB = "RESULT";
+
+    // Master & Photo Index Sheet for cross-referencing athlete photos by Reg. No.
+    const MASTER_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
+
+    let allResults = [];
+    let clubStandings = [];
+    const photoIndexMap = {};
+    const masterPhotoMap = {};
+    let currentView = "events";
+
+    function normalizeReg(val) {
+      return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function extractDriveFileId(rawValue) {
+      if (!rawValue) return "";
+      const val = String(rawValue).trim();
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/,
+        /\/d\/([a-zA-Z0-9_-]+)/
+      ];
+      for (const regex of patterns) {
+        const match = val.match(regex);
+        if (match && match[1]) return match[1];
+      }
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(val)) return val;
+      return "";
+    }
+
+    function resolveAthletePhotoUrl(item) {
+      // 1. Direct photo column (Col L) in 2022 result sheet
+      if (item.rawPhoto) {
+        const fid = extractDriveFileId(item.rawPhoto);
+        if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s240`;
+        if (item.rawPhoto.startsWith("http")) return item.rawPhoto;
+      }
+      // 2. PHOTO_INDEX lookup by Reg. No.
+      const key = normalizeReg(item.regNo);
+      if (key && photoIndexMap[key]) {
+        return `https://lh3.googleusercontent.com/d/${photoIndexMap[key]}=s240`;
+      }
+      // 3. MASTER sheet photo lookup by Reg. No.
+      if (key && masterPhotoMap[key]) {
+        return `https://lh3.googleusercontent.com/d/${masterPhotoMap[key]}=s240`;
+      }
+      return "";
+    }
+
+    function getCellText(cell) {
+      if (!cell) return "";
+      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
+      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+      return "";
+    }
+
+    function formatDateCell(cell) {
+      if (!cell) return "";
+      if (cell.f) return String(cell.f).trim();
+      if (cell.v === null || cell.v === undefined) return "";
+      const str = String(cell.v).trim();
+      const m = str.match(/^Date\((\d+),(\d+),(\d+)\)/);
+      if (m) {
+        return `${String(parseInt(m[3], 10)).padStart(2, "0")}/${String(parseInt(m[2], 10) + 1).padStart(2, "0")}/${m[1]}`;
+      }
+      return str;
+    }
+
+    function formatRankBadge(rank) {
+      const r = String(rank || "").trim().toUpperCase();
+      if (r === "1ST" || r === "1") {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">🥇 1ST</span>`;
+      }
+      if (r === "2ND" || r === "2") {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-800 border border-slate-300">🥈 2ND</span>`;
+      }
+      if (r === "3RD" || r === "3") {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-800 border border-orange-300">🥉 3RD</span>`;
+      }
+      return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
+    }
+
+    // Photo Index Callback
+    window.handlePhotoIndex2022 = function (res) {
+      if (res && res.status === "ok" && res.table) {
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const key = normalizeReg(getCellText(c[0]));
+          const fid = extractDriveFileId(getCellText(c[1]));
+          if (key && fid) photoIndexMap[key] = fid;
         });
-
-        window.handleAuxClubTabResponse = function (response) {
-            if (!response || response.status !== "ok" || !response.table) return;
-            const rows = response.table.rows || [];
-            if (rows.length === 0) return;
-
-            let bibIdx = -1, regIdx = -1, nameIdx = -1, clubIdx = -1, codeIdx = -1;
-            const scanLimit = Math.min(rows.length, 6);
-            for (let r = 0; r < scanLimit; r++) {
-                const cells = (rows[r].c || []).map(c => getCellText(c).toUpperCase());
-                cells.forEach((h, idx) => {
-                    if (h.includes("BIB")) bibIdx = idx;
-                    else if (h.includes("REG")) regIdx = idx;
-                    else if (h.includes("COMPETITOR") || h.includes("ATHLETE") || h.includes("PLAYER") || h === "NAME") nameIdx = idx;
-                    else if (h.includes("CODE")) codeIdx = idx;
-                    else if (h.includes("CLUB") || h.includes("SCHOOL") || h.includes("UNIT") || h.includes("INSTITUTION")) clubIdx = idx;
-                });
-                if (clubIdx !== -1) break;
-            }
-
-            for (let i = 0; i < rows.length; i++) {
-                const c = rows[i].c || [];
-                const clubVal = clubIdx >= 0 ? getCellText(c[clubIdx]) : "";
-                if (isInvalidClubPlaceholder(clubVal)) continue;
-
-                const cleanClub = clubVal.replace(/\s+/g, " ").trim();
-                const codeVal = codeIdx >= 0 ? getCellText(c[codeIdx]) : "";
-                const regVal = regIdx >= 0 ? normalizeRegNo(getCellText(c[regIdx])) : "";
-                const bibVal = bibIdx >= 0 ? normalizeBib(getCellText(c[bibIdx])) : "";
-                const nameVal = nameIdx >= 0 ? normalizePersonKey(getCellText(c[nameIdx])) : "";
-
-                if (codeVal) clubCodeMap[normalizeCodeKey(codeVal)] = cleanClub;
-                if (regVal && regVal !== "N/A") auxClubByReg[regVal] = cleanClub;
-                if (bibVal && bibVal !== "—") auxClubByBib[bibVal] = cleanClub;
-                if (nameVal) auxClubByName[nameVal] = cleanClub;
-            }
-
-            if (resultSheetLoaded) {
-                let updated = false;
-                allResults.forEach(r => {
-                    const resolved = resolveClubDisplayName(r.rawClub, r.regNo, r.name, r.bib);
-                    if (resolved !== r.club) {
-                        r.club = resolved;
-                        updated = true;
-                    }
-                });
-                if (updated) {
-                    rebuildClubPointRows();
-                    onDataReady();
-                }
-            }
-        };
-
-        window.handlePhotoIndexResponse = function (response) {
-            if (response && response.status === "ok" && response.table) {
-                const rows = response.table.rows || [];
-                for (let i = 0; i < rows.length; i++) {
-                    const c = rows[i].c || [];
-                    const regNo = normalizeRegNo(getCellText(c[0]));
-                    const fileId = extractDriveFileId(getCellText(c[1]));
-                    if (regNo && fileId) {
-                        photoIdMap[regNo] = fileId;
-                    }
-                }
-            }
-            onPhotoMapUpdated();
-        };
-
-        window.handleMasterRegResponse = function (response) {
-            if (response && response.status === "ok" && response.table) {
-                const rows = response.table.rows || [];
-                for (let i = 0; i < rows.length; i++) {
-                    const c = rows[i].c || [];
-                    const clubName = getCellText(c[1]);
-                    const name = getCellText(c[3]);
-                    const regNo = normalizeRegNo(getCellText(c[4]));
-                    if (!regNo || name.toUpperCase() === "NAME OF THE COMPETITORS") continue;
-
-                    const rawPhoto = getCellText(c[8]);
-                    if (rawPhoto) masterPhotoMap[regNo] = rawPhoto;
-
-                    const resolvedPhoto = (photoIdMap[regNo] ? `https://lh3.googleusercontent.com/d/${photoIdMap[regNo]}=s300` : "") || buildDrivePhotoUrl(rawPhoto);
-                    const normName = normalizePersonKey(name);
-                    if (normName && resolvedPhoto && !namePhotoMap[normName]) {
-                        namePhotoMap[normName] = resolvedPhoto;
-                    }
-                    if (normName && !isInvalidClubPlaceholder(clubName) && !masterClubByName[normName]) {
-                        masterClubByName[normName] = clubName.replace(/\s+/g, " ").trim();
-                    }
-
-                    masterProfileMap[regNo] = {
-                        name,
-                        fatherName: getCellText(c[5]),
-                        dob: formatCellDate(c[6]),
-                        club: !isInvalidClubPlaceholder(clubName) ? clubName.replace(/\s+/g, " ").trim() : ""
-                    };
-                }
-            }
-            onPhotoMapUpdated();
-        };
-
-        function onPhotoMapUpdated() {
-            const indexCount = Object.keys(photoIdMap).length;
-            const masterCount = Object.keys(masterPhotoMap).length;
-            const badge = document.getElementById("photo-sync-badge");
-
-            if (badge && (indexCount > 0 || masterCount > 0)) {
-                const totalMapped = Math.max(indexCount, masterCount);
-                badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg";
-                badge.innerHTML = `<i class="fa-solid fa-camera text-emerald-600 mr-1"></i>${totalMapped} Reg. Photos Linked`;
-            }
-
-            if (resultSheetLoaded) {
-                let clubChanged = false;
-                allResults.forEach((r) => {
-                    const regKey = normalizeRegNo(r.regNo);
-                    const profile = masterProfileMap[regKey];
-                    if (profile) {
-                        if ((!r.fatherName || r.fatherName === "N/A") && profile.fatherName) {
-                            r.fatherName = profile.fatherName;
-                        }
-                        if ((!r.dob || r.dob === "N/A") && profile.dob && profile.dob !== "N/A") {
-                            r.dob = profile.dob;
-                        }
-                    }
-                    const resolvedClub = resolveClubDisplayName(r.rawClub, r.regNo, r.name, r.bib);
-                    if (resolvedClub !== r.club) {
-                        r.club = resolvedClub;
-                        clubChanged = true;
-                    }
-                });
-
-                if (clubChanged) {
-                    rebuildClubPointRows();
-                    populateDropdownFilters();
-                }
-
-                applyAllFilters();
-                if (activeModalRecordId !== null) {
-                    openAthleteModal(activeModalRecordId);
-                }
-            }
-        }
-
-        function loadJsonpQuery(sheetId, tabName, query, handlerName, isPrimary, uniqueSuffix = "") {
-            const scriptId = `script-${handlerName}${uniqueSuffix ? "-" + uniqueSuffix : ""}`;
-            const oldScript = document.getElementById(scriptId);
-            if (oldScript) oldScript.remove();
-
-            const script = document.createElement("script");
-            script.id = scriptId;
-            const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
-            const sheetParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
-            script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${sheetParam}tq=${encodeURIComponent(query)}&tqx=${tqx}&_ts=${Date.now()}`;
-            script.onerror = function () {
-                if (isPrimary && allResults.length === 0) {
-                    tryCsvFallbackFetch();
-                }
-            };
-            document.body.appendChild(script);
-        }
-
-        function loadAllDataSources() {
-            if (fallbackTimer) {
-                clearTimeout(fallbackTimer);
-                fallbackTimer = null;
-            }
-            allResults = [];
-            parsedTabSignatures.clear();
-            completedTabRequests = 0;
-            resultSheetLoaded = false;
-
-            CANDIDATE_TABS.forEach((tabName, idx) => {
-                loadJsonpQuery(RESULT_SHEET_ID, tabName, "SELECT *", `handle2022Tab_${idx}`, idx === 0, `tab-${idx}`);
-            });
-
-            fallbackTimer = setTimeout(() => {
-                if (!resultSheetLoaded) {
-                    tryCsvFallbackFetch();
-                }
-            }, 6000);
-
-            AUX_ENTRY_TABS.forEach((auxTab, idx) => {
-                loadJsonpQuery(RESULT_SHEET_ID, auxTab, "SELECT *", "handleAuxClubTabResponse", false, `aux-${idx}`);
-            });
-            loadJsonpQuery(REG_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A, B", "handlePhotoIndexResponse", false);
-            loadJsonpQuery(REG_SHEET_ID, MASTER_TAB, "SELECT A, B, C, D, E, F, G, H, I", "handleMasterRegResponse", false);
-        }
-
-        function refreshLiveSheet(manual = false) {
-            const syncIcon = document.getElementById("sync-icon");
-            if (syncIcon) syncIcon.classList.add("fa-spin");
-            if (manual) {
-                document.getElementById("error-state").classList.add("hidden");
-            }
-            loadAllDataSources();
-        }
-
-        function showErrorState(title, desc) {
-            document.getElementById("loading-state").classList.add("hidden");
-            document.getElementById("podium-view-container").classList.add("hidden");
-            document.getElementById("table-view-container").classList.add("hidden");
-            const errEl = document.getElementById("error-state");
-            document.getElementById("error-title").textContent = title;
-            document.getElementById("error-desc").textContent = desc;
-            errEl.classList.remove("hidden");
-        }
-
-        // ============================================================
-        // 6. INITIALIZE KPI STATS & CASCADING DROPDOWN FILTERS
-        // ============================================================
-        function onDataReady() {
-            document.getElementById("loading-state").classList.add("hidden");
-            document.getElementById("error-state").classList.add("hidden");
-
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-            document.getElementById("last-updated-text").innerHTML =
-                `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Synced at ${timeStr}`;
-
-            const uniqueEvents = new Set(allResults.map(r => `${r.group}||${r.event}`));
-            const uniqueClubs = new Set(allResults.map(r => r.club).filter(c => c && c !== "Unattached"));
-
-            document.getElementById("stat-total-results").textContent = allResults.length;
-            document.getElementById("stat-total-events").textContent = uniqueEvents.size;
-            document.getElementById("stat-total-clubs").textContent = uniqueClubs.size;
-
-            if (clubPointRows.length > 0) {
-                document.getElementById("stat-top-club").textContent = clubPointRows[0].club;
-                document.getElementById("stat-top-club-pts").textContent = `${clubPointRows[0].total} Points (Rank #1)`;
-            } else {
-                document.getElementById("stat-top-club").textContent = "DSGA Alipurduar";
-                document.getElementById("stat-top-club-pts").textContent = "Official 2022 Standings";
-            }
-
-            populateDropdownFilters();
-            renderClubPointsTable();
-            applyAllFilters();
-        }
-
-        function populateDropdownFilters() {
-            const groupCounts = {};
-            allResults.forEach(r => {
-                groupCounts[r.group] = (groupCounts[r.group] || 0) + 1;
-            });
-
-            const mergedGroups = Array.from(new Set([...STANDARD_AGE_GROUPS, ...Object.keys(groupCounts)]));
-            mergedGroups.sort((a, b) => {
-                const ia = STANDARD_AGE_GROUPS.indexOf(a);
-                const ib = STANDARD_AGE_GROUPS.indexOf(b);
-                if (ia !== -1 && ib !== -1) return ia - ib;
-                if (ia !== -1) return -1;
-                if (ib !== -1) return 1;
-                return a.localeCompare(b);
-            });
-
-            const groupSelect = document.getElementById("groupSelect");
-            const prevGroup = groupSelect.value;
-            groupSelect.innerHTML = `<option value="ALL">All Age Groups (${mergedGroups.length})</option>` +
-                mergedGroups.map(g => {
-                    const cnt = groupCounts[g] || 0;
-                    return `<option value="${escapeHtml(g)}">${escapeHtml(g)}${cnt > 0 ? ` (${cnt})` : ""}</option>`;
-                }).join("");
-            if (mergedGroups.includes(prevGroup)) groupSelect.value = prevGroup;
-
-            const clubCounts = {};
-            allResults.forEach(r => {
-                clubCounts[r.club] = (clubCounts[r.club] || 0) + 1;
-            });
-            const clubSet = Object.keys(clubCounts).sort((a, b) => a.localeCompare(b));
-            const clubSelect = document.getElementById("clubSelect");
-            const prevClub = clubSelect.value;
-            clubSelect.innerHTML = `<option value="ALL">All Clubs / Units (${clubSet.length})</option>` +
-                clubSet.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${clubCounts[c]})</option>`).join("");
-            if (clubSet.includes(prevClub)) clubSelect.value = prevClub;
-
-            updateCascadingEventDropdown();
-        }
-
-        function updateCascadingEventDropdown() {
-            const selectedGroup = document.getElementById("groupSelect").value;
-            const eventSelect = document.getElementById("eventSelect");
-            const previousEvent = eventSelect.value;
-
-            const relevantRows = selectedGroup === "ALL"
-                ? allResults
-                : allResults.filter(r => r.group === selectedGroup);
-
-            const eventCounts = {};
-            relevantRows.forEach(r => {
-                eventCounts[r.event] = (eventCounts[r.event] || 0) + 1;
-            });
-
-            const sortedEvents = Object.keys(eventCounts).sort((a, b) => a.localeCompare(b));
-
-            eventSelect.innerHTML = `<option value="ALL">All Events (${sortedEvents.length})</option>` +
-                sortedEvents.map(ev =>
-                    `<option value="${escapeHtml(ev)}">${escapeHtml(ev)} (${eventCounts[ev]})</option>`
-                ).join("");
-
-            if (sortedEvents.includes(previousEvent)) {
-                eventSelect.value = previousEvent;
-            } else {
-                eventSelect.value = "ALL";
-            }
-        }
-
-        function onGroupFilterChange() {
-            updateCascadingEventDropdown();
-            applyAllFilters();
-        }
-
-        function togglePhotoOnlyFilter() {
-            photoOnlyFilter = !photoOnlyFilter;
-            const btn = document.getElementById("photoOnlyToggleBtn");
-            const label = document.getElementById("photoOnlyToggleLabel");
-            btn.setAttribute("aria-pressed", String(photoOnlyFilter));
-
-            if (photoOnlyFilter) {
-                btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white border border-emerald-700 font-bold shadow-sm transition";
-                label.textContent = "With Photo Only";
-            } else {
-                btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
-                label.textContent = "All Candidates";
-            }
-            applyAllFilters();
-        }
-
-        function applyAllFilters() {
-            const selectedGroup = document.getElementById("groupSelect").value;
-            const selectedEvent = document.getElementById("eventSelect").value;
-            const selectedClub = document.getElementById("clubSelect").value;
-            const selectedRank = document.getElementById("rankSelect").value;
-            const query = document.getElementById("quickSearchInput").value.trim().toLowerCase();
-
-            document.getElementById("clearSearchBtn").classList.toggle("hidden", query.length === 0);
-
-            filteredResults = allResults.filter(r => {
-                if (selectedGroup !== "ALL" && r.group !== selectedGroup) return false;
-                if (selectedEvent !== "ALL" && r.event !== selectedEvent) return false;
-                if (selectedClub !== "ALL" && r.club !== selectedClub) return false;
-                if (selectedRank !== "ALL" && r.rank !== selectedRank) return false;
-                if (photoOnlyFilter && !resolveAthletePhoto(r)) return false;
-
-                if (query) {
-                    const haystack = `${r.name} ${r.bib} ${r.regNo} ${r.club} ${r.event} ${r.group} ${r.fatherName}`.toLowerCase();
-                    if (!haystack.includes(query)) return false;
-                }
-                return true;
-            });
-
-            renderActiveFilterChips(selectedGroup, selectedEvent, selectedClub, selectedRank, query);
-            renderCurrentView();
-        }
-
-        function renderActiveFilterChips(group, event, club, rank, query) {
-            const container = document.getElementById("active-filter-chips");
-            const photosInFiltered = filteredResults.filter(r => Boolean(resolveAthletePhoto(r))).length;
-            let html = `<span class="font-bold text-slate-700 mr-1">Showing <span class="text-saffron-600">${filteredResults.length}</span> of ${allResults.length} results <span class="text-slate-400 font-semibold">(${photosInFiltered} with Reg. Photo)</span></span>`;
-
-            const addChip = (label, clearAction) => {
-                html += `
-                    <span class="inline-flex items-center gap-1.5 bg-saffron-100 text-saffron-900 border border-saffron-300 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
-                        <span>${escapeHtml(label)}</span>
-                        <button type="button" onclick="${clearAction}" class="hover:text-red-600 focus:outline-none">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </span>
-                `;
-            };
-
-            if (group !== "ALL") addChip(`Group: ${group}`, "clearSingleFilter('groupSelect')");
-            if (event !== "ALL") addChip(`Event: ${event}`, "clearSingleFilter('eventSelect')");
-            if (club !== "ALL") addChip(`Club: ${club}`, "clearSingleFilter('clubSelect')");
-            if (rank !== "ALL") addChip(`Pos: ${rank}`, "clearSingleFilter('rankSelect')");
-            if (photoOnlyFilter) addChip("With Reg. Photo", "togglePhotoOnlyFilter()");
-            if (query) addChip(`Search: "${query}"`, "clearQuickSearch()");
-
-            container.innerHTML = html;
-        }
-
-        function clearSingleFilter(selectId) {
-            document.getElementById(selectId).value = "ALL";
-            if (selectId === "groupSelect") {
-                updateCascadingEventDropdown();
-            }
-            applyAllFilters();
-        }
-
-        function clearQuickSearch() {
-            document.getElementById("quickSearchInput").value = "";
-            applyAllFilters();
-        }
-
-        function resetAllFilters() {
-            document.getElementById("groupSelect").value = "ALL";
-            updateCascadingEventDropdown();
-            document.getElementById("eventSelect").value = "ALL";
-            document.getElementById("clubSelect").value = "ALL";
-            document.getElementById("rankSelect").value = "ALL";
-            document.getElementById("quickSearchInput").value = "";
-            if (photoOnlyFilter) {
-                photoOnlyFilter = false;
-                const btn = document.getElementById("photoOnlyToggleBtn");
-                btn.setAttribute("aria-pressed", "false");
-                btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
-                document.getElementById("photoOnlyToggleLabel").textContent = "All Candidates";
-            }
-            applyAllFilters();
-        }
-
-        // ============================================================
-        // 7. VIEW SWITCHER & RENDERERS (PODIUM / TABLE / CLUB POINTS)
-        // ============================================================
-        function switchViewMode(mode) {
-            currentViewMode = mode;
-
-            document.querySelectorAll(".view-tab-btn").forEach(btn => {
-                const isActive = btn.dataset.view === mode;
-                if (isActive) {
-                    btn.className = "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition";
-                } else {
-                    btn.className = "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition";
-                }
-            });
-
-            const filterControls = document.getElementById("athlete-filter-controls");
-            filterControls.classList.toggle("hidden", mode === "clubtable");
-
-            renderCurrentView();
-        }
-
-        function renderCurrentView() {
-            const podiumEl = document.getElementById("podium-view-container");
-            const tableEl = document.getElementById("table-view-container");
-            const clubEl = document.getElementById("clubtable-view-container");
-            const emptyEl = document.getElementById("empty-filter-state");
-
-            podiumEl.classList.add("hidden");
-            tableEl.classList.add("hidden");
-            clubEl.classList.add("hidden");
-            emptyEl.classList.add("hidden");
-
-            if (currentViewMode === "clubtable") {
-                clubEl.classList.remove("hidden");
-                renderClubPointsTable();
-                return;
-            }
-
-            if (filteredResults.length === 0) {
-                emptyEl.classList.remove("hidden");
-                return;
-            }
-
-            if (currentViewMode === "podium") {
-                podiumEl.classList.remove("hidden");
-                renderPodiumCards();
-            } else {
-                tableEl.classList.remove("hidden");
-                renderDataTable();
-            }
-        }
-
-        function renderPodiumCards() {
-            const container = document.getElementById("podium-view-container");
-            const sectionMap = new Map();
-
-            filteredResults.forEach(item => {
-                const key = `${item.group}|||${item.event}`;
-                if (!sectionMap.has(key)) {
-                    sectionMap.set(key, {
-                        group: item.group,
-                        event: item.event,
-                        record: item.record,
-                        athletes: []
-                    });
-                }
-                const sec = sectionMap.get(key);
-                if (!sec.record && item.record) sec.record = item.record;
-                sec.athletes.push(item);
-            });
-
-            const sections = Array.from(sectionMap.values()).sort((a, b) => {
-                const ga = STANDARD_AGE_GROUPS.indexOf(a.group);
-                const gb = STANDARD_AGE_GROUPS.indexOf(b.group);
-                if (ga !== gb) {
-                    if (ga !== -1 && gb !== -1) return ga - gb;
-                    if (ga !== -1) return -1;
-                    if (gb !== -1) return 1;
-                    return a.group.localeCompare(b.group);
-                }
-                return a.event.localeCompare(b.event);
-            });
-
-            let html = "";
-            sections.forEach(sec => {
-                sec.athletes.sort((a, b) => a.rankOrder - b.rankOrder);
-
-                const recordBadge = sec.record
-                    ? `<span class="inline-flex items-center gap-1 bg-amber-300/20 border border-amber-300/40 text-amber-200 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
-                         <i class="fa-solid fa-star text-amber-300"></i> Record: ${escapeHtml(sec.record)}
-                       </span>`
-                    : "";
-
-                html += `
-                    <article class="bg-white rounded-2xl sm:rounded-3xl border border-saffron-200 shadow-sm overflow-hidden">
-                        <div class="bg-gradient-to-r from-athleticNavy via-slate-800 to-slate-900 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="bg-saffron-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg uppercase tracking-wide">
-                                    ${escapeHtml(sec.group)}
-                                </span>
-                                <h3 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-white">
-                                    ${escapeHtml(sec.event)}
-                                </h3>
-                            </div>
-                            ${recordBadge}
-                        </div>
-
-                        <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-                `;
-
-                sec.athletes.forEach(ath => {
-                    const photoUrl = resolveAthletePhoto(ath);
-                    const initials = getInitials(ath.name);
-
-                    let medalTheme = {
-                        cardBorder: "border-slate-200 bg-slate-50/60",
-                        badgeBg: "bg-slate-700 text-white",
-                        medalIcon: "fa-award",
-                        perfColor: "text-slate-900"
-                    };
-
-                    if (ath.rankOrder === 1) {
-                        medalTheme = {
-                            cardBorder: "border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-saffron-50/50",
-                            badgeBg: "bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-sm",
-                            medalIcon: "fa-trophy",
-                            perfColor: "text-saffron-700"
-                        };
-                    } else if (ath.rankOrder === 2) {
-                        medalTheme = {
-                            cardBorder: "border-slate-300 bg-gradient-to-br from-slate-100/80 via-white to-slate-50",
-                            badgeBg: "bg-gradient-to-r from-slate-500 to-slate-600 text-white shadow-sm",
-                            medalIcon: "fa-medal",
-                            perfColor: "text-slate-800"
-                        };
-                    } else if (ath.rankOrder === 3) {
-                        medalTheme = {
-                            cardBorder: "border-orange-300 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40",
-                            badgeBg: "bg-gradient-to-r from-orange-600 to-amber-700 text-white shadow-sm",
-                            medalIcon: "fa-medal",
-                            perfColor: "text-orange-800"
-                        };
-                    }
-
-                    const avatarHtml = photoUrl
-                        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(ath.name)}" referrerpolicy="no-referrer"
-                            onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-sm text-saffron-700\\'>${initials}</span><span class=\\'text-[9px] text-slate-400 mt-0.5\\'>No Photo</span>'"
-                            class="w-full h-full object-cover block">`
-                        : `<span class="font-display font-extrabold text-sm text-saffron-700">${initials}</span><span class="text-[9px] text-slate-400 mt-0.5">No Photo</span>`;
-
-                    html += `
-                        <div onclick="openAthleteModal(${ath.id})" class="cursor-pointer rounded-2xl border ${medalTheme.cardBorder} p-3.5 hover:shadow-md transition flex flex-col justify-between gap-2.5 group">
-                            <div class="flex items-start gap-3">
-                                <div class="w-16 h-20 sm:w-[74px] sm:h-[92px] rounded-xl bg-saffron-50 border border-saffron-200 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center text-center shadow-sm">
-                                    ${avatarHtml}
-                                </div>
-
-                                <div class="min-w-0 flex-1 space-y-1">
-                                    <div class="flex items-center justify-between gap-1.5">
-                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold ${medalTheme.badgeBg}">
-                                            <i class="fa-solid ${medalTheme.medalIcon} text-[10px]"></i> ${escapeHtml(ath.rank)}
-                                        </span>
-                                        <span class="text-[11px] font-extrabold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-md">
-                                            BIB #${escapeHtml(ath.bib)}
-                                        </span>
-                                    </div>
-
-                                    <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-saffron-600 transition leading-snug break-words">
-                                        ${escapeHtml(ath.name)}
-                                    </h4>
-
-                                    <p class="text-[11px] text-slate-600 font-semibold truncate" title="${escapeHtml(ath.club)}">
-                                        <i class="fa-solid fa-shield-halved text-saffron-500 mr-1"></i>${escapeHtml(ath.club)}
-                                    </p>
-
-                                    <div class="pt-0.5">
-                                        <span class="font-mono text-[11px] font-bold bg-athleticNavy text-white px-2 py-0.5 rounded">
-                                            REG: ${escapeHtml(ath.regNo)}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
-                                <div>
-                                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Performance</span>
-                                    <span class="font-display font-extrabold text-sm ${medalTheme.perfColor}">
-                                        ${escapeHtml(ath.performance)}
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    ${ath.points > 0 ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">+${ath.points} pts</span>` : ""}
-                                    <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:bg-saffron-500 group-hover:text-white group-hover:border-saffron-500 flex items-center justify-center transition" title="View Official Result Card">
-                                        <i class="fa-solid fa-id-badge text-xs"></i>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                html += `</div></article>`;
-            });
-
-            container.innerHTML = html;
-        }
-
-        function sortTableBy(colKey) {
-            if (currentSortCol === colKey) {
-                currentSortAsc = !currentSortAsc;
-            } else {
-                currentSortCol = colKey;
-                currentSortAsc = true;
-            }
-            renderDataTable();
-        }
-
-        function renderDataTable() {
-            const tbody = document.getElementById("results-table-body");
-            document.getElementById("table-summary-text").textContent =
-                `Showing ${filteredResults.length} official 2022 result record${filteredResults.length === 1 ? "" : "s"}`;
-
-            const sorted = [...filteredResults].sort((a, b) => {
-                let va = a[currentSortCol];
-                let vb = b[currentSortCol];
-                if (currentSortCol === "bib") {
-                    va = parseInt(va, 10) || 999999;
-                    vb = parseInt(vb, 10) || 999999;
-                }
-                if (typeof va === "number" && typeof vb === "number") {
-                    return currentSortAsc ? va - vb : vb - va;
-                }
-                return currentSortAsc
-                    ? String(va).localeCompare(String(vb))
-                    : String(vb).localeCompare(String(va));
-            });
-
-            tbody.innerHTML = sorted.map(r => {
-                let rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-100 text-slate-700">${escapeHtml(r.rank)}</span>`;
-                if (r.rankOrder === 1) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-amber-100 text-amber-800 border border-amber-300">1ST</span>`;
-                else if (r.rankOrder === 2) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-200 text-slate-800">2ND</span>`;
-                else if (r.rankOrder === 3) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-orange-100 text-orange-800 border border-orange-300">3RD</span>`;
-
-                const photoUrl = resolveAthletePhoto(r);
-                const initials = getInitials(r.name);
-                const photoCellHtml = photoUrl
-                    ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
-                        onerror="this.parentElement.innerHTML='<span class=\\'font-bold text-[10px] text-saffron-700\\'>${initials}</span>'"
-                        class="w-full h-full object-cover">`
-                    : `<span class="font-bold text-[10px] text-saffron-700">${initials}</span>`;
-
-                return `
-                    <tr class="hover:bg-saffron-50/60 transition">
-                        <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
-                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
-                        <td class="py-2.5 px-3 whitespace-nowrap">${rankBadge}</td>
-                        <td class="py-2.5 px-3 font-mono font-bold text-slate-700">${escapeHtml(r.bib)}</td>
-                        <td class="py-2.5 px-3">
-                            <div class="w-9 h-11 rounded-md bg-saffron-50 border border-saffron-200 overflow-hidden flex items-center justify-center">
-                                ${photoCellHtml}
-                            </div>
-                        </td>
-                        <td class="py-2.5 px-3 font-extrabold text-slate-900">
-                            ${escapeHtml(r.name)}
-                            ${r.record ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">REC</span>` : ""}
-                        </td>
-                        <td class="py-2.5 px-3 font-mono text-xs font-semibold text-saffron-700">${escapeHtml(r.regNo)}</td>
-                        <td class="py-2.5 px-3 text-slate-700 font-medium">${escapeHtml(r.club)}</td>
-                        <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.performance)}</td>
-                        <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${r.points}</td>
-                        <td class="py-2.5 px-3 text-center no-print">
-                            <button type="button" onclick="openAthleteModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-bold transition">
-                                View
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        function renderClubPointsTable() {
-            const tbody = document.getElementById("club-points-tbody");
-            const search = (document.getElementById("clubTableSearch")?.value || "").trim().toLowerCase();
-
-            const rows = clubPointRows.filter(c => !search || c.club.toLowerCase().includes(search));
-
-            if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500 font-semibold">No club standings match your search.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = rows.map(c => {
-                let rowClass = "hover:bg-saffron-50/50";
-                let rankDisplay = `<span class="font-bold text-slate-700">${c.rank}</span>`;
-                if (c.rank === 1) {
-                    rowClass = "bg-amber-50/70 hover:bg-amber-50";
-                    rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-500 text-white font-extrabold text-xs">1</span>`;
-                } else if (c.rank === 2) {
-                    rowClass = "bg-slate-50 hover:bg-slate-100/80";
-                    rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-500 text-white font-extrabold text-xs">2</span>`;
-                } else if (c.rank === 3) {
-                    rowClass = "bg-orange-50/60 hover:bg-orange-50";
-                    rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-600 text-white font-extrabold text-xs">3</span>`;
-                }
-
-                return `
-                    <tr class="${rowClass} transition">
-                        <td class="py-2.5 px-3 text-center">${rankDisplay}</td>
-                        <td class="py-2.5 px-3 font-extrabold text-slate-900">
-                            <button type="button" onclick="jumpToClubResults('${escapeHtml(c.club).replace(/'/g, "\\'")}')" class="text-left hover:text-saffron-600 hover:underline">
-                                ${escapeHtml(c.club)}
-                            </button>
-                        </td>
-                        <td class="py-2.5 px-2.5 text-center font-bold text-amber-700">${c.gold}</td>
-                        <td class="py-2.5 px-2.5 text-center font-bold text-slate-600">${c.silver}</td>
-                        <td class="py-2.5 px-2.5 text-center font-bold text-orange-700">${c.bronze}</td>
-                        <td class="py-2.5 px-2.5 text-center font-semibold text-slate-700">${c.medals}</td>
-                        <td class="py-2.5 px-3 text-center font-display font-extrabold text-sm bg-saffron-50 text-saffron-800">${c.total}</td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        function jumpToClubResults(clubName) {
-            const clubSelect = document.getElementById("clubSelect");
-            const optionExists = Array.from(clubSelect.options).some(o => o.value === clubName);
-            if (optionExists) {
-                clubSelect.value = clubName;
-            } else {
-                document.getElementById("quickSearchInput").value = clubName;
-            }
-            switchViewMode("podium");
-            applyAllFilters();
-        }
-
-        // ============================================================
-        // 8. ATHLETE OFFICIAL RESULT CARD MODAL & CSV EXPORT
-        // ============================================================
-        function openAthleteModal(recordId) {
-            const r = allResults.find(item => item.id === recordId);
-            if (!r) return;
-            activeModalRecordId = recordId;
-
-            const photoUrl = resolveAthletePhoto(r);
-            const initials = getInitials(r.name);
-            const photoMarkup = photoUrl
-                ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
-                    onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-xl text-saffron-700\\'>${initials}</span><span class=\\'text-[10px] text-slate-400 mt-1\\'>No Photo</span>'"
-                    class="w-full h-full object-cover">`
-                : `<span class="font-display font-extrabold text-xl text-saffron-700">${initials}</span><span class="text-[10px] text-slate-400 mt-1">No Photo</span>`;
-
-            document.getElementById("athlete-modal-body").innerHTML = `
-                <div id="single-card-print" class="space-y-4">
-                    <div class="flex items-center gap-4 bg-saffron-50/70 p-3.5 rounded-2xl border border-saffron-200">
-                        <div class="w-24 h-28 rounded-xl bg-white border-2 border-saffron-300 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center shadow-sm">
-                            ${photoMarkup}
-                        </div>
-                        <div class="space-y-1 min-w-0">
-                            <span class="inline-block bg-athleticNavy text-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
-                                ${escapeHtml(r.rank)} PLACE • BIB #${escapeHtml(r.bib)}
-                            </span>
-                            <h4 class="font-display text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(r.name)}</h4>
-                            <p class="text-xs font-bold text-saffron-700">REG. NO: ${escapeHtml(r.regNo)}</p>
-                            <p class="text-xs text-slate-600 font-semibold">${escapeHtml(r.club)}</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5 text-xs">
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Age Group</span>
-                            <span class="font-extrabold text-slate-800">${escapeHtml(r.group)}</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Event / Discipline</span>
-                            <span class="font-extrabold text-slate-800">${escapeHtml(r.event)}</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
-                            <span class="text-amber-700 font-bold uppercase text-[10px] block">Official Performance</span>
-                            <span class="font-display font-extrabold text-sm text-saffron-700">${escapeHtml(r.performance)}</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                            <span class="text-emerald-700 font-bold uppercase text-[10px] block">Points Earned</span>
-                            <span class="font-display font-extrabold text-sm text-emerald-700">${r.points} Points</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Father's Name</span>
-                            <span class="font-bold text-slate-800">${escapeHtml(r.fatherName)}</span>
-                        </div>
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Date of Birth</span>
-                            <span class="font-bold text-slate-800">${escapeHtml(r.dob)}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            const modal = document.getElementById("athlete-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
-
-        function closeAthleteModal() {
-            activeModalRecordId = null;
-            const modal = document.getElementById("athlete-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function printSingleCard() {
-            const cardEl = document.getElementById("single-card-print");
-            if (!cardEl) return;
-            const origPrintArea = document.getElementById("print-area");
-            const prevId = origPrintArea ? origPrintArea.id : "";
-            if (origPrintArea) origPrintArea.id = "print-area-backup";
-            cardEl.id = "print-area";
-            window.print();
-            cardEl.id = "single-card-print";
-            if (origPrintArea) origPrintArea.id = prevId;
-        }
-
-        function exportFilteredCsv() {
-            if (filteredResults.length === 0) return;
-            const headers = ["Group", "Event", "Rank", "Bib No", "Competitor Name", "Reg No", "Father Name", "DOB", "Club/School", "Performance", "Points"];
-            const csvRows = [headers.join(",")];
-
-            filteredResults.forEach(r => {
-                const row = [
-                    r.group, r.event, r.rank, r.bib, r.name,
-                    r.regNo, r.fatherName, r.dob, r.club, r.performance, r.points
-                ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
-                csvRows.push(row.join(","));
-            });
-
-            const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "DSGA_Alipurduar_2022_Athletics_Results.csv";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        document.getElementById("quickSearchInput").addEventListener("input", applyAllFilters);
-
-        document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-            const menu = document.getElementById("mobile-menu");
-            const icon = document.getElementById("mobile-menu-icon");
-            const isHidden = menu.classList.contains("hidden");
-            menu.classList.toggle("hidden");
-            icon.classList.toggle("fa-bars", !isHidden);
-            icon.classList.toggle("fa-xmark", isHidden);
+        if (allResults.length) applyFilters();
+      }
+    };
+
+    // Master Sheet Photo Fallback Callback
+    window.handleMasterPhotos2022 = function (res) {
+      if (res && res.status === "ok" && res.table) {
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const key = normalizeReg(getCellText(c[4]));
+          const fid = extractDriveFileId(getCellText(c[8]));
+          if (key && fid) masterPhotoMap[key] = fid;
         });
+        if (allResults.length) applyFilters();
+      }
+    };
 
-        document.getElementById("athlete-modal").addEventListener("click", (e) => {
-            if (e.target.id === "athlete-modal") closeAthleteModal();
-        });
+    // Main 2022 Result Sheet Callback
+    window.handleResult2022Sheet = function (response) {
+      const statusEl = document.getElementById("statusBadge");
+      if (!response || response.status !== "ok" || !response.table) {
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Could not load 2022 Result Sheet. Ensure Google Sheet sharing is set to "Anyone with the link can view".</span>`;
+        return;
+      }
 
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeAthleteModal();
-        });
+      const rows = response.table.rows || [];
+      allResults = [];
+      clubStandings = [];
 
-        window.addEventListener("DOMContentLoaded", () => {
-            loadAllDataSources();
-        });
-    </script>
+      const groups = new Set();
+      const events = new Set();
+      const clubs = new Set();
+      const uniqueEventKeys = new Set();
+
+      for (let i = 0; i < rows.length; i++) {
+        const c = rows[i].c || [];
+
+        // Columns A to M & V (indices 0..12 & 21)
+        const group = getCellText(c[0]);      // Col A
+        const eventName = getCellText(c[1]);  // Col B
+        const rank = getCellText(c[2]);       // Col C
+        const bib = getCellText(c[3]);        // Col D
+        const score = getCellText(c[4]);      // Col E
+        const recNote = getCellText(c[5]) || getCellText(c[6]); // Col F/G
+        const name = getCellText(c[7]);       // Col H
+        const dob = formatDateCell(c[8]);     // Col I
+        const father = getCellText(c[9]);     // Col J
+        const regNo = getCellText(c[10]);     // Col K
+        const rawPhoto = getCellText(c[11]);  // Col L
+        const club = getCellText(c[12]);      // Col M
+        const points = getCellText(c[21]);    // Col V
+
+        const isHeaderOrBanner =
+          !group && !eventName && !name ||
+          group.toUpperCase() === "GROUP" ||
+          name.toUpperCase() === "NAME OF THE COMPETITORS" ||
+          group.toUpperCase().includes("ALIPURDUAR") ||
+          group.toUpperCase().includes("CHAIRMAN CUP") ||
+          group.toUpperCase() === "RESULT";
+
+        if (!isHeaderOrBanner && (name || eventName)) {
+          allResults.push({
+            group,
+            event: eventName,
+            rank,
+            bib,
+            score,
+            recNote,
+            name,
+            dob,
+            father,
+            regNo,
+            rawPhoto,
+            club,
+            points
+          });
+
+          if (group) groups.add(group);
+          if (eventName) events.add(eventName);
+          if (group && eventName) uniqueEventKeys.add(`${group}|${eventName}`);
+          if (club && club.toUpperCase() !== "EVENT CANCELLED") clubs.add(club);
+        }
+
+        // Club-Wise Point Table (Columns W to AM -> indices 22..38)
+        const clubRank = getCellText(c[22]);   // Col W
+        const clubTitle = getCellText(c[23]);  // Col X
+        const totalPts = getCellText(c[38]);   // Col AM
+
+        if (
+          clubTitle &&
+          clubTitle.toUpperCase() !== "NAME OF THE CLUB" &&
+          !clubTitle.toUpperCase().includes("CLUB WISE POINT TABLE") &&
+          /^\d+$/.test(clubRank)
+        ) {
+          clubStandings.push({
+            rank: clubRank,
+            club: clubTitle,
+            b14: getCellText(c[28]) || "0",
+            g14: getCellText(c[29]) || "0",
+            b16: getCellText(c[30]) || "0",
+            g16: getCellText(c[31]) || "0",
+            b18: getCellText(c[32]) || "0",
+            g18: getCellText(c[33]) || "0",
+            b20: getCellText(c[34]) || "0",
+            g20: getCellText(c[35]) || "0",
+            men: getCellText(c[36]) || "0",
+            women: getCellText(c[37]) || "0",
+            total: totalPts || "0"
+          });
+        }
+      }
+
+      populateSelect("groupFilter", Array.from(groups));
+      populateSelect("eventFilter", Array.from(events));
+      populateSelect("clubFilter", Array.from(clubs).sort());
+
+      const validMedalists = allResults.filter(r => r.name && r.name.toUpperCase() !== "EVENT CANCELLED").length;
+      document.getElementById("summaryEvents").textContent = `${uniqueEventKeys.size} Events`;
+      document.getElementById("summaryMedals").textContent = `${validMedalists} Medalists`;
+      document.getElementById("summaryClubs").textContent = `${clubStandings.length || clubs.size} Clubs`;
+
+      renderClubPoints();
+      applyFilters();
+
+      statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>2022 Official Results Ready</span>`;
+    };
+
+    function populateSelect(selectId, items) {
+      const sel = document.getElementById(selectId);
+      const defaultOpt = sel.options[0];
+      sel.innerHTML = "";
+      sel.appendChild(defaultOpt);
+      items.forEach(val => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        sel.appendChild(opt);
+      });
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const grp = document.getElementById("groupFilter").value;
+      const evt = document.getElementById("eventFilter").value;
+      const rnk = document.getElementById("rankFilter").value;
+      const clb = document.getElementById("clubFilter").value;
+
+      const filtered = allResults.filter(item => {
+        if (grp && item.group !== grp) return false;
+        if (evt && item.event !== evt) return false;
+        if (rnk && item.rank.toUpperCase() !== rnk) return false;
+        if (clb && item.club !== clb) return false;
+        if (q) {
+          const hay = `${item.name} ${item.regNo} ${item.bib} ${item.club} ${item.event} ${item.group}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("filteredCount").textContent = `Showing ${filtered.length} of ${allResults.length} records`;
+      renderResultsTable(filtered);
+      renderPhotoCards(filtered);
+    }
+
+    function renderResultsTable(rows) {
+      const tbody = document.getElementById("resultsTableBody");
+      const emptyEl = document.getElementById("emptyTableNotice");
+
+      if (!rows.length) {
+        tbody.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      tbody.innerHTML = rows.map(r => {
+        const cancelled = r.name.toUpperCase() === "EVENT CANCELLED";
+        const photoUrl = cancelled ? "" : resolveAthletePhotoUrl(r);
+        const initials = (r.name || "A").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+        const avatarHtml = photoUrl
+          ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+               class="w-10 h-11 rounded-lg object-cover border border-slate-200 flex-shrink-0 bg-slate-100"
+               onerror="this.outerHTML='<div class=\\'w-10 h-11 rounded-lg bg-saffron-100 text-saffron-700 font-extrabold text-xs flex items-center justify-center flex-shrink-0\\'>${escapeHtml(initials)}</div>'">`
+          : `<div class="w-10 h-11 rounded-lg ${cancelled ? "bg-slate-200 text-slate-500" : "bg-saffron-100 text-saffron-700"} font-extrabold text-xs flex items-center justify-center flex-shrink-0">${cancelled ? "—" : escapeHtml(initials)}</div>`;
+
+        const regLink = r.regNo && r.regNo !== "--"
+          ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" title="View full 2022–2026 career profile" class="inline-flex items-center gap-1 text-saffron-700 hover:text-saffron-900 hover:underline font-extrabold">${escapeHtml(r.regNo)}</a>`
+          : escapeHtml(r.regNo || "—");
+
+        return `
+          <tr class="${cancelled ? "bg-slate-50 text-slate-400 italic" : "hover:bg-saffron-50/50 transition"}">
+            <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
+            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${formatRankBadge(r.rank)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(r.bib || "—")}</td>
+            <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">
+              ${escapeHtml(r.score || "—")}
+              ${r.recNote ? `<span class="ml-1 text-[10px] bg-red-100 text-red-700 border border-red-200 px-1.5 py-0.5 rounded font-bold">${escapeHtml(r.recNote)}</span>` : ""}
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-2.5 min-w-[170px]">
+                ${avatarHtml}
+                <span class="font-bold ${cancelled ? "text-slate-400" : "text-slate-900"}">${escapeHtml(r.name)}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${regLink}</td>
+            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.father || "—")}</td>
+            <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(r.dob || "—")}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(r.club || "—")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderPhotoCards(rows) {
+      const grid = document.getElementById("cardsGrid");
+      const emptyEl = document.getElementById("emptyCardsNotice");
+      const validRows = rows.filter(r => r.name && r.name.toUpperCase() !== "EVENT CANCELLED");
+
+      if (!validRows.length) {
+        grid.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      grid.innerHTML = validRows.map(r => {
+        const photoUrl = resolveAthletePhotoUrl(r);
+        const photoHtml = photoUrl
+          ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+               class="w-full h-full object-cover"
+               onerror="this.parentElement.innerHTML='<span class=\\'text-[11px] text-slate-400 font-semibold\\'>No Photo</span>'">`
+          : `<span class="text-[11px] text-slate-400 font-semibold">No Photo</span>`;
+
+        return `
+          <article class="bg-white rounded-2xl p-4 border border-saffron-200 shadow-sm hover:shadow-md transition flex gap-3.5 items-start">
+            <div class="w-20 h-24 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex items-center justify-center text-center p-1">
+              ${photoHtml}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                ${formatRankBadge(r.rank)}
+                <span class="text-[11px] font-extrabold bg-athleticNavy text-white px-2 py-0.5 rounded">REG: ${escapeHtml(r.regNo || "N/A")}</span>
+              </div>
+              <h3 class="font-display font-extrabold text-sm text-slate-900 truncate" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</h3>
+              <p class="text-xs font-extrabold text-saffron-700">${escapeHtml(r.group)} • ${escapeHtml(r.event)} <span class="text-slate-900">(${escapeHtml(r.score || "—")})</span></p>
+              <p class="text-[11px] text-slate-600 truncate"><span class="font-bold text-slate-500">Father:</span> ${escapeHtml(r.father || "N/A")}</p>
+              <p class="text-[11px] text-slate-600 truncate"><span class="font-bold text-slate-500">Club:</span> ${escapeHtml(r.club || "N/A")}</p>
+              ${r.regNo && r.regNo !== "--" ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" class="inline-block pt-0.5 text-[11px] font-extrabold text-saffron-600 hover:underline">View Career Record →</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderClubPoints() {
+      const tbody = document.getElementById("clubPointsBody");
+      tbody.innerHTML = clubStandings.map(c => `
+        <tr class="hover:bg-saffron-50/50">
+          <td class="py-2.5 px-3 font-extrabold text-slate-900">${escapeHtml(c.rank)}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(c.club)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b14)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g14)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b16)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g16)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b18)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g18)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b20)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g20)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.men)}</td>
+          <td class="py-2.5 px-2 text-center">${escapeHtml(c.women)}</td>
+          <td class="py-2.5 px-3 text-center font-extrabold bg-saffron-50 text-saffron-800">${escapeHtml(c.total)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchView(view) {
+      currentView = view;
+      const eventsView = document.getElementById("eventsView");
+      const cardsView = document.getElementById("cardsView");
+      const clubsView = document.getElementById("clubsView");
+      const filterBar = document.getElementById("filterBar");
+
+      const activeBtn = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-saffron-500 text-white shadow-sm transition flex items-center gap-1.5";
+      const idleBtn = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5";
+
+      document.getElementById("tabEvents").className = view === "events" ? activeBtn : idleBtn;
+      document.getElementById("tabCards").className = view === "cards" ? activeBtn : idleBtn;
+      document.getElementById("tabClubs").className = view === "clubs" ? activeBtn : idleBtn;
+
+      eventsView.classList.toggle("hidden", view !== "events");
+      cardsView.classList.toggle("hidden", view !== "cards");
+      clubsView.classList.toggle("hidden", view !== "clubs");
+      filterBar.classList.toggle("hidden", view === "clubs");
+    }
+
+    function resetFilters() {
+      document.getElementById("searchBox").value = "";
+      document.getElementById("groupFilter").value = "";
+      document.getElementById("eventFilter").value = "";
+      document.getElementById("rankFilter").value = "";
+      document.getElementById("clubFilter").value = "";
+      applyFilters();
+    }
+
+    function loadJsonp(sheetId, sheetName, query, handlerName) {
+      const script = document.createElement("script");
+      const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
+      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent(query)}&tqx=${tqx}`;
+      script.onerror = () => {
+        if (handlerName === "handleResult2022Sheet") {
+          document.getElementById("statusBadge").innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Network error loading 2022 Result Sheet.</span>`;
+        }
+      };
+      document.body.appendChild(script);
+    }
+
+    ["searchBox", "groupFilter", "eventFilter", "rankFilter", "clubFilter"].forEach(id => {
+      document.getElementById(id).addEventListener(id === "searchBox" ? "input" : "change", applyFilters);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadJsonp(RESULT_2022_SHEET_ID, RESULT_2022_TAB, "SELECT *", "handleResult2022Sheet");
+      loadJsonp(MASTER_SHEET_ID, "PHOTO_INDEX", "SELECT A,B", "handlePhotoIndex2022");
+      loadJsonp(MASTER_SHEET_ID, "MASTER", "SELECT E,I", "handleMasterPhotos2022");
+    });
+  </script>
 </body>
 </html>

@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Athlete Career Profile (2022–2026) — District Sports & Games Association, Alipurduar</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <script>
     tailwind.config = {
       theme: {
@@ -19,8 +23,16 @@
           },
           colors: {
             saffron: {
-              50: '#FFF3E0', 100: '#FFE0B2', 200: '#FFCC80', 300: '#FFB74D',
-              400: '#FF9933', 500: '#FF671F', 600: '#E65100', 700: '#BF360C'
+              50: '#FFF3E0',
+              100: '#FFE0B2',
+              200: '#FFCC80',
+              300: '#FFB74D',
+              400: '#FF9933',
+              500: '#FF671F',
+              600: '#E65100',
+              700: '#BF360C',
+              800: '#9A3412',
+              900: '#7C2D12',
             },
             athleticNavy: '#1E293B',
           }
@@ -28,34 +40,92 @@
       }
     }
   </script>
+  <script>
+    function applyLogoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="115" fill="#ffffff" stroke="#0c3b1e" stroke-width="5"/>
+        <circle cx="120" cy="120" r="99" fill="none" stroke="#0c3b1e" stroke-width="24"/>
+        <circle cx="120" cy="120" r="86" fill="#ffffff" stroke="#0c3b1e" stroke-width="2"/>
+        <ellipse cx="120" cy="156" rx="34" ry="18" fill="#64748b"/>
+        <circle cx="152" cy="152" r="12" fill="#64748b"/>
+      </svg>`;
+      imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+    }
+
+    function handlePhotoLoadFallback(imgEl, fileId) {
+      const attempt = Number(imgEl.dataset.attempt || "0");
+      if (fileId && attempt === 0) {
+        imgEl.dataset.attempt = "1";
+        imgEl.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w300`;
+        return;
+      }
+      if (fileId && attempt === 1) {
+        imgEl.dataset.attempt = "2";
+        imgEl.src = `https://drive.google.com/uc?export=view&id=${encodeURIComponent(fileId)}`;
+        return;
+      }
+      const box = imgEl.parentElement;
+      if (box) {
+        box.innerHTML = `<span class="text-[11px] text-slate-400 font-semibold leading-tight">No Photo Available</span>`;
+      }
+    }
+  </script>
   <style>
     @media print {
       .no-print { display: none !important; }
-      body { background: #fff !important; }
+      body { background: #ffffff !important; }
+      .print-border { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
-  <header class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div>
-        <h1 class="font-display text-sm sm:text-lg font-extrabold tracking-tight">
-          ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
-        </h1>
-        <p class="text-xs text-white/95 font-medium">Athlete Career Profile &amp; Year-Wise Performance Record (2022 – Latest)</p>
-      </div>
-      <div class="flex items-center gap-2 no-print">
-        <a href="index.html" class="inline-flex items-center gap-1.5 bg-white text-saffron-700 hover:bg-saffron-50 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
-          <i class="fa-solid fa-house"></i>
-          <span>Home</span>
-        </a>
+  <!-- Top Official Strip -->
+  <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40 no-print">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <span>Regd. No. <strong>S/M/2340 of 2017</strong> • Affiliated to <strong>WBAA</strong></span>
+      <span class="hidden sm:inline text-slate-300">DSGA Alipurduar • Career Archive (2022–2026)</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200">
+    <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2.5 px-3 sm:px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full shadow-md flex-shrink-0 overflow-hidden bg-white">
+            <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-xs sm:text-lg font-extrabold tracking-tight leading-snug drop-shadow-sm truncate">
+              ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
+            </h1>
+            <p class="text-[11px] sm:text-xs text-white/95 font-semibold truncate">
+              Athlete Career Profile &amp; Year-Wise Performance Record (2022 – 2026)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 no-print">
+          <a href="index.html" class="inline-flex items-center gap-1.5 bg-white text-saffron-700 hover:bg-saffron-50 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="registraion.html" class="inline-flex items-center gap-1.5 bg-athleticNavy text-white hover:bg-slate-800 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+            <i class="fa-solid fa-id-card text-saffron-400"></i>
+            <span class="hidden sm:inline">Find Reg. No.</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5">
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 space-y-5">
 
+    <!-- Search Card -->
     <section class="bg-white rounded-2xl p-4 sm:p-5 border border-saffron-200 shadow-sm no-print">
       <label for="regInput" class="block font-display text-sm font-extrabold text-slate-900 mb-2">
         <i class="fa-solid fa-medal text-saffron-500 mr-1.5"></i>Search Athlete Career Record by DSGA Registration Number
@@ -64,127 +134,158 @@
         <input
           type="text"
           id="regInput"
-          placeholder="Enter Registration Number (e.g., 26200)..."
+          placeholder="Enter Registration Number (e.g., 22411, 23196, 25003, 26073)..."
           autocomplete="off"
           class="flex-1 px-4 py-2.5 text-sm font-semibold border-2 border-slate-200 rounded-xl focus:border-saffron-500 focus:outline-none"
         />
-        <button id="searchBtn" onclick="lookupAthleteCareer()" class="bg-athleticNavy hover:bg-slate-800 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+        <button id="searchBtn" onclick="lookupAthlete()" class="bg-athleticNavy hover:bg-slate-800 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-magnifying-glass text-saffron-400"></i>
-          <span>View Career Details</span>
+          <span>View Career Record</span>
         </button>
-        <button onclick="clearCareerSearch()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-xl transition">
+        <button onclick="resetCareerSearch()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-xl transition">
           Clear
         </button>
       </div>
-      <div id="dbStatus" class="mt-2.5 text-xs font-semibold text-slate-500 flex items-center gap-2">
+
+      <div id="statusBar" class="mt-3 text-xs font-semibold text-slate-500 flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-        <span>Connecting to DSGA Master Database &amp; 2022–2026 Result Archives...</span>
+        <span>Loading DSGA Photo Index, Master Roster &amp; 2022–2026 Result Sheets...</span>
       </div>
     </section>
 
-    <div id="promptState" class="bg-white rounded-2xl p-8 border border-dashed border-slate-300 text-center text-slate-500 text-sm">
-      Enter a valid <strong>DSGA Registration Number</strong> above to view complete athlete bio-data and year-by-year results from <strong>2022 to 2026</strong>.
+    <!-- Initial / Empty State -->
+    <div id="emptyPrompt" class="bg-white rounded-2xl p-8 border border-dashed border-slate-300 text-center text-slate-500 text-sm">
+      Enter a <strong>DSGA Registration Number</strong> above to view the athlete's photo, profile, and complete competition history from <strong>2022 to 2026</strong>.
     </div>
 
-    <div id="careerOutput" class="hidden space-y-5">
-      <section class="bg-white rounded-2xl p-4 sm:p-6 border border-saffron-300 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-5">
-        <div id="athletePhotoBox" class="w-28 h-36 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex items-center justify-center text-xs text-slate-400 text-center p-2">
+    <!-- Career Profile Output -->
+    <div id="careerSection" class="hidden space-y-5">
+
+      <!-- Athlete Bio Card -->
+      <section class="bg-white rounded-2xl p-4 sm:p-6 border border-saffron-300 shadow-sm print-border flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div id="photoContainer" class="w-28 h-36 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex items-center justify-center text-xs text-slate-400 font-semibold text-center p-2">
           No Photo
         </div>
+
         <div class="flex-1 w-full text-center sm:text-left">
           <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-2">
-            <span id="bioRegBadge" class="bg-athleticNavy text-white text-xs font-extrabold px-3 py-1 rounded-lg">REG. NO: —</span>
+            <span id="regBadge" class="bg-athleticNavy text-white text-xs font-extrabold px-3 py-1 rounded-lg">REG. NO: —</span>
             <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 text-xs font-bold bg-saffron-50 text-saffron-700 border border-saffron-200 hover:bg-saffron-100 px-3 py-1.5 rounded-lg transition">
-              <i class="fa-solid fa-print"></i> Print Career Record
+              <i class="fa-solid fa-print"></i> Print Career Sheet
             </button>
           </div>
-          <h2 id="bioName" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</h2>
+
+          <h2 id="athleteName" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</h2>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 text-xs sm:text-sm">
             <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <span class="block text-[11px] font-bold uppercase text-slate-400">Father's Name</span>
-              <span id="bioFather" class="font-bold text-slate-800">—</span>
+              <span class="block text-[10px] font-extrabold uppercase text-slate-400">Father's Name</span>
+              <span id="athleteFather" class="font-bold text-slate-800">—</span>
             </div>
             <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <span class="block text-[11px] font-bold uppercase text-slate-400">Date of Birth</span>
-              <span id="bioDob" class="font-bold text-slate-800">—</span>
+              <span class="block text-[10px] font-extrabold uppercase text-slate-400">Date of Birth</span>
+              <span id="athleteDob" class="font-bold text-slate-800">—</span>
             </div>
             <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <span class="block text-[11px] font-bold uppercase text-slate-400">Club / Institution</span>
-              <span id="bioClub" class="font-bold text-slate-800">—</span>
+              <span class="block text-[10px] font-extrabold uppercase text-slate-400">Club / Institution</span>
+              <span id="athleteClub" class="font-bold text-slate-800">—</span>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Career Medal & Participation Summary -->
       <section class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-extrabold uppercase text-slate-400">Total Entries</p>
-          <p id="statTotal" class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm print-border">
+          <p class="text-[10px] font-extrabold uppercase text-slate-400">Appearances</p>
+          <p id="countTotal" class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
         </div>
-        <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200 shadow-sm">
-          <p class="text-[11px] font-extrabold uppercase text-amber-700">1st Place (Gold)</p>
-          <p id="statGold" class="font-display text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
+        <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200 shadow-sm print-border">
+          <p class="text-[10px] font-extrabold uppercase text-amber-700">1st (Gold)</p>
+          <p id="countGold" class="font-display text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
         </div>
-        <div class="bg-slate-100 p-3.5 rounded-2xl border border-slate-300 shadow-sm">
-          <p class="text-[11px] font-extrabold uppercase text-slate-600">2nd Place (Silver)</p>
-          <p id="statSilver" class="font-display text-2xl font-extrabold text-slate-700 mt-0.5">0</p>
+        <div class="bg-slate-100 p-3.5 rounded-2xl border border-slate-300 shadow-sm print-border">
+          <p class="text-[10px] font-extrabold uppercase text-slate-600">2nd (Silver)</p>
+          <p id="countSilver" class="font-display text-2xl font-extrabold text-slate-700 mt-0.5">0</p>
         </div>
-        <div class="bg-orange-50 p-3.5 rounded-2xl border border-orange-200 shadow-sm">
-          <p class="text-[11px] font-extrabold uppercase text-orange-800">3rd Place (Bronze)</p>
-          <p id="statBronze" class="font-display text-2xl font-extrabold text-orange-700 mt-0.5">0</p>
+        <div class="bg-orange-50 p-3.5 rounded-2xl border border-orange-200 shadow-sm print-border">
+          <p class="text-[10px] font-extrabold uppercase text-orange-800">3rd (Bronze)</p>
+          <p id="countBronze" class="font-display text-2xl font-extrabold text-orange-700 mt-0.5">0</p>
         </div>
-        <div class="bg-saffron-50 p-3.5 rounded-2xl border border-saffron-200 shadow-sm col-span-2 sm:col-span-1">
-          <p class="text-[11px] font-extrabold uppercase text-saffron-700">Years Active</p>
-          <p id="statYears" class="font-display text-lg font-extrabold text-saffron-600 mt-1">—</p>
+        <div class="bg-saffron-50 p-3.5 rounded-2xl border border-saffron-200 shadow-sm print-border col-span-2 sm:col-span-1">
+          <p class="text-[10px] font-extrabold uppercase text-saffron-700">Years Active</p>
+          <p id="activeYears" class="font-display text-sm sm:text-base font-extrabold text-saffron-700 mt-1.5">—</p>
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden">
-        <div class="bg-athleticNavy text-white px-4 py-3 flex items-center justify-between">
+      <!-- Year-Wise Career Table (2026 down to 2022) -->
+      <section class="bg-white rounded-2xl border border-saffron-200 shadow-sm print-border overflow-hidden">
+        <div class="bg-athleticNavy text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-display text-sm sm:text-base font-extrabold">
-            <i class="fa-solid fa-trophy text-saffron-400 mr-2"></i>Year-Wise Competition Results (2022 – Latest)
+            <i class="fa-solid fa-trophy text-saffron-400 mr-2"></i>Career Competition Results (2022 – 2026)
           </h3>
-          <span id="archiveScanBadge" class="text-[11px] font-semibold text-slate-300">2022–2026 Archives</span>
+          <span class="text-xs text-slate-300 font-semibold">Sorted Latest to Oldest</span>
         </div>
 
-        <div id="noResultsBanner" class="hidden p-6 text-center text-sm text-slate-500">
-          No podium or event result records found for this Registration Number in the 2022–2026 result sheets.
+        <div id="noCareerRows" class="hidden p-6 text-center text-sm text-slate-500">
+          Athlete found in registration roster, but no event result rows were recorded for this Registration Number in 2022–2026.
         </div>
 
-        <div id="resultsTableWrapper" class="overflow-x-auto">
+        <div id="careerTableWrap" class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-slate-100 text-slate-700 uppercase text-[11px] tracking-wider border-b border-slate-200">
                 <th class="py-3 px-4 font-extrabold">Year</th>
+                <th class="py-3 px-4 font-extrabold">Meet</th>
                 <th class="py-3 px-4 font-extrabold">Age Group</th>
                 <th class="py-3 px-4 font-extrabold">Event</th>
-                <th class="py-3 px-4 font-extrabold">Position / Rank</th>
-                <th class="py-3 px-4 font-extrabold">Performance / Timing / Distance</th>
-                <th class="py-3 px-4 font-extrabold">Club / Remarks</th>
+                <th class="py-3 px-4 font-extrabold">Rank / Medal</th>
+                <th class="py-3 px-4 font-extrabold">Score / Timing / Distance</th>
+                <th class="py-3 px-4 font-extrabold">Club</th>
               </tr>
             </thead>
-            <tbody id="careerResultsBody" class="divide-y divide-slate-200"></tbody>
+            <tbody id="careerTableBody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
       </section>
+
     </div>
   </main>
 
+  <!-- Footer -->
+  <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
+      <p class="font-semibold text-white">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
+      <div class="flex flex-wrap gap-3 font-semibold">
+        <a href="index.html" class="hover:text-saffron-400">Home</a>
+        <a href="result2026.html" class="hover:text-saffron-400">2026</a>
+        <a href="result2025.html" class="hover:text-saffron-400">2025</a>
+        <a href="result2024.html" class="hover:text-saffron-400">2024</a>
+        <a href="result2023.html" class="hover:text-saffron-400">2023</a>
+        <a href="result2022.html" class="hover:text-saffron-400">2022</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
     const MASTER_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
-    const RESULT_PAGES = [
-      { year: "2026", file: "result2026.html" },
-      { year: "2025", file: "result2025.html" },
-      { year: "2024", file: "result2024.html" },
-      { year: "2023", file: "result2023.html" },
-      { year: "2022", file: "result2022.html" }
+    const PHOTO_INDEX_TAB = "PHOTO_INDEX";
+    const MASTER_TAB = "MASTER";
+
+    const YEAR_SOURCES = [
+      { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tab: "RESULT 2026", query: "SELECT C,D,E,G,H,J,K,L,M,O" },
+      { year: "2025", meet: "10th Chairman Cup (2025)", sheetId: "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4", tab: "RESULT 2025", query: "SELECT C,D,E,G,H,J,K,L,M,O" },
+      { year: "2024", meet: "9th Chairman Cup (2024)",  sheetId: "1AgzwwKEr4zGaPJQF0sGC2SNCJxo0dEOgRdgsXMVNN6Y", tab: "RESULT 2024", query: "SELECT C,D,E,G,H,J,K,L,M,O" },
+      { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", tab: "ENTRY2023",   query: "SELECT M,N,O,Q,R,T,U,V,X,Z" },
+      { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tab: "RESULT",      query: "SELECT A,B,C,E,F,H,I,J,K,M" }
     ];
 
-    const playerByReg = {};
-    const photoIdMap = {};
-    const archiveRecords = [];
-    let masterReady = false;
-    let archivesReady = false;
+    const athletesByReg = {};
+    const photoIndexMap = {};   // Primary single photo source: PHOTO_INDEX (Reg. No. -> Drive File ID / URL)
+    const masterPhotoMap = {};  // Secondary fallback from MASTER Col I (Reg. No. -> Drive File ID / URL)
+    const careerRecords = [];
+    const loadedYears = {};
+    let pendingJobs = 0;
 
     function normalizeReg(val) {
       return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -198,15 +299,47 @@
         .replace(/"/g, "&quot;");
     }
 
-    function extractDriveFileId(rawValue) {
-      if (!rawValue) return "";
-      const val = String(rawValue).trim();
-      const patterns = [/\/file\/d\/([a-zA-Z0-9_-]+)/, /[?&]id=([a-zA-Z0-9_-]+)/, /\/d\/([a-zA-Z0-9_-]+)/];
-      for (const r of patterns) {
-        const m = val.match(r);
+    function extractDriveId(raw) {
+      if (!raw) return "";
+      const val = String(raw).trim();
+      const pats = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/,
+        /\/d\/([a-zA-Z0-9_-]+)/,
+        /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/
+      ];
+      for (const p of pats) {
+        const m = val.match(p);
         if (m && m[1]) return m[1];
       }
       return /^[a-zA-Z0-9_-]{20,}$/.test(val) ? val : "";
+    }
+
+    function buildPhotoSource(rawVal) {
+      if (!rawVal) return { url: "", fileId: "" };
+      const trimmed = String(rawVal).trim();
+      const fid = extractDriveId(trimmed);
+      if (fid) {
+        return {
+          url: `https://lh3.googleusercontent.com/d/${fid}=s300`,
+          fileId: fid
+        };
+      }
+      if (/^https?:\/\//i.test(trimmed)) {
+        return { url: trimmed, fileId: "" };
+      }
+      return { url: "", fileId: "" };
+    }
+
+    // Unified photo lookup by Registration Number from the central photo file (PHOTO_INDEX)
+    function getUnifiedPhotoByReg(regKey) {
+      if (regKey && photoIndexMap[regKey]) {
+        return buildPhotoSource(photoIndexMap[regKey]);
+      }
+      if (regKey && masterPhotoMap[regKey]) {
+        return buildPhotoSource(masterPhotoMap[regKey]);
+      }
+      return { url: "", fileId: "" };
     }
 
     function getCellText(cell) {
@@ -216,341 +349,280 @@
       return "";
     }
 
-    function formatCellDate(cell) {
+    function formatDate(cell) {
       if (!cell) return "N/A";
       if (cell.f) return String(cell.f).trim();
       if (cell.v === null || cell.v === undefined) return "N/A";
-      const m = String(cell.v).match(/^Date\((\d+),(\d+),(\d+)\)/);
+      const s = String(cell.v).trim();
+      const m = s.match(/^Date\((\d+),(\d+),(\d+)\)/);
       if (m) {
         return `${String(parseInt(m[3], 10)).padStart(2, "0")}/${String(parseInt(m[2], 10) + 1).padStart(2, "0")}/${m[1]}`;
       }
-      return String(cell.v).trim();
+      return s;
     }
 
-    function detectColumnMap(headers) {
-      const h = headers.map(x => String(x || "").toLowerCase().trim());
-      return {
-        regIdx: h.findIndex(x => x.includes("reg") || x.includes("chest") || x.includes("bib") || x.includes("id")),
-        nameIdx: h.findIndex(x => (x.includes("name") || x.includes("athlete") || x.includes("competitor") || x.includes("player")) && !x.includes("father") && !x.includes("club")),
-        groupIdx: h.findIndex(x => x.includes("group") || x.includes("cat") || x.includes("age") || x.includes("div")),
-        eventIdx: h.findIndex(x => x.includes("event") || x.includes("discipline")),
-        posIdx: h.findIndex(x => x.includes("pos") || x.includes("rank") || x.includes("place") || x.includes("medal") || x.includes("prize")),
-        perfIdx: h.findIndex(x => x.includes("time") || x.includes("dist") || x.includes("perf") || x.includes("mark") || x.includes("record") || x.includes("result") || x.includes("point")),
-        clubIdx: h.findIndex(x => x.includes("club") || x.includes("school") || x.includes("unit") || x.includes("org"))
-      };
-    }
-
-    function pushRowRecord(year, cells, map) {
-      if (!cells || !cells.length) return;
-      let regNo = map.regIdx > -1 ? cells[map.regIdx] : "";
-
-      // Fallback: if header wasn't labeled "Reg", find any cell matching a known MASTER registration number
-      if (!regNo) {
-        regNo = cells.find(c => {
-          const k = normalizeReg(c);
-          return k && playerByReg[k];
-        }) || "";
+    function formatRank(rank) {
+      const r = String(rank || "").trim().toUpperCase();
+      if (r === "1ST" || r === "1") {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">🥇 1ST</span>`;
       }
-      if (!regNo) return;
-
-      const headerTest = String(regNo).toLowerCase();
-      if (headerTest.includes("reg") || headerTest === "sl" || headerTest === "no") return;
-
-      archiveRecords.push({
-        year,
-        regNo,
-        name: map.nameIdx > -1 ? cells[map.nameIdx] : "",
-        group: map.groupIdx > -1 ? cells[map.groupIdx] : "—",
-        event: map.eventIdx > -1 ? cells[map.eventIdx] : "—",
-        position: map.posIdx > -1 ? cells[map.posIdx] : "—",
-        performance: map.perfIdx > -1 ? cells[map.perfIdx] : "—",
-        club: map.clubIdx > -1 ? cells[map.clubIdx] : ""
-      });
+      if (r === "2ND" || r === "2") {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800 border border-slate-300">🥈 2ND</span>`;
+      }
+      if (r === "3RD" || r === "3") {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800 border border-orange-300">🥉 3RD</span>`;
+      }
+      return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
     }
 
-    function parseCsvText(csv) {
-      const rows = [];
-      let row = [], cell = "", inQuotes = false;
-      for (let i = 0; i < csv.length; i++) {
-        const ch = csv[i];
-        if (inQuotes) {
-          if (ch === '"' && csv[i + 1] === '"') { cell += '"'; i++; }
-          else if (ch === '"') { inQuotes = false; }
-          else { cell += ch; }
-        } else {
-          if (ch === '"') inQuotes = true;
-          else if (ch === ',') { row.push(cell.trim()); cell = ""; }
-          else if (ch === '\n' || ch === '\r') {
-            if (ch === '\r' && csv[i + 1] === '\n') i++;
-            row.push(cell.trim());
-            if (row.some(x => x !== "")) rows.push(row);
-            row = []; cell = "";
-          } else { cell += ch; }
-        }
-      }
-      if (cell.length || row.length) {
-        row.push(cell.trim());
-        if (row.some(x => x !== "")) rows.push(row);
-      }
-      return rows;
-    }
-
-    window.handleMasterResponse = function (res) {
+    window.handleMasterRoster = function (res) {
       if (res && res.status === "ok" && res.table) {
         (res.table.rows || []).forEach(row => {
           const c = row.c || [];
           const name = getCellText(c[3]);
           const regNo = getCellText(c[4]);
+          const rawPhoto = getCellText(c[8]);
           const key = normalizeReg(regNo);
+          if (key && rawPhoto) {
+            masterPhotoMap[key] = rawPhoto;
+          }
           if (key && name && name.toUpperCase() !== "NAME OF THE COMPETITORS") {
-            playerByReg[key] = {
+            athletesByReg[key] = {
               club: getCellText(c[1]) || "N/A",
               group: getCellText(c[2]) || "N/A",
               name,
               regNo,
               fatherName: getCellText(c[5]) || "N/A",
-              dob: formatCellDate(c[6]),
-              rawPhoto: getCellText(c[8])
+              dob: formatDate(c[6])
             };
           }
         });
       }
-      masterReady = true;
-      updateStatusBanner();
+      jobDone();
     };
 
-    window.handlePhotoIndexResponse = function (res) {
+    window.handlePhotoIndex = function (res) {
       if (res && res.status === "ok" && res.table) {
         (res.table.rows || []).forEach(row => {
           const c = row.c || [];
           const key = normalizeReg(getCellText(c[0]));
-          const fid = extractDriveFileId(getCellText(c[1]));
-          if (key && fid) photoIdMap[key] = fid;
+          const photoVal = getCellText(c[1]);
+          if (key && photoVal) {
+            photoIndexMap[key] = photoVal;
+          }
         });
       }
+      jobDone();
     };
 
-    function loadJsonp(sheetId, sheetName, query, handlerName) {
-      return new Promise(resolve => {
-        const s = document.createElement("script");
-        const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
-        const sheetParam = sheetName ? `sheet=${encodeURIComponent(sheetName)}&` : "";
-        s.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${sheetParam}tq=${encodeURIComponent(query)}&tqx=${tqx}`;
-        s.onload = () => resolve();
-        s.onerror = () => resolve();
-        document.body.appendChild(s);
-      });
-    }
+    function registerYearCallback(src) {
+      const fnName = `handleYearResult_${src.year}`;
+      loadedYears[src.year] = 0;
 
-    async function loadResultArchives() {
-      for (const page of RESULT_PAGES) {
-        try {
-          const resp = await fetch(page.file);
-          if (!resp.ok) continue;
-          const html = await resp.text();
-          const doc = new DOMParser().parseFromString(html, "text/html");
+      window[fnName] = function (res) {
+        if (res && res.status === "ok" && res.table) {
+          (res.table.rows || []).forEach(row => {
+            const c = row.c || [];
+            // Projected columns: [group, event, rank, score, unit, name, dob, father, regNo, club]
+            const group = getCellText(c[0]);
+            const event = getCellText(c[1]);
+            const rank = getCellText(c[2]);
+            const scoreVal = getCellText(c[3]);
+            const unitVal = getCellText(c[4]);
+            const name = getCellText(c[5]);
+            const dob = formatDate(c[6]);
+            const father = getCellText(c[7]);
+            const regNo = getCellText(c[8]);
+            const club = getCellText(c[9]);
 
-          // 1. Parse static HTML tables in result2022.html..result2026.html
-          doc.querySelectorAll("table").forEach(table => {
-            const allRows = Array.from(table.querySelectorAll("tr")).map(tr =>
-              Array.from(tr.querySelectorAll("th, td")).map(td => td.textContent.trim())
-            ).filter(r => r.length > 0);
-            if (allRows.length < 2) return;
-            const map = detectColumnMap(allRows[0]);
-            for (let i = 1; i < allRows.length; i++) {
-              pushRowRecord(page.year, allRows[i], map);
+            const key = normalizeReg(regNo);
+            if (!key || !name) return;
+
+            const upperName = name.toUpperCase();
+            if (
+              upperName === "NAME OF THE COMPETITORS" ||
+              upperName === "EVENT CANCELLED" ||
+              upperName.includes("CHAIRMAN CUP") ||
+              upperName.includes("DSGA, ALIPURDUAR")
+            ) {
+              return;
             }
+
+            const scoreDisplay = scoreVal
+              ? (unitVal && !/^\d/.test(unitVal) && unitVal.toLowerCase() !== "points" ? `${scoreVal} ${unitVal}` : scoreVal)
+              : "—";
+
+            careerRecords.push({
+              year: src.year,
+              meet: src.meet,
+              regNo,
+              regKey: key,
+              name,
+              group: group || "—",
+              event: event || "—",
+              rank: rank || "—",
+              score: scoreDisplay,
+              dob: dob || "N/A",
+              father: father || "N/A",
+              club: club || "—"
+            });
+            loadedYears[src.year]++;
           });
-
-          // 2. Check for published Google Sheet CSV URL inside the result page
-          const csvUrlMatch = html.match(/https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[^"'\s]+output=csv[^"'\s]*/i)
-                           || html.match(/https:\/\/docs\.google\.com\/spreadsheets\/d\/[^"'\s]+\/export\?[^"'\s]*format=csv[^"'\s]*/i);
-          if (csvUrlMatch) {
-            try {
-              const csvResp = await fetch(csvUrlMatch[0]);
-              if (csvResp.ok) {
-                const csvRows = parseCsvText(await csvResp.text());
-                if (csvRows.length > 1) {
-                  const map = detectColumnMap(csvRows[0]);
-                  for (let i = 1; i < csvRows.length; i++) {
-                    pushRowRecord(page.year, csvRows[i], map);
-                  }
-                }
-              }
-            } catch (e) {}
-          }
-
-          // 3. Check for Google Sheet ID (any variable name or docs.google.com/spreadsheets/d/<ID>)
-          const sheetIdMatch = html.match(/spreadsheets\/d\/([a-zA-Z0-9_-]{25,})/)
-                            || html.match(/(?:SHEET_ID|sheetId|spreadsheetId)\s*[:=]\s*["']([a-zA-Z0-9_-]{25,})["']/);
-          const sheetNameMatch = html.match(/(?:SHEET_NAME|SHEET|sheetName|sheet)\s*[:=]\s*["']([^"']+)["']/);
-
-          if (sheetIdMatch && sheetIdMatch[1]) {
-            const cbName = `handleYearSheet_${page.year}_${Math.floor(Math.random() * 10000)}`;
-            window[cbName] = function (res) {
-              if (!res || res.status !== "ok" || !res.table) return;
-              const rawRows = (res.table.rows || []).map(r => (r.c || []).map(getCellText));
-              if (!rawRows.length) return;
-
-              const colLabels = (res.table.cols || []).map(c => c.label || "");
-              const hasColLabels = colLabels.some(l => l.trim() !== "");
-              const headerRow = hasColLabels ? colLabels : rawRows[0];
-              const startIdx = hasColLabels ? 0 : 1;
-              const map = detectColumnMap(headerRow);
-
-              for (let i = startIdx; i < rawRows.length; i++) {
-                pushRowRecord(page.year, rawRows[i], map);
-              }
-            };
-            await loadJsonp(sheetIdMatch[1], sheetNameMatch ? sheetNameMatch[1] : "", "SELECT *", cbName);
-          }
-        } catch (err) {
-          console.warn(`Archive scan skipped for ${page.file}:`, err);
         }
-      }
-      archivesReady = true;
-      updateStatusBanner();
+        jobDone();
+      };
+
+      return fnName;
     }
 
-    function updateStatusBanner() {
-      const statusEl = document.getElementById("dbStatus");
-      if (masterReady && archivesReady) {
-        const isFileProtocol = window.location.protocol === "file:";
-        statusEl.innerHTML = isFileProtocol
-          ? `<span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span><span class="text-amber-700">Opened via local file:// — browser blocks reading result2022–2026 files locally. Open via GitHub Pages / HTTP server to see all years.</span>`
-          : `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Database Ready • ${archiveRecords.length} result rows indexed across 2022–2026</span>`;
+    function sendJsonp(sheetId, tabName, query, handlerName) {
+      const script = document.createElement("script");
+      const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
+      const tabParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
+      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabParam}tq=${encodeURIComponent(query)}&tqx=${tqx}`;
+      script.onerror = () => jobDone();
+      document.body.appendChild(script);
+    }
 
-        const urlReg = new URLSearchParams(window.location.search).get("reg");
-        if (urlReg && !document.getElementById("regInput").value) {
-          document.getElementById("regInput").value = urlReg;
-          lookupAthleteCareer();
-        }
+    function jobDone() {
+      pendingJobs = Math.max(0, pendingJobs - 1);
+      const statusEl = document.getElementById("statusBar");
+
+      if (pendingJobs > 0) {
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing Photo Index &amp; 2022–2026 results (${YEAR_SOURCES.length + 2 - pendingJobs}/${YEAR_SOURCES.length + 2} sources)...</span>`;
+        return;
+      }
+
+      const photoCount = Object.keys(photoIndexMap).length;
+      statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready • ${photoCount} photos in PHOTO_INDEX • ${careerRecords.length} result rows (2022–2026)</span>`;
+
+      const paramReg = new URLSearchParams(window.location.search).get("reg");
+      if (paramReg && !document.getElementById("regInput").value) {
+        document.getElementById("regInput").value = paramReg;
+        lookupAthlete();
+      } else if (document.getElementById("regInput").value.trim()) {
+        lookupAthlete();
       }
     }
 
-    function formatPositionBadge(pos) {
-      const p = String(pos || "").trim().toUpperCase();
-      if (p === "1" || p.startsWith("1ST") || p.includes("GOLD")) {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">🥇 1st</span>`;
-      }
-      if (p === "2" || p.startsWith("2ND") || p.includes("SILVER")) {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800 border border-slate-300">🥈 2nd</span>`;
-      }
-      if (p === "3" || p.startsWith("3RD") || p.includes("BRONZE")) {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800 border border-orange-300">🥉 3rd</span>`;
-      }
-      return `<span class="font-bold text-slate-700">${escapeHtml(pos || "—")}</span>`;
-    }
-
-    function lookupAthleteCareer() {
-      const rawInput = document.getElementById("regInput").value.trim();
-      const key = normalizeReg(rawInput);
-      const promptState = document.getElementById("promptState");
-      const careerOutput = document.getElementById("careerOutput");
+    function lookupAthlete() {
+      const raw = document.getElementById("regInput").value.trim();
+      const key = normalizeReg(raw);
+      const emptyEl = document.getElementById("emptyPrompt");
+      const careerEl = document.getElementById("careerSection");
 
       if (!key) {
-        careerOutput.classList.add("hidden");
-        promptState.classList.remove("hidden");
+        careerEl.classList.add("hidden");
+        emptyEl.innerHTML = `Enter a <strong>DSGA Registration Number</strong> above to view the athlete's photo, profile, and complete competition history from <strong>2022 to 2026</strong>.`;
+        emptyEl.classList.remove("hidden");
         return;
       }
 
-      const athlete = playerByReg[key];
-      const matches = archiveRecords
-        .filter(r => normalizeReg(r.regNo) === key)
+      const matches = careerRecords
+        .filter(r => r.regKey === key)
         .sort((a, b) => Number(b.year) - Number(a.year));
 
-      if (!athlete && matches.length === 0) {
-        careerOutput.classList.add("hidden");
-        promptState.innerHTML = `No athlete record found for Registration Number <strong>"${escapeHtml(rawInput)}"</strong>. Please verify the number on the <a href="registraion.html" class="text-saffron-600 underline font-bold">Find Registration No.</a> page.`;
-        promptState.classList.remove("hidden");
+      const rosterEntry = athletesByReg[key];
+
+      if (!rosterEntry && matches.length === 0) {
+        careerEl.classList.add("hidden");
+        emptyEl.innerHTML = `No record found for Registration Number <strong>"${escapeHtml(raw)}"</strong>. Check the number on <a href="registraion.html" class="text-saffron-600 font-bold underline">Find Registration No.</a>`;
+        emptyEl.classList.remove("hidden");
         return;
       }
 
-      promptState.classList.add("hidden");
-      careerOutput.classList.remove("hidden");
+      emptyEl.classList.add("hidden");
+      careerEl.classList.remove("hidden");
 
-      const displayName = (athlete && athlete.name) || (matches[0] && matches[0].name) || "Registered Athlete";
-      const displayReg = (athlete && athlete.regNo) || rawInput.toUpperCase();
-      document.getElementById("bioRegBadge").textContent = `DSGA REG. NO: ${displayReg}`;
-      document.getElementById("bioName").textContent = displayName;
-      document.getElementById("bioFather").textContent = (athlete && athlete.fatherName) || "N/A";
-      document.getElementById("bioDob").textContent = (athlete && athlete.dob) || "N/A";
-      document.getElementById("bioClub").textContent = (athlete && athlete.club) || (matches[0] && matches[0].club) || "N/A";
+      const latestMatch = matches[0];
+      const name = (rosterEntry && rosterEntry.name) || (latestMatch && latestMatch.name) || "Athlete";
+      const regDisplay = (rosterEntry && rosterEntry.regNo) || (latestMatch && latestMatch.regNo) || raw.toUpperCase();
+      const father = (rosterEntry && rosterEntry.fatherName) || (latestMatch && latestMatch.father) || "N/A";
+      const dob = (rosterEntry && rosterEntry.dob) || (latestMatch && latestMatch.dob) || "N/A";
+      const club = (latestMatch && latestMatch.club && latestMatch.club !== "—")
+        ? latestMatch.club
+        : ((rosterEntry && rosterEntry.club) || "N/A");
 
-      const photoBox = document.getElementById("athletePhotoBox");
-      let photoUrl = "";
-      if (photoIdMap[key]) {
-        photoUrl = `https://lh3.googleusercontent.com/d/${photoIdMap[key]}=s300`;
-      } else if (athlete && athlete.rawPhoto) {
-        const fid = extractDriveFileId(athlete.rawPhoto);
-        photoUrl = fid ? `https://lh3.googleusercontent.com/d/${fid}=s300` : (athlete.rawPhoto.startsWith("http") ? athlete.rawPhoto : "");
+      document.getElementById("regBadge").textContent = `DSGA REG. NO: ${regDisplay}`;
+      document.getElementById("athleteName").textContent = name;
+      document.getElementById("athleteFather").textContent = father;
+      document.getElementById("athleteDob").textContent = dob;
+      document.getElementById("athleteClub").textContent = club;
+
+      // Single photo source by Registration Number across all years
+      const photoSrc = getUnifiedPhotoByReg(key);
+      const photoBox = document.getElementById("photoContainer");
+      if (photoSrc.url) {
+        photoBox.innerHTML = `<img src="${escapeHtml(photoSrc.url)}" alt="${escapeHtml(name)}" referrerpolicy="no-referrer" data-attempt="0" class="w-full h-full object-cover" onerror="handlePhotoLoadFallback(this, '${escapeHtml(photoSrc.fileId)}')">`;
+      } else {
+        photoBox.innerHTML = `<span class="text-[11px] text-slate-400 font-semibold leading-tight">No Photo Available</span>`;
       }
-      photoBox.innerHTML = photoUrl
-        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='No Photo'">`
-        : "No Photo Available";
 
       let gold = 0, silver = 0, bronze = 0;
-      const yearSet = new Set();
+      const yearsSet = new Set();
+
       matches.forEach(m => {
-        yearSet.add(m.year);
-        const p = String(m.position || "").trim().toUpperCase();
-        if (p === "1" || p.startsWith("1ST") || p.includes("GOLD")) gold++;
-        else if (p === "2" || p.startsWith("2ND") || p.includes("SILVER")) silver++;
-        else if (p === "3" || p.startsWith("3RD") || p.includes("BRONZE")) bronze++;
+        yearsSet.add(m.year);
+        const rk = String(m.rank || "").trim().toUpperCase();
+        if (rk === "1ST" || rk === "1") gold++;
+        else if (rk === "2ND" || rk === "2") silver++;
+        else if (rk === "3RD" || rk === "3") bronze++;
       });
 
-      document.getElementById("statTotal").textContent = matches.length;
-      document.getElementById("statGold").textContent = gold;
-      document.getElementById("statSilver").textContent = silver;
-      document.getElementById("statBronze").textContent = bronze;
-      document.getElementById("statYears").textContent = yearSet.size ? Array.from(yearSet).sort().join(", ") : "—";
+      document.getElementById("countTotal").textContent = matches.length;
+      document.getElementById("countGold").textContent = gold;
+      document.getElementById("countSilver").textContent = silver;
+      document.getElementById("countBronze").textContent = bronze;
+      document.getElementById("activeYears").textContent = yearsSet.size ? Array.from(yearsSet).sort().join(", ") : "—";
 
-      const tbody = document.getElementById("careerResultsBody");
-      const noRes = document.getElementById("noResultsBanner");
-      const tableWrap = document.getElementById("resultsTableWrapper");
-      tbody.innerHTML = "";
+      const tbody = document.getElementById("careerTableBody");
+      const noRows = document.getElementById("noCareerRows");
+      const tableWrap = document.getElementById("careerTableWrap");
 
-      if (matches.length === 0) {
-        noRes.classList.remove("hidden");
+      if (!matches.length) {
+        tbody.innerHTML = "";
+        noRows.classList.remove("hidden");
         tableWrap.classList.add("hidden");
       } else {
-        noRes.classList.add("hidden");
+        noRows.classList.add("hidden");
         tableWrap.classList.remove("hidden");
-        matches.forEach(item => {
-          const tr = document.createElement("tr");
-          tr.className = "hover:bg-saffron-50/50";
-          tr.innerHTML = `
-            <td class="py-3 px-4 font-extrabold text-saffron-700">${escapeHtml(item.year)}</td>
-            <td class="py-3 px-4 font-semibold text-slate-700">${escapeHtml(item.group)}</td>
-            <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(item.event)}</td>
-            <td class="py-3 px-4">${formatPositionBadge(item.position)}</td>
-            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(item.performance)}</td>
-            <td class="py-3 px-4 text-slate-600">${escapeHtml(item.club || (athlete ? athlete.club : "—"))}</td>
-          `;
-          tbody.appendChild(tr);
-        });
+        tbody.innerHTML = matches.map(m => `
+          <tr class="hover:bg-saffron-50/50 transition">
+            <td class="py-3 px-4 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(m.year)}</td>
+            <td class="py-3 px-4 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(m.meet)}</td>
+            <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(m.group)}</td>
+            <td class="py-3 px-4 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(m.event)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${formatRank(m.rank)}</td>
+            <td class="py-3 px-4 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(m.score)}</td>
+            <td class="py-3 px-4 font-semibold text-slate-700">${escapeHtml(m.club)}</td>
+          </tr>
+        `).join("");
       }
     }
 
-    function clearCareerSearch() {
+    function resetCareerSearch() {
       document.getElementById("regInput").value = "";
-      document.getElementById("careerOutput").classList.add("hidden");
-      const promptState = document.getElementById("promptState");
-      promptState.innerHTML = `Enter a valid <strong>DSGA Registration Number</strong> above to view complete athlete bio-data and year-by-year results from <strong>2022 to 2026</strong>.`;
-      promptState.classList.remove("hidden");
+      document.getElementById("careerSection").classList.add("hidden");
+      const emptyEl = document.getElementById("emptyPrompt");
+      emptyEl.innerHTML = `Enter a <strong>DSGA Registration Number</strong> above to view the athlete's photo, profile, and complete competition history from <strong>2022 to 2026</strong>.`;
+      emptyEl.classList.remove("hidden");
       document.getElementById("regInput").focus();
     }
 
     document.getElementById("regInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") lookupAthleteCareer();
+      if (e.key === "Enter") lookupAthlete();
     });
 
-    window.addEventListener("DOMContentLoaded", async () => {
-      await Promise.all([
-        loadJsonp(MASTER_SHEET_ID, "MASTER", "SELECT A,B,C,D,E,F,G,H,I", "handleMasterResponse"),
-        loadJsonp(MASTER_SHEET_ID, "PHOTO_INDEX", "SELECT A,B", "handlePhotoIndexResponse")
-      ]);
-      loadResultArchives();
+    window.addEventListener("DOMContentLoaded", () => {
+      pendingJobs = 2 + YEAR_SOURCES.length;
+
+      sendJsonp(MASTER_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A,B", "handlePhotoIndex");
+      sendJsonp(MASTER_SHEET_ID, MASTER_TAB, "SELECT A,B,C,D,E,F,G,H,I", "handleMasterRoster");
+
+      YEAR_SOURCES.forEach(src => {
+        const cbName = registerYearCallback(src);
+        sendJsonp(src.sheetId, src.tab, src.query, cbName);
+      });
     });
   </script>
 </body>
