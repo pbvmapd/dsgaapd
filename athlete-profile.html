@@ -131,20 +131,24 @@
 
     <!-- Search Card -->
     <section class="bg-white rounded-2xl p-4 sm:p-5 border border-saffron-200 shadow-sm no-print">
-      <label for="regInput" class="block font-display text-sm font-extrabold text-slate-900 mb-2">
-        <i class="fa-solid fa-medal text-saffron-500 mr-1.5"></i>Search Athlete Career Record by DSGA Registration Number
+      <label for="searchInput" class="block font-display text-sm font-extrabold text-slate-900 mb-2">
+        <i class="fa-solid fa-medal text-saffron-500 mr-1.5"></i>Search Athlete Career Record by Name or DSGA Registration Number
       </label>
       <div class="flex flex-col sm:flex-row gap-2.5">
-        <input
-          type="text"
-          id="regInput"
-          placeholder="Enter Registration Number (e.g., 22411, 23196, 25003, 26073)..."
-          autocomplete="off"
-          class="flex-1 px-4 py-2.5 text-sm font-semibold border-2 border-slate-200 rounded-xl focus:border-saffron-500 focus:outline-none"
-        />
+        <div class="relative flex-1">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Enter Athlete Name or Registration Number (e.g., Rahul, 22411, 25003)..."
+            autocomplete="off"
+            class="w-full px-4 py-2.5 text-sm font-semibold border-2 border-slate-200 rounded-xl focus:border-saffron-500 focus:outline-none"
+          />
+          <!-- Live Autocomplete Dropdown -->
+          <div id="suggestionsDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+        </div>
         <button id="searchBtn" onclick="lookupAthlete()" class="bg-athleticNavy hover:bg-slate-800 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-magnifying-glass text-saffron-400"></i>
-          <span>View Career Record</span>
+          <span>Search Career</span>
         </button>
         <button onclick="resetCareerSearch()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-xl transition">
           Clear
@@ -157,9 +161,20 @@
       </div>
     </section>
 
+    <!-- Multiple Name Matches Picker -->
+    <section id="multiMatchSection" class="hidden bg-white rounded-2xl p-4 sm:p-5 border border-saffron-300 shadow-sm no-print space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 class="font-display text-sm sm:text-base font-extrabold text-slate-900">
+          <i class="fa-solid fa-users text-saffron-500 mr-1.5"></i>Multiple Athletes Matched (<span id="multiMatchCount">0</span>)
+        </h3>
+        <span class="text-xs text-slate-500 font-semibold">Click an athlete to view full career profile</span>
+      </div>
+      <div id="multiMatchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
     <!-- Initial / Empty State -->
     <div id="emptyPrompt" class="bg-white rounded-2xl p-8 border border-dashed border-slate-300 text-center text-slate-500 text-sm">
-      Enter a <strong>DSGA Registration Number</strong> above to view the athlete's photo, profile, and complete competition history from <strong>2022 to 2026</strong>.
+      Enter an <strong>Athlete Name</strong> or <strong>DSGA Registration Number</strong> above to view their photo, profile, and complete competition history from <strong>2022 to 2026</strong>.
     </div>
 
     <!-- Career Profile Output -->
@@ -174,9 +189,14 @@
         <div class="flex-1 w-full text-center sm:text-left">
           <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-2">
             <span id="regBadge" class="bg-athleticNavy text-white text-xs font-extrabold px-3 py-1 rounded-lg">REG. NO: —</span>
-            <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 text-xs font-bold bg-saffron-50 text-saffron-700 border border-saffron-200 hover:bg-saffron-100 px-3 py-1.5 rounded-lg transition">
-              <i class="fa-solid fa-print"></i> Print Career Sheet
-            </button>
+            <div class="flex items-center gap-2 no-print">
+              <button id="backToMatchesBtn" onclick="showLastMultiMatches()" class="hidden inline-flex items-center gap-1.5 text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+                <i class="fa-solid fa-arrow-left"></i> All Matches
+              </button>
+              <button onclick="window.print()" class="inline-flex items-center gap-1.5 text-xs font-bold bg-saffron-50 text-saffron-700 border border-saffron-200 hover:bg-saffron-100 px-3 py-1.5 rounded-lg transition">
+                <i class="fa-solid fa-print"></i> Print Career Sheet
+              </button>
+            </div>
           </div>
 
           <h2 id="athleteName" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</h2>
@@ -292,11 +312,17 @@
     let masterPhotoMap = {};
     let directPhotoMap = {};
     let careerRecords = [];
+    let unifiedDirectory = [];
+    let lastMultiMatches = [];
     let pendingJobs = 0;
     let syncTimeoutHandle = null;
 
     function normalizeReg(val) {
       return String(val || "").trim().replace(/\.0$/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    }
+
+    function normalizeName(val) {
+      return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
     function escapeHtml(str) {
@@ -385,6 +411,51 @@
       return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
     }
 
+    function rebuildUnifiedDirectory() {
+      const map = new Map();
+
+      Object.keys(athletesByReg).forEach(key => {
+        const a = athletesByReg[key];
+        map.set(key, {
+          regKey: key,
+          regNo: a.regNo || key,
+          name: a.name || "Athlete",
+          father: a.fatherName || "N/A",
+          dob: a.dob || "N/A",
+          club: a.club || "N/A",
+          years: new Set()
+        });
+      });
+
+      careerRecords.forEach(r => {
+        if (!r.regKey) return;
+        const existing = map.get(r.regKey);
+        if (existing) {
+          if ((!existing.name || existing.name === "Athlete") && r.name) existing.name = r.name;
+          if ((!existing.father || existing.father === "N/A") && r.father && r.father !== "N/A") existing.father = r.father;
+          if ((!existing.dob || existing.dob === "N/A") && r.dob && r.dob !== "N/A") existing.dob = r.dob;
+          if (r.club && r.club !== "—") existing.club = r.club;
+          existing.years.add(r.year);
+        } else {
+          map.set(r.regKey, {
+            regKey: r.regKey,
+            regNo: r.regNo || r.regKey,
+            name: r.name || "Athlete",
+            father: r.father || "N/A",
+            dob: r.dob || "N/A",
+            club: r.club || "N/A",
+            years: new Set([r.year])
+          });
+        }
+      });
+
+      unifiedDirectory = Array.from(map.values()).map(item => ({
+        ...item,
+        nameLower: normalizeName(item.name),
+        yearsList: Array.from(item.years).sort((a, b) => Number(b) - Number(a))
+      }));
+    }
+
     function tryLoadFromLocalCache() {
       try {
         const cachedPhotosRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
@@ -408,9 +479,10 @@
         directPhotoMap = payload.directPhotos || {};
         careerRecords = payload.records;
 
-        const photoCount = Object.keys(photoIndexMap).length + Object.keys(directPhotoMap).length;
+        rebuildUnifiedDirectory();
+
         document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Instant Archive (${payload.savedAt || "Cached"}) • ${careerRecords.length} career records (2022–2026)</span>`;
+          `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Instant Archive (${payload.savedAt || "Cached"}) • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records (2022–2026)</span>`;
 
         applyUrlParamOrCurrentInput();
         return true;
@@ -501,7 +573,6 @@
         let added = 0;
         (res.table.rows || []).forEach(row => {
           const c = row.c || [];
-          // Projected columns: [0:group, 1:event, 2:rank, 3:score, 4:unit, 5:name, 6:dob, 7:father, 8:regNo, 9:photo, 10:club]
           const group = getCellText(c[0]);
           const event = getCellText(c[1]);
           const rank = getCellText(c[2]);
@@ -588,13 +659,14 @@
       const syncIcon = document.getElementById("syncIcon");
       if (syncIcon) syncIcon.classList.remove("fa-spin");
 
+      rebuildUnifiedDirectory();
       saveCareerCache();
 
       const statusEl = document.getElementById("statusBar");
       if (timedOut && careerRecords.length === 0) {
         statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Slow network response. Click <strong>Re-Sync</strong> in top bar to retry.</span>`;
       } else {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready • ${careerRecords.length} career records loaded (2022–2026)</span>`;
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records loaded (2022–2026)</span>`;
       }
 
       applyUrlParamOrCurrentInput();
@@ -619,6 +691,7 @@
       masterPhotoMap = {};
       directPhotoMap = {};
       careerRecords = [];
+      unifiedDirectory = [];
       if (bypassCdn) photoIndexMap = {};
 
       const needPhotos = bypassCdn || Object.keys(photoIndexMap).length === 0;
@@ -650,28 +723,189 @@
     }
 
     function applyUrlParamOrCurrentInput() {
-      const paramReg = new URLSearchParams(window.location.search).get("reg");
-      const inputEl = document.getElementById("regInput");
-      if (paramReg && !inputEl.value) {
-        inputEl.value = paramReg;
+      const params = new URLSearchParams(window.location.search);
+      const paramQuery = params.get("reg") || params.get("q") || params.get("name");
+      const inputEl = document.getElementById("searchInput");
+      if (paramQuery && !inputEl.value) {
+        inputEl.value = paramQuery;
         lookupAthlete();
       } else if (inputEl.value.trim()) {
         lookupAthlete();
       }
     }
 
+    function findMatchingAthletes(rawQuery) {
+      const trimmed = String(rawQuery || "").trim();
+      if (!trimmed) return [];
+
+      const regKey = normalizeReg(trimmed);
+      const nameQuery = normalizeName(trimmed);
+      const tokens = nameQuery.split(" ").filter(Boolean);
+
+      // 1. Exact Registration Number match takes top priority
+      if (regKey) {
+        const exactReg = unifiedDirectory.find(a => a.regKey === regKey);
+        if (exactReg) return [exactReg];
+      }
+
+      // 2. Name or partial Reg No match
+      const results = [];
+      for (const athlete of unifiedDirectory) {
+        const allNameTokensMatch = tokens.length > 0 && tokens.every(t => athlete.nameLower.includes(t));
+        const regPartialMatch = regKey.length >= 3 && athlete.regKey.includes(regKey);
+
+        if (allNameTokensMatch || regPartialMatch) {
+          let score = 0;
+          if (athlete.nameLower === nameQuery) score += 100;
+          else if (athlete.nameLower.startsWith(nameQuery)) score += 60;
+          else if (allNameTokensMatch) score += 30;
+          if (regPartialMatch) score += 20;
+          results.push({ athlete, score });
+        }
+      }
+
+      results.sort((a, b) => b.score - a.score || a.athlete.name.localeCompare(b.athlete.name));
+      return results.map(r => r.athlete);
+    }
+
+    function renderSuggestionsDropdown() {
+      const inputEl = document.getElementById("searchInput");
+      const dropdown = document.getElementById("suggestionsDropdown");
+      const val = inputEl.value.trim();
+
+      if (val.length < 2 || !unifiedDirectory.length) {
+        dropdown.classList.add("hidden");
+        dropdown.innerHTML = "";
+        return;
+      }
+
+      const matches = findMatchingAthletes(val).slice(0, 8);
+      if (!matches.length) {
+        dropdown.classList.add("hidden");
+        dropdown.innerHTML = "";
+        return;
+      }
+
+      dropdown.innerHTML = matches.map(m => `
+        <button
+          type="button"
+          onclick="selectAthleteByReg('${escapeHtml(m.regKey)}', false)"
+          class="w-full text-left px-4 py-2.5 hover:bg-saffron-50 transition flex items-center justify-between gap-3"
+        >
+          <div class="min-w-0">
+            <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(m.name)}</p>
+            <p class="text-[11px] text-slate-500 truncate">
+              Father: <span class="font-semibold text-slate-700">${escapeHtml(m.father)}</span> • Club: ${escapeHtml(m.club)}
+            </p>
+          </div>
+          <span class="flex-shrink-0 bg-athleticNavy text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+            ${escapeHtml(m.regNo)}
+          </span>
+        </button>
+      `).join("");
+
+      dropdown.classList.remove("hidden");
+    }
+
+    function showLastMultiMatches() {
+      if (!lastMultiMatches.length) return;
+      document.getElementById("careerSection").classList.add("hidden");
+      document.getElementById("emptyPrompt").classList.add("hidden");
+      renderMultiMatchPicker(lastMultiMatches);
+    }
+
+    function renderMultiMatchPicker(matches) {
+      lastMultiMatches = matches;
+      const section = document.getElementById("multiMatchSection");
+      const grid = document.getElementById("multiMatchGrid");
+      document.getElementById("multiMatchCount").textContent = matches.length;
+
+      grid.innerHTML = matches.map(m => `
+        <button
+          type="button"
+          onclick="selectAthleteByReg('${escapeHtml(m.regKey)}', true)"
+          class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-saffron-400 hover:bg-saffron-50/50 transition flex flex-col justify-between gap-2 shadow-xs"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="bg-athleticNavy text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                REG: ${escapeHtml(m.regNo)}
+              </span>
+              <span class="text-[11px] font-bold text-saffron-700">
+                ${m.yearsList.length ? escapeHtml(m.yearsList.join(", ")) : "Registered"}
+              </span>
+            </div>
+            <p class="font-display font-extrabold text-sm text-slate-900">${escapeHtml(m.name)}</p>
+            <p class="text-xs text-slate-600 mt-0.5">Father: <strong>${escapeHtml(m.father)}</strong></p>
+            <p class="text-xs text-slate-500">DOB: ${escapeHtml(m.dob)} • ${escapeHtml(m.club)}</p>
+          </div>
+          <span class="text-[11px] font-bold text-saffron-600 inline-flex items-center gap-1 mt-1">
+            View Career Sheet <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </button>
+      `).join("");
+
+      section.classList.remove("hidden");
+    }
+
+    function selectAthleteByReg(regKey, fromMultiList) {
+      const dropdown = document.getElementById("suggestionsDropdown");
+      dropdown.classList.add("hidden");
+      document.getElementById("multiMatchSection").classList.add("hidden");
+
+      const backBtn = document.getElementById("backToMatchesBtn");
+      if (fromMultiList && lastMultiMatches.length > 1) {
+        backBtn.classList.remove("hidden");
+      } else {
+        lastMultiMatches = [];
+        backBtn.classList.add("hidden");
+      }
+
+      renderAthleteProfileByReg(regKey);
+    }
+
     function lookupAthlete() {
-      const raw = document.getElementById("regInput").value.trim();
-      const key = normalizeReg(raw);
+      const raw = document.getElementById("searchInput").value.trim();
       const emptyEl = document.getElementById("emptyPrompt");
       const careerEl = document.getElementById("careerSection");
+      const multiEl = document.getElementById("multiMatchSection");
+      const dropdown = document.getElementById("suggestionsDropdown");
 
-      if (!key) {
+      dropdown.classList.add("hidden");
+      multiEl.classList.add("hidden");
+      lastMultiMatches = [];
+      document.getElementById("backToMatchesBtn").classList.add("hidden");
+
+      if (!raw) {
         careerEl.classList.add("hidden");
-        emptyEl.innerHTML = `Enter a <strong>DSGA Registration Number</strong> above to view the athlete's photo, profile, and complete competition history from <strong>2022 to 2026</strong>.`;
+        emptyEl.innerHTML = `Enter an <strong>Athlete Name</strong> or <strong>DSGA Registration Number</strong> above to view their photo, profile, and complete competition history from <strong>2022 to 2026</strong>.`;
         emptyEl.classList.remove("hidden");
         return;
       }
+
+      const matchedAthletes = findMatchingAthletes(raw);
+
+      if (matchedAthletes.length === 0) {
+        careerEl.classList.add("hidden");
+        emptyEl.innerHTML = `No athlete found matching <strong>"${escapeHtml(raw)}"</strong>. Try another spelling or check <a href="registraion.html" class="text-saffron-600 font-bold underline">Find Registration No.</a>`;
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      if (matchedAthletes.length === 1) {
+        renderAthleteProfileByReg(matchedAthletes[0].regKey);
+        return;
+      }
+
+      // Multiple athletes matched by name
+      careerEl.classList.add("hidden");
+      emptyEl.classList.add("hidden");
+      renderMultiMatchPicker(matchedAthletes);
+    }
+
+    function renderAthleteProfileByReg(key) {
+      const emptyEl = document.getElementById("emptyPrompt");
+      const careerEl = document.getElementById("careerSection");
 
       const matches = careerRecords
         .filter(r => r.regKey === key)
@@ -681,7 +915,7 @@
 
       if (!rosterEntry && matches.length === 0) {
         careerEl.classList.add("hidden");
-        emptyEl.innerHTML = `No record found for Registration Number <strong>"${escapeHtml(raw)}"</strong>. Check the number on <a href="registraion.html" class="text-saffron-600 font-bold underline">Find Registration No.</a>`;
+        emptyEl.innerHTML = `No record found for Registration Number <strong>"${escapeHtml(key)}"</strong>.`;
         emptyEl.classList.remove("hidden");
         return;
       }
@@ -691,7 +925,7 @@
 
       const latestMatch = matches[0];
       const name = (rosterEntry && rosterEntry.name) || (latestMatch && latestMatch.name) || "Athlete";
-      const regDisplay = (rosterEntry && rosterEntry.regNo) || (latestMatch && latestMatch.regNo) || raw.toUpperCase();
+      const regDisplay = (rosterEntry && rosterEntry.regNo) || (latestMatch && latestMatch.regNo) || key;
       const father = (rosterEntry && rosterEntry.fatherName) || (latestMatch && latestMatch.father) || "N/A";
       const dob = (rosterEntry && rosterEntry.dob) || (latestMatch && latestMatch.dob) || "N/A";
       const club = (latestMatch && latestMatch.club && latestMatch.club !== "—")
@@ -755,22 +989,41 @@
     }
 
     function resetCareerSearch() {
-      document.getElementById("regInput").value = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("suggestionsDropdown").classList.add("hidden");
+      document.getElementById("multiMatchSection").classList.add("hidden");
       document.getElementById("careerSection").classList.add("hidden");
+      lastMultiMatches = [];
       const emptyEl = document.getElementById("emptyPrompt");
-      emptyEl.innerHTML = `Enter a <strong>DSGA Registration Number</strong> above to view the athlete's photo, profile, and complete competition history from <strong>2022 to 2026</strong>.`;
+      emptyEl.innerHTML = `Enter an <strong>Athlete Name</strong> or <strong>DSGA Registration Number</strong> above to view their photo, profile, and complete competition history from <strong>2022 to 2026</strong>.`;
       emptyEl.classList.remove("hidden");
-      document.getElementById("regInput").focus();
+      document.getElementById("searchInput").focus();
     }
 
-    document.getElementById("regInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") lookupAthlete();
+    const searchInputEl = document.getElementById("searchInput");
+    searchInputEl.addEventListener("input", renderSuggestionsDropdown);
+    searchInputEl.addEventListener("focus", renderSuggestionsDropdown);
+    searchInputEl.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        document.getElementById("suggestionsDropdown").classList.add("hidden");
+        lookupAthlete();
+      } else if (e.key === "Escape") {
+        document.getElementById("suggestionsDropdown").classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("click", e => {
+      const dropdown = document.getElementById("suggestionsDropdown");
+      if (!searchInputEl.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.add("hidden");
+      }
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      const paramReg = new URLSearchParams(window.location.search).get("reg");
-      if (paramReg) {
-        document.getElementById("regInput").value = paramReg;
+      const params = new URLSearchParams(window.location.search);
+      const paramQuery = params.get("reg") || params.get("q") || params.get("name");
+      if (paramQuery) {
+        document.getElementById("searchInput").value = paramQuery;
       }
 
       const loadedFromCache = tryLoadFromLocalCache();
