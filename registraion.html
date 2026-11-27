@@ -134,7 +134,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="Type Player Name or Reg. No. (e.g., AMRITA, 26200, 22411)..."
+          placeholder="Type Player Name or Reg. No. (e.g., AMRITA, 26200, 23196)..."
           autocomplete="off"
           class="flex-1 px-4 py-2.5 text-sm font-semibold border-2 border-slate-200 rounded-xl focus:border-saffron-500 focus:outline-none"
         />
@@ -156,21 +156,18 @@
       </div>
     </section>
 
-    <!-- Limit Notice -->
-    <div id="limitNotice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-4 py-2.5 rounded-xl text-xs font-semibold no-print"></div>
-
     <!-- Empty Prompt -->
     <div id="emptyPrompt" class="bg-white rounded-2xl p-8 border border-dashed border-slate-300 text-center text-slate-500 text-sm">
       Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and complete <strong>2022–2026 competition history</strong>.
     </div>
 
-    <!-- Registration Cards Grid (Shows matching players; clicking a card opens full Career Record) -->
+    <!-- Registration Cards Grid (Unlimited Matches) -->
     <section id="cardsSection" class="hidden space-y-3 no-print">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-display text-sm sm:text-base font-extrabold text-slate-900">
-          <i class="fa-solid fa-users text-saffron-500 mr-1.5"></i>Matching Registered Athletes
+          <i class="fa-solid fa-users text-saffron-500 mr-1.5"></i>All Matching Registered Athletes (<span id="cardsSectionCount">0</span>)
         </h2>
-        <span class="text-xs text-slate-500 font-semibold">Select an athlete to open full 2022–2026 Career Sheet</span>
+        <span class="text-xs text-slate-500 font-semibold">Select any athlete to open full 2022–2026 Career Sheet</span>
       </div>
       <div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
@@ -240,11 +237,11 @@
         </div>
       </section>
 
-      <!-- Year-Wise Career Table (2026 down to 2022) -->
+      <!-- Year-Wise Career Table (2026 down to 2022 - Unlimited Rows) -->
       <section class="bg-white rounded-2xl border border-saffron-200 shadow-sm print-border overflow-hidden">
         <div class="bg-athleticNavy text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-display text-sm sm:text-base font-extrabold">
-            <i class="fa-solid fa-trophy text-saffron-400 mr-2"></i>Career Competition Results (2022 – 2026)
+            <i class="fa-solid fa-trophy text-saffron-400 mr-2"></i>All Career Competition Results (2022 – 2026) • <span id="careerRowCountBadge" class="text-amber-300">0 Events</span>
           </h3>
           <span class="text-xs text-slate-300 font-semibold">Sorted Latest to Oldest</span>
         </div>
@@ -293,20 +290,22 @@
     const MASTER_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
     const PHOTO_INDEX_TAB = "PHOTO_INDEX";
     const MASTER_TAB = "MASTER";
-    const MAX_CARD_RESULTS = 12;
 
-    const CACHE_KEY_CAREER = "dsga_career_archive_v3";
+    const CACHE_KEY_CAREER = "dsga_career_archive_v7";
     const CACHE_KEY_PHOTOS = "dsga_photo_index_v2";
 
+    // Projected column order for all years:
+    // [0:group, 1:event, 2:rank, 3:score, 4:unit, 5:name, 6:dob, 7:father, 8:regNo, 9:photo, 10:club]
     const YEAR_SOURCES = [
       { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tabs: ["RESULT 2026"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
       { year: "2025", meet: "10th Chairman Cup (2025)", sheetId: "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4", tabs: ["RESULT 2025", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
       { year: "2024", meet: "9th Chairman Cup (2024)",  sheetId: "1AgzwwKEr4zGaPJQF0sGC2SNCJxo0dEOgRdgsXMVNN6Y", tabs: ["RESULT 2024", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
-      { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", tabs: ["RESULT 2023", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
+      { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", gid: "1927688538", tabs: ["RESULT 2023", "FINAL RESULT", "RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" },
       { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tabs: ["RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" }
     ];
 
     let athletesByReg = {};
+    let nameToRealRegKey = {};
     let photoIndexMap = {};
     let masterPhotoMap = {};
     let directPhotoMap = {};
@@ -317,11 +316,17 @@
     let syncTimeoutHandle = null;
 
     function normalizeReg(val) {
-      return String(val || "").trim().replace(/\.0$/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const cleaned = String(val || "").trim().replace(/\.0$/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!cleaned || cleaned === "NA" || cleaned === "NIL" || cleaned === "NONE" || cleaned === "0" || cleaned === "X" || cleaned === "UNREGISTERED") return "";
+      return cleaned;
     }
 
     function normalizeName(val) {
       return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function makeNameOnlyKey(name) {
+      return `NAME_${normalizeName(name).replace(/[^a-z0-9]/g, "")}`;
     }
 
     function escapeHtml(str) {
@@ -373,21 +378,21 @@
 
     function getCellText(cell) {
       if (!cell) return "";
-      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
+      if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
       if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
       return "";
     }
 
     function formatDate(cell) {
       if (!cell) return "N/A";
-      if (cell.f) return String(cell.f).trim();
+      if (cell.f && String(cell.f).trim()) return String(cell.f).trim();
       if (cell.v === null || cell.v === undefined) return "N/A";
       const s = String(cell.v).trim();
       const m = s.match(/^Date\((\d+),(\d+),(\d+)\)/);
       if (m) {
         return `${String(parseInt(m[3], 10)).padStart(2, "0")}/${String(parseInt(m[2], 10) + 1).padStart(2, "0")}/${m[1]}`;
       }
-      return s;
+      return s || "N/A";
     }
 
     function formatRank(rank) {
@@ -405,6 +410,21 @@
     }
 
     function rebuildUnifiedDirectory() {
+      // Bridge any un-numbered result rows to a unique MASTER athlete with the exact same name
+      careerRecords.forEach(r => {
+        if (r.regKey.startsWith("NAME_")) {
+          const cleanName = normalizeName(r.name);
+          if (nameToRealRegKey[cleanName] && nameToRealRegKey[cleanName].length === 1) {
+            const realKey = nameToRealRegKey[cleanName][0];
+            if (directPhotoMap[r.regKey] && !directPhotoMap[realKey]) {
+              directPhotoMap[realKey] = directPhotoMap[r.regKey];
+            }
+            r.regKey = realKey;
+            r.regNo = (athletesByReg[realKey] && athletesByReg[realKey].regNo) || realKey;
+          }
+        }
+      });
+
       const map = new Map();
 
       Object.keys(athletesByReg).forEach(key => {
@@ -412,6 +432,7 @@
         map.set(key, {
           regKey: key,
           regNo: a.regNo || key,
+          hasRealReg: !key.startsWith("NAME_"),
           name: a.name || "Athlete",
           father: a.fatherName || "N/A",
           dob: a.dob || "N/A",
@@ -430,9 +451,11 @@
           if (r.club && r.club !== "—") existing.club = r.club;
           existing.years.add(r.year);
         } else {
+          const isSynthetic = r.regKey.startsWith("NAME_");
           map.set(r.regKey, {
             regKey: r.regKey,
-            regNo: r.regNo || r.regKey,
+            regNo: isSynthetic ? "N/A" : (r.regNo || r.regKey),
+            hasRealReg: !isSynthetic,
             name: r.name || "Athlete",
             father: r.father || "N/A",
             dob: r.dob || "N/A",
@@ -451,6 +474,10 @@
 
     function tryLoadFromLocalCache() {
       try {
+        ["dsga_career_archive_v3", "dsga_career_archive_v4", "dsga_career_archive_v5", "dsga_career_archive_v6"].forEach(oldKey => {
+          localStorage.removeItem(oldKey);
+        });
+
         const cachedPhotosRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
         if (cachedPhotosRaw) {
           const parsedPhotos = JSON.parse(cachedPhotosRaw);
@@ -466,6 +493,9 @@
         if (!payload || !Array.isArray(payload.records) || payload.records.length === 0) {
           return false;
         }
+
+        const has2023 = payload.records.some(r => r.year === "2023");
+        if (!has2023) return false;
 
         athletesByReg = payload.athletes || {};
         masterPhotoMap = payload.masterPhotos || {};
@@ -523,6 +553,9 @@
               fatherName: fatherName || "N/A",
               dob
             };
+            const nKey = normalizeName(name);
+            if (!nameToRealRegKey[nKey]) nameToRealRegKey[nKey] = [];
+            if (!nameToRealRegKey[nKey].includes(key)) nameToRealRegKey[nKey].push(key);
           }
         });
       }
@@ -545,18 +578,26 @@
 
     function registerYearCallback(src, bypassCdn) {
       const fnName = `handleYearResult_${src.year}`;
-      let tabIdx = 0;
+      let attemptIdx = 0;
 
-      const tryLoadTab = () => {
-        const tabName = src.tabs[tabIdx] || "";
-        sendJsonp(src.sheetId, tabName, src.query, fnName, bypassCdn);
+      const tryLoadSource = () => {
+        if (src.gid && attemptIdx === 0) {
+          sendJsonpByParam(src.sheetId, `gid=${encodeURIComponent(src.gid)}&`, src.query, fnName, bypassCdn);
+        } else {
+          const tabIdx = src.gid ? attemptIdx - 1 : attemptIdx;
+          const tabName = src.tabs[tabIdx] || "";
+          const tabParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
+          sendJsonpByParam(src.sheetId, tabParam, src.query, fnName, bypassCdn);
+        }
       };
+
+      const maxAttempts = (src.gid ? 1 : 0) + src.tabs.length;
 
       window[fnName] = function (res) {
         if (!res || res.status !== "ok" || !res.table || !(res.table.rows || []).length) {
-          if (tabIdx + 1 < src.tabs.length) {
-            tabIdx++;
-            tryLoadTab();
+          if (attemptIdx + 1 < maxAttempts) {
+            attemptIdx++;
+            tryLoadSource();
             return;
           }
           jobDone();
@@ -578,31 +619,40 @@
           const rawPhoto = getCellText(c[9]);
           const club = getCellText(c[10]);
 
-          const key = normalizeReg(regNo);
-          if (!key || !name) return;
+          if (!name || !event) return;
 
           const upperName = name.toUpperCase();
+          const upperGroup = group.toUpperCase();
           if (
+            upperGroup === "GROUP" ||
+            upperGroup === "RESULT" ||
             upperName === "NAME OF THE COMPETITORS" ||
             upperName === "EVENT CANCELLED" ||
+            upperName === "X" ||
             upperName.includes("CHAIRMAN CUP") ||
             upperName.includes("DSGA, ALIPURDUAR")
           ) {
             return;
           }
 
+          const realRegKey = normalizeReg(regNo);
+          const key = realRegKey || makeNameOnlyKey(name);
+
           if (rawPhoto && !directPhotoMap[key]) {
             directPhotoMap[key] = rawPhoto;
           }
 
+          const cleanUnit = (unitVal && !/^\d+(\.\d+)?$/.test(unitVal) && unitVal.toLowerCase() !== "points") ? unitVal : "";
           const scoreDisplay = scoreVal
-            ? (unitVal && !/^\d/.test(unitVal) && unitVal.toLowerCase() !== "points" ? `${scoreVal} ${unitVal}` : scoreVal)
+            ? (cleanUnit ? `${scoreVal} ${cleanUnit}` : scoreVal)
             : "—";
+
+          const cleanClub = (club && club.toUpperCase() !== "X") ? club : "—";
 
           careerRecords.push({
             year: src.year,
             meet: src.meet,
-            regNo,
+            regNo: realRegKey ? regNo : "N/A",
             regKey: key,
             name,
             group: group || "—",
@@ -611,24 +661,24 @@
             score: scoreDisplay,
             dob: dob || "N/A",
             father: father || "N/A",
-            club: club || "—"
+            club: cleanClub
           });
           added++;
         });
 
-        if (added === 0 && tabIdx + 1 < src.tabs.length) {
-          tabIdx++;
-          tryLoadTab();
+        if (added === 0 && attemptIdx + 1 < maxAttempts) {
+          attemptIdx++;
+          tryLoadSource();
           return;
         }
 
         jobDone();
       };
 
-      tryLoadTab();
+      tryLoadSource();
     }
 
-    function sendJsonp(sheetId, tabName, query, handlerName, bypassCdn) {
+    function sendJsonpByParam(sheetId, tabOrGidParam, query, handlerName, bypassCdn) {
       const oldScript = document.getElementById(`script-${handlerName}`);
       if (oldScript) oldScript.remove();
 
@@ -636,9 +686,8 @@
       script.id = `script-${handlerName}`;
       script.async = true;
       const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
-      const tabParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
       const cacheBuster = bypassCdn ? `&_ts=${Date.now()}` : "";
-      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabParam}tq=${encodeURIComponent(query)}&tqx=${tqx}${cacheBuster}`;
+      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabOrGidParam}tq=${encodeURIComponent(query)}&tqx=${tqx}${cacheBuster}`;
       script.onerror = () => jobDone();
       document.body.appendChild(script);
     }
@@ -681,6 +730,7 @@
 
     function fetchAllFromCloud(bypassCdn) {
       athletesByReg = {};
+      nameToRealRegKey = {};
       masterPhotoMap = {};
       directPhotoMap = {};
       careerRecords = [];
@@ -691,9 +741,9 @@
       pendingJobs = (needPhotos ? 2 : 1) + YEAR_SOURCES.length;
 
       if (needPhotos) {
-        sendJsonp(MASTER_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A,B", "handlePhotoIndex", bypassCdn);
+        sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(PHOTO_INDEX_TAB)}&`, "SELECT A,B", "handlePhotoIndex", bypassCdn);
       }
-      sendJsonp(MASTER_SHEET_ID, MASTER_TAB, "SELECT B,C,D,E,F,G,I", "handleMasterRoster", bypassCdn);
+      sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(MASTER_TAB)}&`, "SELECT B,C,D,E,F,G,I", "handleMasterRoster", bypassCdn);
 
       YEAR_SOURCES.forEach(src => {
         registerYearCallback(src, bypassCdn);
@@ -717,12 +767,19 @@
 
     function applyUrlParamOrCurrentInput() {
       const params = new URLSearchParams(window.location.search);
-      const paramQuery = params.get("reg") || params.get("q") || params.get("name");
+      const paramReg = params.get("reg");
+      const paramName = params.get("name") || params.get("q");
       const inputEl = document.getElementById("searchInput");
-      if (paramQuery && !inputEl.value) {
-        inputEl.value = paramQuery;
-        handleSearch();
-      } else if (inputEl.value.trim()) {
+
+      if (!inputEl.value && (paramReg || paramName)) {
+        inputEl.value = paramReg || paramName;
+      }
+
+      if (inputEl.value.trim()) {
+        const matches = findMatchingAthletes(inputEl.value.trim());
+        if (matches.length === 0 && paramReg && paramName && inputEl.value.trim() === paramReg) {
+          inputEl.value = paramName;
+        }
         handleSearch();
       }
     }
@@ -737,15 +794,15 @@
 
       // 1. Exact Registration Number match takes top priority
       if (regKey) {
-        const exactReg = unifiedDirectory.find(a => a.regKey === regKey);
+        const exactReg = unifiedDirectory.find(a => a.hasRealReg && a.regKey === regKey);
         if (exactReg) return [exactReg];
       }
 
-      // 2. Name or partial Reg No match
+      // 2. Name or partial Reg No match (returns all matching athletes without cap)
       const results = [];
       for (const athlete of unifiedDirectory) {
         const allNameTokensMatch = tokens.length > 0 && tokens.every(t => athlete.nameLower.includes(t));
-        const regPartialMatch = regKey.length >= 2 && athlete.regKey.includes(regKey);
+        const regPartialMatch = athlete.hasRealReg && regKey.length >= 2 && athlete.regKey.includes(regKey);
 
         if (allNameTokensMatch || regPartialMatch) {
           let score = 0;
@@ -764,20 +821,13 @@
     function renderRegistrationCards(matches) {
       const cardsSection = document.getElementById("cardsSection");
       const container = document.getElementById("resultsContainer");
-      const limitNotice = document.getElementById("limitNotice");
       const countEl = document.getElementById("matchCountText");
+      const sectionCountEl = document.getElementById("cardsSectionCount");
 
-      const visible = matches.slice(0, MAX_CARD_RESULTS);
-      countEl.textContent = `Showing ${visible.length} of ${matches.length} matching athlete${matches.length > 1 ? "s" : ""}`;
+      countEl.textContent = `Showing all ${matches.length} matching athlete${matches.length > 1 ? "s" : ""}`;
+      if (sectionCountEl) sectionCountEl.textContent = matches.length;
 
-      if (matches.length > MAX_CARD_RESULTS) {
-        limitNotice.textContent = `Showing first ${MAX_CARD_RESULTS} of ${matches.length} matches. Type more letters or the Registration Number to narrow results.`;
-        limitNotice.classList.remove("hidden");
-      } else {
-        limitNotice.classList.add("hidden");
-      }
-
-      container.innerHTML = visible.map(player => {
+      container.innerHTML = matches.map(player => {
         const photoSrc = getUnifiedPhotoByReg(player.regKey);
         const photoHtml = photoSrc.url
           ? `<img src="${escapeHtml(photoSrc.url)}" alt="${escapeHtml(player.name)}" referrerpolicy="no-referrer" data-attempt="0" class="w-full h-full object-cover" onerror="handlePhotoLoadFallback(this, '${escapeHtml(photoSrc.fileId)}')">`
@@ -830,11 +880,9 @@
       const emptyEl = document.getElementById("emptyPrompt");
       const careerEl = document.getElementById("careerSection");
       const cardsEl = document.getElementById("cardsSection");
-      const limitNotice = document.getElementById("limitNotice");
       const backBtn = document.getElementById("backToListBtn");
 
       cardsEl.classList.add("hidden");
-      limitNotice.classList.add("hidden");
 
       if (fromCardList && currentMatchedList.length > 1) {
         backBtn.classList.remove("hidden");
@@ -842,6 +890,7 @@
         backBtn.classList.add("hidden");
       }
 
+      // Retrieve ALL career records across 2022–2026 with no row cap
       const matches = careerRecords
         .filter(r => r.regKey === regKey)
         .sort((a, b) => Number(b.year) - Number(a.year));
@@ -850,7 +899,7 @@
 
       if (!rosterEntry && matches.length === 0) {
         careerEl.classList.add("hidden");
-        emptyEl.innerHTML = `No record found for Registration Number <strong>"${escapeHtml(regKey)}"</strong>.`;
+        emptyEl.innerHTML = `No record found for <strong>"${escapeHtml(regKey)}"</strong>.`;
         emptyEl.classList.remove("hidden");
         return;
       }
@@ -860,7 +909,8 @@
 
       const latestMatch = matches[0];
       const name = (rosterEntry && rosterEntry.name) || (latestMatch && latestMatch.name) || "Athlete";
-      const regDisplay = (rosterEntry && rosterEntry.regNo) || (latestMatch && latestMatch.regNo) || regKey;
+      const isSynthetic = regKey.startsWith("NAME_");
+      const regDisplay = (rosterEntry && rosterEntry.regNo) || (!isSynthetic && latestMatch && latestMatch.regNo) || "N/A";
       const father = (rosterEntry && rosterEntry.fatherName) || (latestMatch && latestMatch.father) || "N/A";
       const dob = (rosterEntry && rosterEntry.dob) || (latestMatch && latestMatch.dob) || "N/A";
       const club = (latestMatch && latestMatch.club && latestMatch.club !== "—")
@@ -897,6 +947,7 @@
       document.getElementById("countSilver").textContent = silver;
       document.getElementById("countBronze").textContent = bronze;
       document.getElementById("activeYears").textContent = yearsSet.size ? Array.from(yearsSet).sort().join(", ") : "—";
+      document.getElementById("careerRowCountBadge").textContent = `${matches.length} Event${matches.length === 1 ? "" : "s"}`;
 
       const tbody = document.getElementById("careerTableBody");
       const noRows = document.getElementById("noCareerRows");
@@ -928,12 +979,10 @@
       const emptyEl = document.getElementById("emptyPrompt");
       const careerEl = document.getElementById("careerSection");
       const cardsEl = document.getElementById("cardsSection");
-      const limitNotice = document.getElementById("limitNotice");
       const countEl = document.getElementById("matchCountText");
 
       currentMatchedList = [];
       countEl.textContent = "";
-      limitNotice.classList.add("hidden");
 
       if (!raw) {
         careerEl.classList.add("hidden");
