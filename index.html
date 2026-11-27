@@ -130,12 +130,12 @@
             </div>
         </div>
 
-        <!-- Top Menu Bar: Home, Results (2026-2022 Sub-Menus), Official Circular, Find Registration No. -->
+        <!-- Top Menu Bar: Home, Results (2026-2022 Sub-Menus), Athlete Career Profile, Official Circular, Find Registration No. -->
         <nav class="bg-white border-t border-saffron-100" aria-label="Main Navigation">
             <div class="max-w-7xl mx-auto px-3 sm:px-4">
                 <div class="hidden lg:flex items-center justify-between py-1.5">
-                    <div class="flex items-center gap-1.5">
-                        <a href="#home" data-nav="home" class="nav-link px-3.5 py-1.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
+                    <div class="flex items-center gap-1">
+                        <a href="#home" data-nav="home" class="nav-link px-3 py-1.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-house"></i>
                             <span>Home</span>
                         </a>
@@ -143,7 +143,7 @@
                         <!-- Results Dropdown with All Year Sub-Menus -->
                         <div class="relative" id="results-dropdown-wrapper">
                             <button type="button" id="results-dropdown-btn" aria-expanded="false" aria-haspopup="true"
-                                class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5 border border-transparent hover:border-saffron-200">
+                                class="px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5 border border-transparent hover:border-saffron-200">
                                 <i class="fa-solid fa-trophy text-saffron-500"></i>
                                 <span>Results</span>
                                 <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" id="results-dropdown-chevron"></i>
@@ -173,12 +173,18 @@
                             </div>
                         </div>
 
-                        <a href="#notice" data-nav="notice" class="nav-link px-3.5 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+                        <!-- NEW TAB: Athlete Career Profile (2022 to Latest Results by Reg. No.) -->
+                        <a href="athlete-profile.html" class="px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5 border border-transparent hover:border-saffron-200">
+                            <i class="fa-solid fa-medal text-saffron-500"></i>
+                            <span>Athlete Career Profile</span>
+                        </a>
+
+                        <a href="#notice" data-nav="notice" class="nav-link px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-bullhorn text-saffron-500"></i>
                             <span>Official Circular</span>
                         </a>
 
-                        <a href="registraion.html" class="px-3.5 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+                        <a href="registraion.html" class="px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-id-card text-saffron-500"></i>
                             <span>Find Registration No.</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-saffron-500"></i>
@@ -210,6 +216,11 @@
                             <a href="result2022.html" class="block px-5 py-2 text-xs font-bold text-slate-700 hover:bg-saffron-50">2022 Results</a>
                         </div>
                     </div>
+
+                    <a href="athlete-profile.html" class="mobile-nav-link flex items-center justify-between px-3.5 py-2 rounded-xl font-bold text-xs text-slate-700 hover:bg-saffron-50">
+                        <span><i class="fa-solid fa-medal text-saffron-500 w-5"></i> Athlete Career Profile (2022–Latest)</span>
+                        <i class="fa-solid fa-arrow-right text-[11px] text-saffron-500"></i>
+                    </a>
 
                     <a href="#notice" class="mobile-nav-link block px-3.5 py-2 rounded-xl font-bold text-xs text-slate-700 hover:bg-saffron-50">
                         <i class="fa-solid fa-bullhorn text-saffron-500 w-5"></i> Official Circular
@@ -243,6 +254,10 @@
                 <a href="registraion.html" class="inline-flex items-center gap-1.5 bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
                     <i class="fa-solid fa-id-card text-saffron-400"></i>
                     <span>Find Registration No.</span>
+                </a>
+                <a href="athlete-profile.html" class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                    <i class="fa-solid fa-medal"></i>
+                    <span>Athlete Career Profile</span>
                 </a>
                 <a href="result2026.html" class="inline-flex items-center gap-1.5 bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
                     <i class="fa-solid fa-trophy"></i>
@@ -400,6 +415,7 @@
                 </div>
             </div>
             <div class="flex flex-wrap gap-3 font-semibold">
+                <a href="athlete-profile.html" class="hover:text-saffron-400 transition">Athlete Profile</a>
                 <a href="registraion.html" class="hover:text-saffron-400 transition">Find Reg. No.</a>
                 <a href="result2026.html" class="hover:text-saffron-400 transition">2026</a>
                 <a href="result2025.html" class="hover:text-saffron-400 transition">2025</a>
