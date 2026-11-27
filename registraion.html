@@ -8,6 +8,9 @@
     :root {
       --primary: #1a365d;
       --primary-light: #2b6cb0;
+      --saffron: #e65100;
+      --saffron-bg: #fff3e0;
+      --saffron-border: #ffcc80;
       --accent: #e53e3e;
       --bg: #f4f6f9;
       --card-bg: #ffffff;
@@ -38,10 +41,13 @@
     .top-nav {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
-    .home-tab {
+    .nav-tab {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -57,16 +63,28 @@
       transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
 
-    .home-tab svg {
+    .nav-tab svg {
       width: 15px;
       height: 15px;
       flex-shrink: 0;
     }
 
-    .home-tab:hover {
+    .nav-tab:hover {
       background-color: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
+    }
+
+    .nav-tab.career-nav {
+      color: var(--saffron);
+      background-color: var(--saffron-bg);
+      border-color: var(--saffron-border);
+    }
+
+    .nav-tab.career-nav:hover {
+      background-color: var(--saffron);
+      color: #ffffff;
+      border-color: var(--saffron);
     }
 
     header {
@@ -191,7 +209,7 @@
 
     .results-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 12px;
     }
 
@@ -214,7 +232,7 @@
 
     .photo-box {
       width: 86px;
-      height: 106px;
+      height: 112px;
       border-radius: 8px;
       background: #edf2f7;
       border: 1px solid var(--border);
@@ -239,10 +257,13 @@
     .details {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .reg-tag {
       display: inline-block;
+      align-self: flex-start;
       background: var(--primary);
       color: #fff;
       font-size: 0.74rem;
@@ -271,6 +292,42 @@
       font-weight: 600;
     }
 
+    .card-actions {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .career-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ff671f, #e65100);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      box-shadow: 0 2px 5px rgba(230, 81, 0, 0.22);
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    }
+
+    .career-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(230, 81, 0, 0.3);
+    }
+
+    .career-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -290,12 +347,12 @@
         margin-bottom: 6px;
       }
 
-      .home-tab {
-        font-size: 0.8rem;
-        padding: 5px 11px;
+      .nav-tab {
+        font-size: 0.78rem;
+        padding: 5px 10px;
       }
 
-      .home-tab svg {
+      .nav-tab svg {
         width: 14px;
         height: 14px;
       }
@@ -350,17 +407,23 @@
 <body>
   <div class="container">
     <nav class="top-nav">
-      <a href="index.html" class="home-tab" aria-label="Back to Home">
+      <a href="index.html" class="nav-tab" aria-label="Back to Home">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 3.172 3 10.672V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.328l-9-7.5Z"/>
         </svg>
         <span>Home</span>
       </a>
+      <a href="athlete-profile.html" class="nav-tab career-nav" aria-label="Athlete Career Profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-4.95 11.95L5 22l7-3 7 3-2.05-8.05A7 7 0 0 0 12 2Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/>
+        </svg>
+        <span>Athlete Career Profile (2022–2026)</span>
+      </a>
     </nav>
 
     <header>
       <h1>DISTRICT SPORTS &amp; GAMES ASSOCIATION, ALIPURDUAR</h1>
-      <p>Player Registration Search &amp; Verification Portal</p>
+      <p>Player Registration Search, Verification &amp; Career View Portal</p>
     </header>
 
     <div class="search-box">
@@ -383,7 +446,7 @@
     <div id="limitNotice" class="limit-notice"></div>
     <div id="resultsContainer" class="results-grid"></div>
     <div id="emptyState" class="empty-state" style="display: none;">
-      Enter a player's name or Registration Number above to view up to 10 matching records with photos.
+      Enter a player's name or Registration Number above to view up to 10 matching records with photos and career profiles.
     </div>
   </div>
 
@@ -416,17 +479,28 @@
 
     function getPhotoUrl(player) {
       const regKey = String(player.regNo || "").trim();
-      // 1. Check PHOTO_INDEX tab mapping (RegNo -> Drive File ID)
       if (regKey && photoIdMap[regKey]) {
         return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
       }
-      // 2. Check Column I in MASTER sheet
       if (player.rawPhoto) {
         const fid = extractDriveFileId(player.rawPhoto);
         if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s300`;
         if (player.rawPhoto.startsWith("http")) return player.rawPhoto;
       }
       return "";
+    }
+
+    function buildCareerUrl(player) {
+      const params = new URLSearchParams();
+      const cleanReg = String(player.regNo || "").trim();
+      if (cleanReg && cleanReg !== "N/A") {
+        params.set("reg", cleanReg);
+      }
+      if (player.name) {
+        params.set("name", player.name);
+      }
+      const qs = params.toString();
+      return qs ? `athlete-profile.html?${qs}` : "athlete-profile.html";
     }
 
     function formatCellDate(cell) {
@@ -562,7 +636,7 @@
       limitNotice.style.display = "none";
 
       if (!query) {
-        emptyEl.textContent = "Enter a player's name or Registration Number above to view up to 10 matching records with photos.";
+        emptyEl.textContent = "Enter a player's name or Registration Number above to view up to 10 matching records with photos and career profiles.";
         emptyEl.style.display = "block";
         countEl.textContent = "";
         syncStatusBarVisibility();
@@ -595,6 +669,7 @@
         const card = document.createElement("div");
         card.className = "player-card";
         const photoUrl = getPhotoUrl(player);
+        const careerUrl = buildCareerUrl(player);
 
         const photoHtml = photoUrl
           ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(player.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='No Photo Available'" />`
@@ -608,6 +683,14 @@
             <div class="field"><span class="label">Father's Name:</span> ${escapeHtml(player.fatherName)}</div>
             <div class="field"><span class="label">Date of Birth:</span> ${escapeHtml(player.dob)}</div>
             ${player.club ? `<div class="field"><span class="label">Club:</span> ${escapeHtml(player.club)}</div>` : ""}
+            <div class="card-actions">
+              <a href="${escapeHtml(careerUrl)}" class="career-btn" aria-label="View Career Profile for ${escapeHtml(player.name)}">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a7 7 0 0 0-4.95 11.95L5 22l7-3 7 3-2.05-8.05A7 7 0 0 0 12 2Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/>
+                </svg>
+                <span>View Career Profile</span>
+              </a>
+            </div>
           </div>
         `;
         container.appendChild(card);
