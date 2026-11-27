@@ -58,7 +58,6 @@
         }
     </style>
     <script>
-        // Inline SVG emblem fallback for logo.png
         function applyLogoFallback(imgEl) {
             if (!imgEl || imgEl.dataset.fallbackApplied) return;
             imgEl.dataset.fallbackApplied = "true";
@@ -109,7 +108,7 @@
     <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200 no-print">
         <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-3 px-4">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-                <a href="index.html" class="flex items-center gap-3 group">
+                <a href="index.html" class="flex items-center gap-3.5 group">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 shadow-md flex-shrink-0 border-2 border-amber-200 overflow-hidden">
                         <img src="logo.png" alt="DSGA Alipurduar Athletics Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
                     </div>
@@ -125,6 +124,10 @@
                 </a>
 
                 <div class="flex items-center gap-2">
+                    <a href="athlete-profile.html" class="hidden sm:inline-flex items-center gap-1.5 bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+                        <i class="fa-solid fa-medal text-saffron-400"></i>
+                        <span>Career View</span>
+                    </a>
                     <button type="button" onclick="refreshLiveSheet(true)" title="Sync Latest Results & Photos" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
                         <i class="fa-solid fa-rotate" id="sync-icon"></i>
                         <span class="hidden sm:inline">Refresh</span>
@@ -140,36 +143,38 @@
         <nav class="bg-white border-t border-saffron-100" aria-label="Main Navigation">
             <div class="max-w-7xl mx-auto px-4">
                 <div class="hidden lg:flex items-center justify-between py-2">
-                    <div class="flex items-center space-x-2">
-                        <a href="index.html" class="px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2">
+                    <div class="flex items-center flex-wrap gap-1">
+                        <a href="index.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-house text-saffron-500"></i>
                             <span>Home</span>
                         </a>
-                        <a href="result2026.html" class="px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2">
+                        <a href="result2026.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-trophy text-saffron-500"></i>
-                            <span>2026 Results</span>
-                            <span class="bg-emerald-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">LIVE</span>
+                            <span>2026</span>
+                            <span class="bg-emerald-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">LIVE</span>
                         </a>
-                        <a href="result2025.html" class="px-4 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-2">
+                        <a href="result2025.html" class="px-3 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-medal text-saffron-500"></i>
-                            <span>2025 Results</span>
+                            <span>2025</span>
                         </a>
-                        <a href="index.html#notice" class="px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2">
-                            <i class="fa-solid fa-bullhorn text-saffron-500"></i>
-                            <span>Notice</span>
+                        <a href="result2024.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2024</a>
+                        <a href="result2023.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2023</a>
+                        <a href="result2022.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2022</a>
+                        <a href="athlete-profile.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-saffron-500"></i>
+                            <span>Career View</span>
                         </a>
-                        <a href="registraion.html" class="px-4 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-2">
+                        <a href="registraion.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-id-card text-saffron-500"></i>
-                            <span>Find Registration Number</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-saffron-500"></i>
+                            <span>Find Reg. No.</span>
                         </a>
                     </div>
 
                     <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
-                        <span id="photo-sync-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-lg">
+                        <span id="photo-sync-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">
                             <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Syncing Reg. Photos...
                         </span>
-                        <span id="last-updated-text" class="bg-saffron-50 text-saffron-800 border border-saffron-200 px-3 py-1 rounded-lg">
+                        <span id="last-updated-text" class="bg-saffron-50 text-saffron-800 border border-saffron-200 px-2.5 py-1 rounded-lg">
                             <i class="fa-solid fa-database text-saffron-500 mr-1"></i>Connecting 2025 Sheet...
                         </span>
                     </div>
@@ -180,16 +185,15 @@
                     <a href="index.html" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
                         <i class="fa-solid fa-house text-saffron-500 w-6"></i> Home
                     </a>
-                    <a href="result2026.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <span><i class="fa-solid fa-trophy text-saffron-500 w-6"></i> 2026 Results</span>
-                        <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">LIVE</span>
-                    </a>
-                    <a href="result2025.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600">
-                        <span><i class="fa-solid fa-medal w-6"></i> 2025 Results</span>
-                        <span class="bg-saffron-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">2025</span>
-                    </a>
-                    <a href="index.html#notice" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <i class="fa-solid fa-bullhorn text-saffron-500 w-6"></i> Notice
+                    <div class="grid grid-cols-5 gap-1.5 px-2 py-1">
+                        <a href="result2026.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2026</a>
+                        <a href="result2025.html" class="text-center py-2 rounded-xl font-bold text-xs bg-saffron-500 text-white shadow-sm">2025</a>
+                        <a href="result2024.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2024</a>
+                        <a href="result2023.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2023</a>
+                        <a href="result2022.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2022</a>
+                    </div>
+                    <a href="athlete-profile.html" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
+                        <i class="fa-solid fa-chart-line text-saffron-500 w-6"></i> Career View
                     </a>
                     <a href="registraion.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
                         <span><i class="fa-solid fa-id-card text-saffron-500 w-6"></i> Find Registration Number</span>
@@ -249,7 +253,6 @@
 
         <!-- SMART CASCADING FILTER & SEARCH PANEL -->
         <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-saffron-200 shadow-md space-y-4 no-print">
-            <!-- Top Row: Instant Global Search + View Switcher -->
             <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
                 <div class="relative flex-grow">
                     <input
@@ -285,41 +288,26 @@
             <!-- Cascading Dropdown Filters -->
             <div id="athlete-filter-controls" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <!-- 1. Age Group Dropdown -->
                     <div>
-                        <label for="groupSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-                            1. Age Group
-                        </label>
+                        <label for="groupSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">1. Age Group</label>
                         <select id="groupSelect" onchange="onGroupFilterChange()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
                             <option value="ALL">All Age Groups</option>
                         </select>
                     </div>
-
-                    <!-- 2. Event Dropdown (Dynamically Cascaded by Age Group) -->
                     <div>
-                        <label for="eventSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-                            2. Event / Discipline
-                        </label>
+                        <label for="eventSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">2. Event / Discipline</label>
                         <select id="eventSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
                             <option value="ALL">All Events</option>
                         </select>
                     </div>
-
-                    <!-- 3. Club / School Dropdown -->
                     <div>
-                        <label for="clubSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-                            3. Affiliated Club / School
-                        </label>
+                        <label for="clubSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">3. Affiliated Club / School</label>
                         <select id="clubSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
                             <option value="ALL">All Clubs / Units</option>
                         </select>
                     </div>
-
-                    <!-- 4. Position / Rank Dropdown -->
                     <div>
-                        <label for="rankSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
-                            4. Position / Medal
-                        </label>
+                        <label for="rankSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">4. Position / Medal</label>
                         <select id="rankSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
                             <option value="ALL">All Positions</option>
                             <option value="1ST">1ST Place (Gold)</option>
@@ -397,7 +385,7 @@
                                 <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('club')">Club / School <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
                                 <th class="py-3 px-3 font-bold">Performance</th>
                                 <th class="py-3 px-3 font-bold text-center">Pts</th>
-                                <th class="py-3 px-3 font-bold text-center no-print">Card</th>
+                                <th class="py-3 px-3 font-bold text-center no-print">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="results-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
@@ -457,7 +445,6 @@
     <!-- ATHLETE OFFICIAL RESULT CARD MODAL -->
     <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-saffron-300">
-            <!-- Modal Header -->
             <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 p-4 text-white flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
@@ -471,16 +458,11 @@
                 </button>
             </div>
 
-            <!-- Modal Body -->
             <div id="athlete-modal-body" class="p-5 space-y-4"></div>
 
-            <!-- Modal Footer -->
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <a id="modal-reg-link" href="registraion.html" class="text-xs font-bold text-saffron-700 hover:text-saffron-900 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-id-card"></i>
-                    <span>Open Registration Portal</span>
-                </a>
-                <div class="flex items-center gap-2">
+                <div id="modal-career-wrap"></div>
+                <div class="flex items-center gap-2 ml-auto">
                     <button type="button" onclick="printSingleCard()" class="px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-print"></i>
                         <span>Print Slip</span>
@@ -497,31 +479,30 @@
     <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-10 no-print">
         <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
             <div class="flex items-center gap-3">
-                <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
+                <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain">
                 <div>
                     <p class="font-display font-bold text-white text-sm">District Sports &amp; Games Association, Alipurduar District</p>
                     <p class="text-slate-400">2025 Athletics Championship Official Results • Auto-Synced Google Sheets</p>
                 </div>
             </div>
-            <div class="flex flex-wrap gap-4 font-semibold">
+            <div class="flex flex-wrap gap-3.5 font-semibold">
                 <a href="index.html" class="hover:text-saffron-400 transition">Home</a>
-                <a href="result2026.html" class="hover:text-saffron-400 transition">2026 Results</a>
-                <a href="result2025.html" class="text-saffron-400">2025 Results</a>
-                <a href="index.html#notice" class="hover:text-saffron-400 transition">Notices</a>
-                <a href="registraion.html" class="hover:text-saffron-400 transition">Find Registration No.</a>
+                <a href="athlete-profile.html" class="hover:text-saffron-400 transition">Career View</a>
+                <a href="result2026.html" class="hover:text-saffron-400 transition">2026</a>
+                <a href="result2025.html" class="text-saffron-400">2025</a>
+                <a href="result2024.html" class="hover:text-saffron-400 transition">2024</a>
+                <a href="result2023.html" class="hover:text-saffron-400 transition">2023</a>
+                <a href="result2022.html" class="hover:text-saffron-400 transition">2022</a>
+                <a href="registraion.html" class="hover:text-saffron-400 transition">Find Reg. No.</a>
             </div>
         </div>
     </footer>
 
     <!-- LIVE GOOGLE SHEETS JSONP & SMART AUTO-SCHEMA ENGINE -->
     <script>
-        // ============================================================
-        // 1. GOOGLE SHEETS CONFIGURATION (2025 RESULT + REGISTRATION DB)
-        // ============================================================
         const RESULT_2025_SHEET_ID = "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4";
         const CANDIDATE_2025_TABS = ["RESULT 2025", "FINAL RESULT", "RESULT", "Sheet1", ""];
 
-        // Registration Spreadsheet & Tabs (same as registraion.html & result2026.html)
         const REG_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
         const MASTER_TAB = "MASTER";
         const PHOTO_INDEX_TAB = "PHOTO_INDEX";
@@ -536,14 +517,13 @@
             "MEN", "WOMEN"
         ];
 
-        // Global State
         let allResults = [];
         let filteredResults = [];
         let clubPointRows = [];
-        const photoIdMap = {};        // RegNo -> Drive File ID from PHOTO_INDEX
-        const masterPhotoMap = {};    // RegNo -> Photo URL/Drive ID from MASTER
-        const masterProfileMap = {};  // RegNo -> { name, fatherName, dob, club }
-        const namePhotoMap = {};      // Normalized Athlete Name -> Photo URL fallback
+        const photoIdMap = {};
+        const masterPhotoMap = {};
+        const masterProfileMap = {};
+        const namePhotoMap = {};
         let currentViewMode = "podium";
         let currentSortCol = "group";
         let currentSortAsc = true;
@@ -552,28 +532,21 @@
         let activeModalRecordId = null;
         let tabAttemptIndex = 0;
 
-        // ============================================================
-        // 2. DATA PARSING & PHOTO RESOLUTION HELPERS
-        // ============================================================
         function getCellText(cell) {
             if (!cell) return "";
-            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") {
-                return String(cell.f).trim();
-            }
-            if (cell.v !== undefined && cell.v !== null) {
-                return String(cell.v).trim();
-            }
+            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
+            if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
             return "";
-        }
-
-        function getCellRaw(cell) {
-            if (!cell || cell.v === undefined || cell.v === null) return "";
-            return cell.v;
         }
 
         function normalizeRegNo(rawReg) {
             if (rawReg === null || rawReg === undefined) return "";
             return String(rawReg).trim().replace(/\.0$/, "").toUpperCase();
+        }
+
+        function isValidRegNo(rawReg) {
+            const cleaned = normalizeRegNo(rawReg);
+            return cleaned && cleaned !== "N/A" && cleaned !== "--" && cleaned !== "—" && cleaned !== "NIL";
         }
 
         function normalizePersonKey(rawName) {
@@ -622,30 +595,21 @@
 
         function resolveAthletePhoto(record) {
             const regKey = normalizeRegNo(record.regNo);
-
-            // 1. PHOTO_INDEX tab from Registration Spreadsheet
             if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
                 return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
             }
-
-            // 2. MASTER tab Column I from Registration Spreadsheet
             if (regKey && regKey !== "N/A" && masterPhotoMap[regKey]) {
                 const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey]);
                 if (masterUrl) return masterUrl;
             }
-
-            // 3. Direct Photo cell in 2025 Result Sheet
             if (record.rawPhoto) {
                 const resUrl = buildDrivePhotoUrl(record.rawPhoto);
                 if (resUrl) return resUrl;
             }
-
-            // 4. Normalized Athlete Name fallback
             const nameKey = normalizePersonKey(record.name);
             if (nameKey && namePhotoMap[nameKey]) {
                 return namePhotoMap[nameKey];
             }
-
             return "";
         }
 
@@ -694,14 +658,10 @@
             return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         }
 
-        // ============================================================
-        // 3. AUTO-DETECT HEADER COLUMNS & PARSE 2025 RESULT SHEET
-        // ============================================================
         function detectColumnMapping(table) {
             const cols = table.cols || [];
             const rows = table.rows || [];
 
-            // Default DSGA Result Layout (Columns C..Q -> indices 2..16)
             const map = {
                 headerRowIndex: -1,
                 group: 2,
@@ -766,7 +726,6 @@
                 return null;
             };
 
-            // 1. Check gviz table.cols labels first
             const colLabels = cols.map(c => c && c.label ? c.label : "");
             const fromCols = matchHeaderCells(colLabels);
             if (fromCols) {
@@ -775,7 +734,6 @@
                 return map;
             }
 
-            // 2. Scan first 15 rows for header row
             const scanLimit = Math.min(rows.length, 15);
             for (let r = 0; r < scanLimit; r++) {
                 const cells = (rows[r].c || []).map(c => getCellText(c));
@@ -821,7 +779,6 @@
             const syncIcon = document.getElementById("sync-icon");
 
             if (!response || response.status !== "ok" || !response.table) {
-                // Try next candidate tab name automatically if available
                 if (tabAttemptIndex + 1 < CANDIDATE_2025_TABS.length) {
                     tabAttemptIndex++;
                     load2025SheetAttempt();
@@ -898,7 +855,6 @@
                         points: pts
                     });
 
-                    // Build live Unit / Club Standings dynamically from all 2025 results
                     if (cleanClub && cleanClub !== "Unattached") {
                         if (!unitStatsMap[cleanClub]) {
                             unitStatsMap[cleanClub] = {
@@ -932,7 +888,6 @@
             if (syncIcon) syncIcon.classList.remove("fa-spin");
             allResults = parsedResults;
 
-            // Sort Club / School Standings by Total Points -> Gold -> Silver -> Bronze
             const sortedUnits = Object.values(unitStatsMap).sort((a, b) =>
                 b.total - a.total || b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze || a.club.localeCompare(b.club)
             );
@@ -942,7 +897,6 @@
             onDataReady();
         };
 
-        // Registration Photo Mapping 1: PHOTO_INDEX tab (Col A = RegNo, Col B = Drive File ID)
         window.handlePhotoIndexResponse = function (response) {
             if (response && response.status === "ok" && response.table) {
                 const rows = response.table.rows || [];
@@ -958,7 +912,6 @@
             onPhotoMapUpdated();
         };
 
-        // Registration Photo & Profile Mapping 2: MASTER tab
         window.handleMasterRegResponse = function (response) {
             if (response && response.status === "ok" && response.table) {
                 const rows = response.table.rows || [];
@@ -997,7 +950,7 @@
 
             if (badge && (indexCount > 0 || masterCount > 0)) {
                 const totalMapped = Math.max(indexCount, masterCount);
-                badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-lg";
+                badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg";
                 badge.innerHTML = `<i class="fa-solid fa-camera text-emerald-600 mr-1"></i>${totalMapped} Reg. Photos Linked`;
             }
 
@@ -1051,7 +1004,6 @@
         function loadAllDataSources() {
             tabAttemptIndex = 0;
             load2025SheetAttempt();
-            // Load Registration Photo Index & Master Sheet (same as registraion.html)
             loadJsonpQuery(REG_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A, B", "handlePhotoIndexResponse", false);
             loadJsonpQuery(REG_SHEET_ID, MASTER_TAB, "SELECT A, B, C, D, E, F, G, H, I", "handleMasterRegResponse", false);
         }
@@ -1075,9 +1027,6 @@
             errEl.classList.remove("hidden");
         }
 
-        // ============================================================
-        // 4. INITIALIZE STATS & CASCADING DROPDOWNS
-        // ============================================================
         function onDataReady() {
             document.getElementById("loading-state").classList.add("hidden");
             document.getElementById("error-state").classList.add("hidden");
@@ -1108,7 +1057,6 @@
         }
 
         function populateDropdownFilters() {
-            // 1. Age Group Dropdown
             const groupSet = Array.from(new Set(allResults.map(r => r.group)));
             groupSet.sort((a, b) => {
                 const ia = GROUP_SORT_ORDER.indexOf(a);
@@ -1125,7 +1073,6 @@
                 groupSet.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
             if (groupSet.includes(prevGroup)) groupSelect.value = prevGroup;
 
-            // 2. Club / School Dropdown
             const clubSet = Array.from(new Set(allResults.map(r => r.club))).sort((a, b) => a.localeCompare(b));
             const clubSelect = document.getElementById("clubSelect");
             const prevClub = clubSelect.value;
@@ -1133,7 +1080,6 @@
                 clubSet.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
             if (clubSet.includes(prevClub)) clubSelect.value = prevClub;
 
-            // 3. Cascading Event Dropdown
             updateCascadingEventDropdown();
         }
 
@@ -1170,9 +1116,6 @@
             applyAllFilters();
         }
 
-        // ============================================================
-        // 5. FILTERING, PHOTO TOGGLE & ACTIVE CHIPS
-        // ============================================================
         function togglePhotoOnlyFilter() {
             photoOnlyFilter = !photoOnlyFilter;
             const btn = document.getElementById("photoOnlyToggleBtn");
@@ -1272,9 +1215,6 @@
             applyAllFilters();
         }
 
-        // ============================================================
-        // 6. VIEW SWITCHER & RENDERERS (PODIUM / TABLE / TEAM POINTS)
-        // ============================================================
         function switchViewMode(mode) {
             currentViewMode = mode;
 
@@ -1324,7 +1264,6 @@
             }
         }
 
-        // --- VIEW 1: EVENT-WISE PODIUM CARDS WITH REGISTRATION PHOTO ---
         function renderPodiumCards() {
             const container = document.getElementById("podium-view-container");
             const sectionMap = new Map();
@@ -1386,6 +1325,7 @@
                 sec.athletes.forEach(ath => {
                     const photoUrl = resolveAthletePhoto(ath);
                     const initials = getInitials(ath.name);
+                    const hasReg = isValidRegNo(ath.regNo);
 
                     let medalTheme = {
                         cardBorder: "border-slate-200 bg-slate-50/60",
@@ -1423,6 +1363,12 @@
                             class="w-full h-full object-cover block">`
                         : `<span class="font-display font-extrabold text-sm text-saffron-700">${initials}</span><span class="text-[9px] text-slate-400 mt-0.5">No Photo</span>`;
 
+                    const careerLinkHtml = hasReg
+                        ? `<a href="athlete-profile.html?reg=${encodeURIComponent(ath.regNo)}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">
+                             <span>Career View</span><i class="fa-solid fa-arrow-right text-[9px]"></i>
+                           </a>`
+                        : "";
+
                     html += `
                         <div onclick="openAthleteModal(${ath.id})" class="cursor-pointer rounded-2xl border ${medalTheme.cardBorder} p-3.5 hover:shadow-md transition flex flex-col justify-between gap-2.5 group">
                             <div class="flex items-start gap-3">
@@ -1448,10 +1394,11 @@
                                         <i class="fa-solid fa-shield-halved text-saffron-500 mr-1"></i>${escapeHtml(ath.club)}
                                     </p>
 
-                                    <div class="pt-0.5">
+                                    <div class="pt-0.5 flex flex-wrap items-center gap-2">
                                         <span class="font-mono text-[11px] font-bold bg-athleticNavy text-white px-2 py-0.5 rounded">
                                             REG: ${escapeHtml(ath.regNo)}
                                         </span>
+                                        ${careerLinkHtml}
                                     </div>
                                 </div>
                             </div>
@@ -1480,7 +1427,6 @@
             container.innerHTML = html;
         }
 
-        // --- VIEW 2: COMPACT DATA TABLE ---
         function sortTableBy(colKey) {
             if (currentSortCol === colKey) {
                 currentSortAsc = !currentSortAsc;
@@ -1519,11 +1465,17 @@
 
                 const photoUrl = resolveAthletePhoto(r);
                 const initials = getInitials(r.name);
+                const hasReg = isValidRegNo(r.regNo);
+
                 const photoCellHtml = photoUrl
                     ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
                         onerror="this.parentElement.innerHTML='<span class=\\'font-bold text-[10px] text-saffron-700\\'>${initials}</span>'"
                         class="w-full h-full object-cover">`
                     : `<span class="font-bold text-[10px] text-saffron-700">${initials}</span>`;
+
+                const regCellHtml = hasReg
+                    ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" title="View full 2022–2026 career record" class="font-mono text-xs font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">${escapeHtml(r.regNo)}</a>`
+                    : `<span class="font-mono text-xs font-semibold text-saffron-700">${escapeHtml(r.regNo)}</span>`;
 
                 return `
                     <tr class="hover:bg-saffron-50/60 transition">
@@ -1540,21 +1492,23 @@
                             ${escapeHtml(r.name)}
                             ${r.record ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">REC</span>` : ""}
                         </td>
-                        <td class="py-2.5 px-3 font-mono text-xs font-semibold text-saffron-700">${escapeHtml(r.regNo)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${regCellHtml}</td>
                         <td class="py-2.5 px-3 text-slate-700 font-medium">${escapeHtml(r.club)}</td>
                         <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.performance)}</td>
                         <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${r.points}</td>
-                        <td class="py-2.5 px-3 text-center no-print">
-                            <button type="button" onclick="openAthleteModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-bold transition">
-                                View
-                            </button>
+                        <td class="py-2.5 px-3 text-center no-print whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" onclick="openAthleteModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-bold transition">
+                                    Card
+                                </button>
+                                ${hasReg ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" class="px-2.5 py-1 rounded-lg bg-athleticNavy hover:bg-slate-800 text-white text-xs font-bold transition">Career</a>` : ""}
+                            </div>
                         </td>
                     </tr>
                 `;
             }).join("");
         }
 
-        // --- VIEW 3: TEAM / CLUB-WISE POINT TABLE ---
         function renderClubPointsTable() {
             const tbody = document.getElementById("club-points-tbody");
             const search = (document.getElementById("clubTableSearch")?.value || "").trim().toLowerCase();
@@ -1610,9 +1564,6 @@
             applyAllFilters();
         }
 
-        // ============================================================
-        // 7. ATHLETE OFFICIAL RESULT CARD MODAL & CSV EXPORT
-        // ============================================================
         function openAthleteModal(recordId) {
             const r = allResults.find(item => item.id === recordId);
             if (!r) return;
@@ -1620,6 +1571,8 @@
 
             const photoUrl = resolveAthletePhoto(r);
             const initials = getInitials(r.name);
+            const hasReg = isValidRegNo(r.regNo);
+
             const photoMarkup = photoUrl
                 ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
                     onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-xl text-saffron-700\\'>${initials}</span><span class=\\'text-[10px] text-slate-400 mt-1\\'>No Photo</span>'"
@@ -1671,6 +1624,16 @@
                 </div>
             `;
 
+            document.getElementById("modal-career-wrap").innerHTML = hasReg
+                ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-extrabold transition">
+                     <i class="fa-solid fa-medal"></i>
+                     <span>Career View</span>
+                   </a>`
+                : `<a href="registraion.html" class="text-xs font-bold text-saffron-700 hover:text-saffron-900 inline-flex items-center gap-1.5">
+                     <i class="fa-solid fa-id-card"></i>
+                     <span>Open Registration Portal</span>
+                   </a>`;
+
             const modal = document.getElementById("athlete-modal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -1719,9 +1682,6 @@
             URL.revokeObjectURL(url);
         }
 
-        // ============================================================
-        // 8. EVENT LISTENERS & INITIALIZATION
-        // ============================================================
         document.getElementById("quickSearchInput").addEventListener("input", applyAllFilters);
 
         document.getElementById("mobile-menu-btn").addEventListener("click", () => {
@@ -1747,3 +1707,4 @@
     </script>
 </body>
 </html>
+```[cite: 4]

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2022 Athletic Meet Results — District Sports & Games Association, Alipurduar</title>
+  <title>2022 Official Results — 7th Chairman Cup Athletics | DSGA Alipurduar</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -40,6 +40,23 @@
       }
     }
   </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
   <script>
     function applyLogoFallback(imgEl) {
       if (!imgEl || imgEl.dataset.fallbackApplied) return;
@@ -64,262 +81,492 @@
       imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
     }
   </script>
-  <style>
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; font-size: 11px; }
-      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
-    }
-  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen">
 
-  <!-- Top Affiliation Strip -->
-  <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40 no-print">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <span>Regd. No. <strong>S/M/2340 of 2017</strong> • Affiliated to <strong>WBAA</strong></span>
-      <span class="hidden sm:inline text-slate-300">7th Chairman Cup Inter Club Athletics Competition — 2022 Official Archive</span>
+  <!-- Top Official Affiliation Strip -->
+  <div class="bg-athleticNavy text-slate-200 text-xs py-1.5 px-4 border-b border-saffron-500/40 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>7th Chairman Cup Inter Club Athletics — <strong>2022 Official Archive</strong></span>
+      </div>
+      <div class="flex items-center gap-3 text-slate-300">
+        <span>Regd. No. <strong>S/M/2340 of 2017</strong></span>
+        <span class="hidden sm:inline">|</span>
+        <span class="hidden sm:inline">Affiliated to WBAA</span>
+      </div>
     </div>
   </div>
 
-  <!-- Main Header -->
-  <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200">
-    <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2.5 px-3 sm:px-4">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full shadow-md flex-shrink-0 overflow-hidden bg-white">
+  <!-- Header & Top Navigation -->
+  <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200 no-print">
+    <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-3 px-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-3.5 group">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 shadow-md flex-shrink-0 border-2 border-amber-200 overflow-hidden">
             <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
           </div>
-          <div class="min-w-0">
-            <h1 class="font-display text-xs sm:text-lg font-extrabold tracking-tight leading-snug drop-shadow-sm truncate">
-              ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
+          <div>
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-100">Official 2022 Result Portal</p>
+            <h1 class="font-display text-sm sm:text-lg md:text-xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
+              7TH CHAIRMAN CUP INTER CLUB ATHLETIC MEET — 2022
             </h1>
-            <p class="text-[11px] sm:text-xs text-white/95 font-semibold truncate">
-              7th Chairman Cup Inter Club Athletic Meet — Official Results (2022)
+            <p class="text-[11px] sm:text-xs text-white/95 font-medium">
+              Alipurduar District Sports &amp; Games Association (DSGA)
             </p>
           </div>
-        </div>
+        </a>
 
-        <div class="flex items-center gap-2 no-print">
-          <a href="index.html" class="inline-flex items-center gap-1.5 bg-white text-saffron-700 hover:bg-saffron-50 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-          </a>
-          <a href="athlete-profile.html" class="inline-flex items-center gap-1.5 bg-athleticNavy text-white hover:bg-slate-800 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
+        <div class="flex items-center gap-2">
+          <a href="athlete-profile.html" class="hidden sm:inline-flex items-center gap-1.5 bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
             <i class="fa-solid fa-medal text-saffron-400"></i>
-            <span>Athlete Profile</span>
+            <span>Athlete Career</span>
           </a>
-          <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 text-white font-bold text-xs px-3 py-2 rounded-xl transition">
-            <i class="fa-solid fa-print"></i>
-            <span class="hidden sm:inline">Print</span>
+          <button type="button" onclick="refreshLiveSheet(true)" title="Sync Latest Results & Photos" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
+            <i class="fa-solid fa-rotate" id="sync-icon"></i>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
+            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Year Quick-Switcher Bar -->
-    <div class="bg-white border-t border-saffron-100 no-print">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-1.5 overflow-x-auto py-0.5">
-          <span class="font-extrabold text-slate-500 uppercase text-[11px] mr-1">Years:</span>
-          <a href="result2026.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2026</a>
-          <a href="result2025.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2025</a>
-          <a href="result2024.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2024</a>
-          <a href="result2023.html" class="px-2.5 py-1 rounded-lg font-bold text-slate-600 hover:bg-saffron-50 hover:text-saffron-600 transition">2023</a>
-          <a href="result2022.html" class="px-2.5 py-1 rounded-lg font-extrabold bg-saffron-500 text-white shadow-sm">2022</a>
-        </div>
+    <!-- TOP MENU BAR -->
+    <nav class="bg-white border-t border-saffron-100" aria-label="Main Navigation">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="hidden lg:flex items-center justify-between py-2">
+          <div class="flex items-center flex-wrap gap-1">
+            <a href="index.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-house text-saffron-500"></i>
+              <span>Home</span>
+            </a>
+            <a href="result2026.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-trophy text-saffron-500"></i>
+              <span>2026</span>
+              <span class="bg-emerald-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">LIVE</span>
+            </a>
+            <a href="result2025.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2025</a>
+            <a href="result2024.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2024</a>
+            <a href="result2023.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2023</a>
+            <a href="result2022.html" class="px-3 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-medal text-saffron-500"></i>
+              <span>2022</span>
+            </a>
+            <a href="athlete-profile.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-line text-saffron-500"></i>
+              <span>Career Profile</span>
+            </a>
+            <a href="registraion.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-id-card text-saffron-500"></i>
+              <span>Find Reg. No.</span>
+            </a>
+          </div>
 
-        <div id="statusBadge" class="text-xs font-semibold text-slate-500 flex items-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-          <span>Loading 2022 Results &amp; Athlete Photos...</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4">
-
-    <!-- View Mode Switcher & Summary Pills -->
-    <section class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
-      <div class="flex flex-wrap gap-2">
-        <button id="tabEvents" onclick="switchView('events')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-saffron-500 text-white shadow-sm transition flex items-center gap-1.5">
-          <i class="fa-solid fa-person-running"></i>
-          <span>Event-Wise Results</span>
-        </button>
-        <button id="tabCards" onclick="switchView('cards')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-id-badge text-saffron-500"></i>
-          <span>Podium Photo Cards</span>
-        </button>
-        <button id="tabClubs" onclick="switchView('clubs')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-trophy text-saffron-500"></i>
-          <span>Club-Wise Point Table</span>
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-        <span id="summaryEvents" class="px-3 py-1 rounded-lg bg-saffron-50 text-saffron-800 border border-saffron-200">0 Events</span>
-        <span id="summaryMedals" class="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">0 Medalists</span>
-        <span id="summaryClubs" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">0 Clubs</span>
-      </div>
-    </section>
-
-    <!-- FILTER CONTROLS (Shown for Table & Photo Cards Views) -->
-    <section id="filterBar" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-        <div class="lg:col-span-2">
-          <label for="searchBox" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Search Athlete / Reg. No / Bib / Club</label>
-          <div class="relative">
-            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="searchBox" placeholder="Type name, Reg. No (e.g., 22411), or Bib..." autocomplete="off"
-              class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl focus:border-saffron-500 focus:outline-none">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+            <span id="photo-sync-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">
+              <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Syncing Reg. Photos...
+            </span>
+            <span id="last-updated-text" class="bg-saffron-50 text-saffron-800 border border-saffron-200 px-2.5 py-1 rounded-lg">
+              <i class="fa-solid fa-database text-saffron-500 mr-1"></i>Connecting 2022 Sheet...
+            </span>
           </div>
         </div>
-        <div>
-          <label for="groupFilter" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Age Group</label>
-          <select id="groupFilter" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
-            <option value="">All Age Groups</option>
-          </select>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden py-2.5 space-y-1.5 border-t border-slate-100">
+          <a href="index.html" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
+            <i class="fa-solid fa-house text-saffron-500 w-6"></i> Home
+          </a>
+          <div class="grid grid-cols-5 gap-1.5 px-2 py-1">
+            <a href="result2026.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2026</a>
+            <a href="result2025.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2025</a>
+            <a href="result2024.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2024</a>
+            <a href="result2023.html" class="text-center py-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-700 hover:bg-saffron-50">2023</a>
+            <a href="result2022.html" class="text-center py-2 rounded-xl font-bold text-xs bg-saffron-500 text-white shadow-sm">2022</a>
+          </div>
+          <a href="athlete-profile.html" class="block px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
+            <i class="fa-solid fa-chart-line text-saffron-500 w-6"></i> Athlete Career Profile
+          </a>
+          <a href="registraion.html" class="flex items-center justify-between px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
+            <span><i class="fa-solid fa-id-card text-saffron-500 w-6"></i> Find Registration Number</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-500"></i>
+          </a>
         </div>
-        <div>
-          <label for="eventFilter" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Event</label>
-          <select id="eventFilter" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
-            <option value="">All Events</option>
-          </select>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-5">
+
+    <!-- SUMMARY STATS & CHAMPION CLUB BANNER -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center font-bold text-lg flex-shrink-0">
+          <i class="fa-solid fa-medal"></i>
         </div>
-        <div>
-          <label for="rankFilter" class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Position / Medal</label>
-          <select id="rankFilter" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
-            <option value="">All Positions</option>
-            <option value="1ST">1st Place (Gold)</option>
-            <option value="2ND">2nd Place (Silver)</option>
-            <option value="3RD">3rd Place (Bronze)</option>
-          </select>
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase text-slate-500">Total Medalists</p>
+          <p id="stat-total-results" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</p>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
-        <div class="flex-1 max-w-md">
-          <select id="clubFilter" class="w-full px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-xl bg-white focus:border-saffron-500 focus:outline-none">
-            <option value="">All Participating Clubs / Schools</option>
-          </select>
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
+          <i class="fa-solid fa-stopwatch"></i>
         </div>
-        <div class="flex items-center justify-between sm:justify-end gap-3">
-          <span id="filteredCount" class="text-xs font-extrabold text-saffron-700">Showing 0 records</span>
-          <button onclick="resetFilters()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-            <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase text-slate-500">Completed Events</p>
+          <p id="stat-total-events" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg flex-shrink-0">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase text-slate-500">Participating Clubs</p>
+          <p id="stat-total-clubs" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">—</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-athleticNavy to-slate-800 text-white rounded-2xl p-3.5 sm:p-4 border border-saffron-500/40 shadow-sm flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-saffron-500 text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase text-saffron-300">Overall Champion Club</p>
+          <p id="stat-top-club" class="font-display text-xs sm:text-sm font-extrabold text-white truncate">Loading...</p>
+          <p id="stat-top-club-pts" class="text-[11px] text-amber-300 font-semibold">—</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART CASCADING FILTER & SEARCH PANEL -->
+    <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-saffron-200 shadow-md space-y-4 no-print">
+      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div class="relative flex-grow">
+          <input
+            type="text"
+            id="quickSearchInput"
+            placeholder="Quick Search by Athlete Name, Bib No., Reg. No. (e.g., 22411), Club, or Event..."
+            autocomplete="off"
+            class="w-full rounded-xl border-2 border-saffron-200 bg-saffron-50/40 focus:bg-white pl-10 pr-10 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-saffron-500 transition"
+          >
+          <i class="fa-solid fa-magnifying-glass text-saffron-500 absolute left-3.5 top-3.5 text-sm"></i>
+          <button type="button" id="clearSearchBtn" onclick="clearQuickSearch()" title="Clear search" class="hidden absolute right-3 top-2.5 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- View Mode Tabs (Event Podium View by Default) -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto overflow-x-auto max-w-full">
+          <button type="button" data-view="podium" onclick="switchViewMode('podium')" class="view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition">
+            <i class="fa-solid fa-award"></i>
+            <span>Event Podium View</span>
+          </button>
+          <button type="button" data-view="table" onclick="switchViewMode('table')" class="view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <i class="fa-solid fa-table-list"></i>
+            <span>Table View</span>
+          </button>
+          <button type="button" data-view="clubtable" onclick="switchViewMode('clubtable')" class="view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition">
+            <i class="fa-solid fa-ranking-star"></i>
+            <span>Club Points</span>
           </button>
         </div>
       </div>
+
+      <!-- Cascading Dropdown Filters -->
+      <div id="athlete-filter-controls" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="groupSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">1. Age Group</label>
+            <select id="groupSelect" onchange="onGroupFilterChange()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+              <option value="ALL">All Age Groups</option>
+            </select>
+          </div>
+          <div>
+            <label for="eventSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">2. Event / Discipline</label>
+            <select id="eventSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+              <option value="ALL">All Events</option>
+            </select>
+          </div>
+          <div>
+            <label for="clubSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">3. Affiliated Club / School</label>
+            <select id="clubSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+              <option value="ALL">All Clubs</option>
+            </select>
+          </div>
+          <div>
+            <label for="rankSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">4. Position / Medal</label>
+            <select id="rankSelect" onchange="applyAllFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+              <option value="ALL">All Positions</option>
+              <option value="1ST">1ST Place (Gold)</option>
+              <option value="2ND">2ND Place (Silver)</option>
+              <option value="3RD">3RD Place (Bronze)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips, Photo Toggle & Match Counter Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5" id="active-filter-chips">
+            <span class="font-bold text-slate-700" id="match-count-label">Loading 2022 results...</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="photoOnlyToggleBtn" onclick="togglePhotoOnlyFilter()" aria-pressed="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition">
+              <i class="fa-solid fa-camera text-saffron-600"></i>
+              <span id="photoOnlyToggleLabel">All Candidates</span>
+            </button>
+            <button type="button" onclick="resetAllFilters()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-saffron-100 hover:bg-saffron-200 text-saffron-900 font-extrabold transition">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset All Filters</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- VIEW 1: EVENT-WISE RESULTS TABLE WITH PHOTOS -->
-    <section id="eventsView" class="bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden print-shadow-none">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="bg-athleticNavy text-white uppercase text-[11px] tracking-wider">
-              <th class="py-3 px-3 font-bold whitespace-nowrap">Group</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap">Event</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap">Rank</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap">Bib</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap">Score / Timing</th>
-              <th class="py-3 px-3 font-bold">Athlete &amp; Photo</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap">Reg. No.</th>
-              <th class="py-3 px-3 font-bold">Father's Name</th>
-              <th class="py-3 px-3 font-bold whitespace-nowrap">DOB</th>
-              <th class="py-3 px-3 font-bold">Club / Institution</th>
-            </tr>
-          </thead>
-          <tbody id="resultsTableBody" class="divide-y divide-slate-200"></tbody>
-        </table>
+    <!-- LOADING / ERROR STATE -->
+    <div id="loading-state" class="bg-white rounded-2xl p-10 text-center border border-saffron-200 shadow-sm space-y-3">
+      <div class="w-12 h-12 mx-auto rounded-full bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl animate-spin">
+        <i class="fa-solid fa-circle-notch"></i>
       </div>
-      <div id="emptyTableNotice" class="hidden p-8 text-center text-sm text-slate-500">
-        No matching records found for the selected filter criteria.
-      </div>
-    </section>
+      <h3 class="font-display text-lg font-extrabold text-slate-900">Fetching 2022 Official Results &amp; Registration Photos...</h3>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Syncing live records from Google Sheets (2022 RESULT) and matching athlete registration photos.</p>
+    </div>
 
-    <!-- VIEW 2: PODIUM PHOTO CARDS GRID -->
-    <section id="cardsView" class="hidden">
-      <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="emptyCardsNotice" class="hidden bg-white rounded-2xl p-8 border border-slate-200 text-center text-sm text-slate-500">
-        No matching athletes found for the selected filter criteria.
+    <div id="error-state" class="hidden bg-red-50 rounded-2xl p-6 text-center border border-red-200 space-y-3">
+      <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
+      <h3 class="font-display text-base font-extrabold text-red-900" id="error-title">Unable to connect to 2022 Google Sheet</h3>
+      <p class="text-xs sm:text-sm text-red-700 max-w-lg mx-auto" id="error-desc">Please verify your internet connection or sheet sharing permissions and click Retry.</p>
+      <button type="button" onclick="refreshLiveSheet(true)" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">
+        <i class="fa-solid fa-rotate-right mr-1.5"></i>Retry Connection
+      </button>
+    </div>
+
+    <!-- VIEW 1: EVENT-WISE PODIUM CARDS (DEFAULT) -->
+    <section id="podium-view-container" class="hidden space-y-5"></section>
+
+    <!-- VIEW 2: COMPACT DATA TABLE VIEW -->
+    <section id="table-view-container" class="hidden space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-saffron-200 shadow-sm no-print">
+        <span class="text-xs font-bold text-slate-700" id="table-summary-text">Showing all filtered rows</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-solid fa-print"></i>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-athleticNavy text-white text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('group')">Group <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
+                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('event')">Event <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
+                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('rankOrder')">Pos <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
+                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('bib')">Bib <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
+                <th class="py-3 px-3 font-bold">Photo</th>
+                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('name')">Competitor Name <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
+                <th class="py-3 px-3 font-bold">Reg. No.</th>
+                <th class="py-3 px-3 font-bold cursor-pointer hover:text-saffron-300" onclick="sortTableBy('club')">Club / School <i class="fa-solid fa-sort ml-1 opacity-60"></i></th>
+                <th class="py-3 px-3 font-bold">Performance</th>
+                <th class="py-3 px-3 font-bold text-center">Pts</th>
+                <th class="py-3 px-3 font-bold text-center no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- VIEW 3: CLUB-WISE POINT TABLE -->
-    <section id="clubsView" class="hidden bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden print-shadow-none">
-      <div class="bg-athleticNavy text-white px-4 py-3 flex items-center justify-between">
-        <h2 class="font-display text-sm sm:text-base font-extrabold">
-          <i class="fa-solid fa-ranking-star text-saffron-400 mr-2"></i>2022 Club-Wise Point Table
-        </h2>
-        <span class="text-xs text-slate-300 font-semibold">7th Chairman Cup Inter Club Athletic Meet</span>
+    <section id="clubtable-view-container" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-saffron-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-saffron-600">2022 Championship Team Standings</span>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Club-Wise Point Table — 7th Chairman Cup 2022</h2>
+          <p class="text-xs text-slate-500">Click any club name to filter all its 2022 podium finishes.</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <input type="text" id="clubTableSearch" oninput="renderClubPointsTable()" placeholder="Filter club name..." class="w-full rounded-xl border border-saffron-200 bg-saffron-50/40 pl-9 pr-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3 top-2.5 text-xs"></i>
+        </div>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-100 text-slate-800 uppercase text-[10px] sm:text-[11px] font-extrabold border-b border-slate-200">
-              <th class="py-2.5 px-3">Rank</th>
-              <th class="py-2.5 px-3">Name of the Club</th>
-              <th class="py-2.5 px-2 text-center">14Y B</th>
-              <th class="py-2.5 px-2 text-center">14Y G</th>
-              <th class="py-2.5 px-2 text-center">16Y B</th>
-              <th class="py-2.5 px-2 text-center">16Y G</th>
-              <th class="py-2.5 px-2 text-center">18Y B</th>
-              <th class="py-2.5 px-2 text-center">18Y G</th>
-              <th class="py-2.5 px-2 text-center">20Y B</th>
-              <th class="py-2.5 px-2 text-center">20Y G</th>
-              <th class="py-2.5 px-2 text-center">Men</th>
-              <th class="py-2.5 px-2 text-center">Women</th>
-              <th class="py-2.5 px-3 text-center bg-saffron-50 text-saffron-800">Total</th>
-            </tr>
-          </thead>
-          <tbody id="clubPointsBody" class="divide-y divide-slate-200"></tbody>
-        </table>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-athleticNavy text-white uppercase tracking-wider text-[11px]">
+                <th class="py-3 px-3 font-bold text-center">Rank</th>
+                <th class="py-3 px-3 font-bold min-w-[200px]">Name of the Club</th>
+                <th class="py-3 px-2.5 font-bold text-center">14Y B</th>
+                <th class="py-3 px-2.5 font-bold text-center">14Y G</th>
+                <th class="py-3 px-2.5 font-bold text-center">16Y B</th>
+                <th class="py-3 px-2.5 font-bold text-center">16Y G</th>
+                <th class="py-3 px-2.5 font-bold text-center">18Y B</th>
+                <th class="py-3 px-2.5 font-bold text-center">18Y G</th>
+                <th class="py-3 px-2.5 font-bold text-center">20Y B</th>
+                <th class="py-3 px-2.5 font-bold text-center">20Y G</th>
+                <th class="py-3 px-2.5 font-bold text-center">Men</th>
+                <th class="py-3 px-2.5 font-bold text-center">Women</th>
+                <th class="py-3 px-3 font-bold text-center bg-saffron-600 text-white">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody id="club-points-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
+    <!-- EMPTY SEARCH RESULT MESSAGE -->
+    <div id="empty-filter-state" class="hidden bg-white rounded-2xl p-10 text-center border border-dashed border-saffron-300 space-y-3">
+      <div class="w-12 h-12 mx-auto rounded-full bg-saffron-50 text-saffron-500 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+      </div>
+      <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900">No Matching 2022 Results Found</h3>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Try clearing one of your dropdown filters or searching with a different athlete name, Bib No., or Registration Number.</p>
+      <button type="button" onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs shadow">
+        Reset All Filters
+      </button>
+    </div>
+
   </main>
 
-  <!-- Compact Footer -->
-  <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto no-print">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
-      <p class="font-semibold text-white">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
-      <div class="flex flex-wrap gap-3 font-semibold">
-        <a href="index.html" class="hover:text-saffron-400">Home</a>
-        <a href="athlete-profile.html" class="hover:text-saffron-400">Athlete Profile</a>
-        <a href="registraion.html" class="hover:text-saffron-400">Find Reg. No.</a>
-        <a href="result2026.html" class="hover:text-saffron-400">2026</a>
-        <a href="result2025.html" class="hover:text-saffron-400">2025</a>
-        <a href="result2024.html" class="hover:text-saffron-400">2024</a>
-        <a href="result2023.html" class="hover:text-saffron-400">2023</a>
+  <!-- OFFICIAL RECORD CARD / RESULT VERIFICATION SLIP MODAL -->
+  <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-saffron-300">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 p-4 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Result Verification Slip</p>
+            <h3 class="font-display text-sm sm:text-base font-extrabold leading-tight">DSGA, Alipurduar — 2022 Athletics</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeAthleteModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="athlete-modal-body" class="p-5 space-y-4"></div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div id="modal-career-wrap"></div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="printSingleCard()" class="px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-print"></i>
+            <span>Print Slip</span>
+          </button>
+          <button type="button" onclick="closeAthleteModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain">
+        <div>
+          <p class="font-display font-bold text-white text-sm">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
+          <p class="text-slate-400">7th Chairman Cup Inter Club Athletic Meet (2022) • Official Result Archive</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3.5 font-semibold">
+        <a href="index.html" class="hover:text-saffron-400 transition">Home</a>
+        <a href="athlete-profile.html" class="hover:text-saffron-400 transition">Athlete Profile</a>
+        <a href="registraion.html" class="hover:text-saffron-400 transition">Find Reg. No.</a>
+        <a href="result2026.html" class="hover:text-saffron-400 transition">2026</a>
+        <a href="result2025.html" class="hover:text-saffron-400 transition">2025</a>
+        <a href="result2024.html" class="hover:text-saffron-400 transition">2024</a>
+        <a href="result2023.html" class="hover:text-saffron-400 transition">2023</a>
         <a href="result2022.html" class="text-saffron-400 font-bold">2022</a>
       </div>
     </div>
   </footer>
 
+  <!-- LIVE GOOGLE SHEETS JSONP & FILTERING ENGINE -->
   <script>
     const RESULT_2022_SHEET_ID = "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4";
     const RESULT_2022_TAB = "RESULT";
 
-    // Master & Photo Index Sheet for cross-referencing athlete photos by Reg. No.
-    const MASTER_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
+    const REG_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
+    const MASTER_TAB = "MASTER";
+    const PHOTO_INDEX_TAB = "PHOTO_INDEX";
+
+    const GROUP_SORT_ORDER = [
+      "14 Y BOYS", "14 Y GIRLS",
+      "16 Y BOYS", "16 Y GIRLS",
+      "18 Y BOYS", "18 Y GIRLS",
+      "20 Y BOYS", "20 Y GIRLS",
+      "MEN", "WOMEN"
+    ];
 
     let allResults = [];
-    let clubStandings = [];
-    const photoIndexMap = {};
+    let filteredResults = [];
+    let clubPointRows = [];
+    const photoIdMap = {};
     const masterPhotoMap = {};
-    let currentView = "events";
+    const masterProfileMap = {};
+    const namePhotoMap = {};
+    let currentViewMode = "podium"; // Event Podium View by default
+    let currentSortCol = "group";
+    let currentSortAsc = true;
+    let photoOnlyFilter = false;
+    let resultSheetLoaded = false;
+    let activeModalRecordId = null;
 
-    function normalizeReg(val) {
-      return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    function getCellText(cell) {
+      if (!cell) return "";
+      if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
+      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+      return "";
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function normalizeRegNo(rawReg) {
+      if (rawReg === null || rawReg === undefined) return "";
+      return String(rawReg).trim().replace(/\.0$/, "").toUpperCase();
+    }
+
+    function isValidRegNo(regNo) {
+      const cleaned = normalizeRegNo(regNo);
+      return cleaned && cleaned !== "N/A" && cleaned !== "--" && cleaned !== "—" && cleaned !== "NIL";
+    }
+
+    function normalizePersonKey(rawName) {
+      return String(rawName || "").trim().toUpperCase().replace(/\s+/g, " ");
+    }
+
+    function formatCellDate(cell) {
+      if (!cell) return "N/A";
+      if (cell.f && String(cell.f).trim()) return String(cell.f).trim();
+      if (cell.v === null || cell.v === undefined) return "N/A";
+      const strVal = String(cell.v).trim();
+      const dateMatch = strVal.match(/^Date\((\d+),(\d+),(\d+)\)/);
+      if (dateMatch) {
+        const year = dateMatch[1];
+        const month = String(parseInt(dateMatch[2], 10) + 1).padStart(2, "0");
+        const day = String(parseInt(dateMatch[3], 10)).padStart(2, "0");
+        return `${day}/${month}/${year}`;
+      }
+      return strVal || "N/A";
     }
 
     function extractDriveFileId(rawValue) {
@@ -338,121 +585,117 @@
       return "";
     }
 
-    function resolveAthletePhotoUrl(item) {
-      // 1. Direct photo column (Col L) in 2022 result sheet
-      if (item.rawPhoto) {
-        const fid = extractDriveFileId(item.rawPhoto);
-        if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s240`;
-        if (item.rawPhoto.startsWith("http")) return item.rawPhoto;
+    function buildDrivePhotoUrl(rawValue) {
+      if (!rawValue) return "";
+      const fid = extractDriveFileId(rawValue);
+      if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s300`;
+      const val = String(rawValue).trim();
+      if (val.startsWith("http")) return val;
+      return "";
+    }
+
+    function resolveAthletePhoto(record) {
+      if (record.cancelled) return "";
+      const regKey = normalizeRegNo(record.regNo);
+
+      if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
+        return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
       }
-      // 2. PHOTO_INDEX lookup by Reg. No.
-      const key = normalizeReg(item.regNo);
-      if (key && photoIndexMap[key]) {
-        return `https://lh3.googleusercontent.com/d/${photoIndexMap[key]}=s240`;
+      if (regKey && regKey !== "N/A" && masterPhotoMap[regKey]) {
+        const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey]);
+        if (masterUrl) return masterUrl;
       }
-      // 3. MASTER sheet photo lookup by Reg. No.
-      if (key && masterPhotoMap[key]) {
-        return `https://lh3.googleusercontent.com/d/${masterPhotoMap[key]}=s240`;
+      if (record.rawPhoto) {
+        const resUrl = buildDrivePhotoUrl(record.rawPhoto);
+        if (resUrl) return resUrl;
+      }
+      const nameKey = normalizePersonKey(record.name);
+      if (nameKey && namePhotoMap[nameKey]) {
+        return namePhotoMap[nameKey];
       }
       return "";
     }
 
-    function getCellText(cell) {
-      if (!cell) return "";
-      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
-      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
-      return "";
+    function getRankOrder(rankStr) {
+      const r = String(rankStr || "").toUpperCase().trim();
+      if (r.startsWith("1")) return 1;
+      if (r.startsWith("2")) return 2;
+      if (r.startsWith("3")) return 3;
+      const num = parseInt(r, 10);
+      return isNaN(num) ? 99 : num;
     }
 
-    function formatDateCell(cell) {
-      if (!cell) return "";
-      if (cell.f) return String(cell.f).trim();
-      if (cell.v === null || cell.v === undefined) return "";
-      const str = String(cell.v).trim();
-      const m = str.match(/^Date\((\d+),(\d+),(\d+)\)/);
-      if (m) {
-        return `${String(parseInt(m[3], 10)).padStart(2, "0")}/${String(parseInt(m[2], 10) + 1).padStart(2, "0")}/${m[1]}`;
-      }
-      return str;
+    function formatRankLabel(rankStr, rankOrder) {
+      const clean = String(rankStr || "").toUpperCase().trim();
+      if (clean === "1" || clean === "1ST") return "1ST";
+      if (clean === "2" || clean === "2ND") return "2ND";
+      if (clean === "3" || clean === "3RD") return "3RD";
+      if (clean) return clean;
+      if (rankOrder === 1) return "1ST";
+      if (rankOrder === 2) return "2ND";
+      if (rankOrder === 3) return "3RD";
+      return "—";
     }
 
-    function formatRankBadge(rank) {
-      const r = String(rank || "").trim().toUpperCase();
-      if (r === "1ST" || r === "1") {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">🥇 1ST</span>`;
-      }
-      if (r === "2ND" || r === "2") {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-800 border border-slate-300">🥈 2ND</span>`;
-      }
-      if (r === "3RD" || r === "3") {
-        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-800 border border-orange-300">🥉 3RD</span>`;
-      }
-      return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
+    function getPointsForRank(rankOrder, explicitPts) {
+      const parsed = parseFloat(explicitPts);
+      if (!isNaN(parsed)) return parsed;
+      if (rankOrder === 1) return 5;
+      if (rankOrder === 2) return 3;
+      if (rankOrder === 3) return 1;
+      return 0;
     }
 
-    // Photo Index Callback
-    window.handlePhotoIndex2022 = function (res) {
-      if (res && res.status === "ok" && res.table) {
-        (res.table.rows || []).forEach(row => {
-          const c = row.c || [];
-          const key = normalizeReg(getCellText(c[0]));
-          const fid = extractDriveFileId(getCellText(c[1]));
-          if (key && fid) photoIndexMap[key] = fid;
-        });
-        if (allResults.length) applyFilters();
-      }
-    };
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    // Master Sheet Photo Fallback Callback
-    window.handleMasterPhotos2022 = function (res) {
-      if (res && res.status === "ok" && res.table) {
-        (res.table.rows || []).forEach(row => {
-          const c = row.c || [];
-          const key = normalizeReg(getCellText(c[4]));
-          const fid = extractDriveFileId(getCellText(c[8]));
-          if (key && fid) masterPhotoMap[key] = fid;
-        });
-        if (allResults.length) applyFilters();
-      }
-    };
+    function getInitials(name) {
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "AT";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
 
-    // Main 2022 Result Sheet Callback
     window.handleResult2022Sheet = function (response) {
-      const statusEl = document.getElementById("statusBadge");
+      const syncIcon = document.getElementById("sync-icon");
+      if (syncIcon) syncIcon.classList.remove("fa-spin");
+
       if (!response || response.status !== "ok" || !response.table) {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Could not load 2022 Result Sheet. Ensure Google Sheet sharing is set to "Anyone with the link can view".</span>`;
+        showErrorState(
+          "Could not load 2022 Result Sheet",
+          "Ensure the Google Sheet sharing is set to 'Anyone with the link can view' and try again."
+        );
         return;
       }
 
       const rows = response.table.rows || [];
-      allResults = [];
-      clubStandings = [];
-
-      const groups = new Set();
-      const events = new Set();
-      const clubs = new Set();
-      const uniqueEventKeys = new Set();
+      const parsedResults = [];
+      const parsedClubs = [];
 
       for (let i = 0; i < rows.length; i++) {
         const c = rows[i].c || [];
 
-        // Columns A to M & V (indices 0..12 & 21)
         const group = getCellText(c[0]);      // Col A
         const eventName = getCellText(c[1]);  // Col B
-        const rank = getCellText(c[2]);       // Col C
+        const rankRaw = getCellText(c[2]);    // Col C
         const bib = getCellText(c[3]);        // Col D
         const score = getCellText(c[4]);      // Col E
         const recNote = getCellText(c[5]) || getCellText(c[6]); // Col F/G
         const name = getCellText(c[7]);       // Col H
-        const dob = formatDateCell(c[8]);     // Col I
+        const dob = formatCellDate(c[8]);     // Col I
         const father = getCellText(c[9]);     // Col J
         const regNo = getCellText(c[10]);     // Col K
         const rawPhoto = getCellText(c[11]);  // Col L
         const club = getCellText(c[12]);      // Col M
-        const points = getCellText(c[21]);    // Col V
+        const pointsRaw = getCellText(c[21]); // Col V
 
         const isHeaderOrBanner =
-          !group && !eventName && !name ||
+          (!group && !eventName && !name) ||
           group.toUpperCase() === "GROUP" ||
           name.toUpperCase() === "NAME OF THE COMPETITORS" ||
           group.toUpperCase().includes("ALIPURDUAR") ||
@@ -460,32 +703,35 @@
           group.toUpperCase() === "RESULT";
 
         if (!isHeaderOrBanner && (name || eventName)) {
-          allResults.push({
-            group,
-            event: eventName,
-            rank,
-            bib,
-            score,
-            recNote,
-            name,
-            dob,
-            father,
-            regNo,
-            rawPhoto,
-            club,
-            points
-          });
+          const rankOrder = getRankOrder(rankRaw);
+          const rank = formatRankLabel(rankRaw, rankOrder);
+          const cancelled = name.toUpperCase() === "EVENT CANCELLED";
+          const pts = cancelled ? 0 : getPointsForRank(rankOrder, pointsRaw);
 
-          if (group) groups.add(group);
-          if (eventName) events.add(eventName);
-          if (group && eventName) uniqueEventKeys.add(`${group}|${eventName}`);
-          if (club && club.toUpperCase() !== "EVENT CANCELLED") clubs.add(club);
+          parsedResults.push({
+            id: parsedResults.length + 1,
+            group: group.toUpperCase(),
+            event: eventName.toUpperCase(),
+            rank,
+            rankOrder,
+            bib: bib || "—",
+            performance: score || "—",
+            record: recNote,
+            name: name || "—",
+            cancelled,
+            dob: dob || "N/A",
+            fatherName: father || "N/A",
+            regNo: regNo || "N/A",
+            rawPhoto,
+            club: club || "Unattached",
+            points: pts
+          });
         }
 
         // Club-Wise Point Table (Columns W to AM -> indices 22..38)
         const clubRank = getCellText(c[22]);   // Col W
         const clubTitle = getCellText(c[23]);  // Col X
-        const totalPts = getCellText(c[38]);   // Col AM
+        const totalPts = parseFloat(getCellText(c[38])) || 0; // Col AM
 
         if (
           clubTitle &&
@@ -493,238 +739,819 @@
           !clubTitle.toUpperCase().includes("CLUB WISE POINT TABLE") &&
           /^\d+$/.test(clubRank)
         ) {
-          clubStandings.push({
-            rank: clubRank,
+          parsedClubs.push({
+            rank: parseInt(clubRank, 10),
             club: clubTitle,
-            b14: getCellText(c[28]) || "0",
-            g14: getCellText(c[29]) || "0",
-            b16: getCellText(c[30]) || "0",
-            g16: getCellText(c[31]) || "0",
-            b18: getCellText(c[32]) || "0",
-            g18: getCellText(c[33]) || "0",
-            b20: getCellText(c[34]) || "0",
-            g20: getCellText(c[35]) || "0",
-            men: getCellText(c[36]) || "0",
-            women: getCellText(c[37]) || "0",
-            total: totalPts || "0"
+            b14: parseFloat(getCellText(c[28])) || 0,
+            g14: parseFloat(getCellText(c[29])) || 0,
+            b16: parseFloat(getCellText(c[30])) || 0,
+            g16: parseFloat(getCellText(c[31])) || 0,
+            b18: parseFloat(getCellText(c[32])) || 0,
+            g18: parseFloat(getCellText(c[33])) || 0,
+            b20: parseFloat(getCellText(c[34])) || 0,
+            g20: parseFloat(getCellText(c[35])) || 0,
+            men: parseFloat(getCellText(c[36])) || 0,
+            women: parseFloat(getCellText(c[37])) || 0,
+            total: totalPts
           });
         }
       }
 
-      populateSelect("groupFilter", Array.from(groups));
-      populateSelect("eventFilter", Array.from(events));
-      populateSelect("clubFilter", Array.from(clubs).sort());
+      if (parsedResults.length === 0) {
+        showErrorState("No result rows found in 2022 Sheet", "The sheet loaded, but no valid result entries were detected.");
+        return;
+      }
 
-      const validMedalists = allResults.filter(r => r.name && r.name.toUpperCase() !== "EVENT CANCELLED").length;
-      document.getElementById("summaryEvents").textContent = `${uniqueEventKeys.size} Events`;
-      document.getElementById("summaryMedals").textContent = `${validMedalists} Medalists`;
-      document.getElementById("summaryClubs").textContent = `${clubStandings.length || clubs.size} Clubs`;
-
-      renderClubPoints();
-      applyFilters();
-
-      statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>2022 Official Results Ready</span>`;
+      allResults = parsedResults;
+      clubPointRows = parsedClubs.sort((a, b) => a.rank - b.rank || b.total - a.total);
+      resultSheetLoaded = true;
+      onDataReady();
     };
 
-    function populateSelect(selectId, items) {
-      const sel = document.getElementById(selectId);
-      const defaultOpt = sel.options[0];
-      sel.innerHTML = "";
-      sel.appendChild(defaultOpt);
-      items.forEach(val => {
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = val;
-        sel.appendChild(opt);
-      });
-    }
+    window.handlePhotoIndex2022 = function (res) {
+      if (res && res.status === "ok" && res.table) {
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const key = normalizeRegNo(getCellText(c[0]));
+          const fid = extractDriveFileId(getCellText(c[1]));
+          if (key && fid) photoIdMap[key] = fid;
+        });
+      }
+      onPhotoMapUpdated();
+    };
 
-    function applyFilters() {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const grp = document.getElementById("groupFilter").value;
-      const evt = document.getElementById("eventFilter").value;
-      const rnk = document.getElementById("rankFilter").value;
-      const clb = document.getElementById("clubFilter").value;
+    window.handleMasterPhotos2022 = function (res) {
+      if (res && res.status === "ok" && res.table) {
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const name = getCellText(c[3]);
+          const key = normalizeRegNo(getCellText(c[4]));
+          if (!key || name.toUpperCase() === "NAME OF THE COMPETITORS") return;
 
-      const filtered = allResults.filter(item => {
-        if (grp && item.group !== grp) return false;
-        if (evt && item.event !== evt) return false;
-        if (rnk && item.rank.toUpperCase() !== rnk) return false;
-        if (clb && item.club !== clb) return false;
-        if (q) {
-          const hay = `${item.name} ${item.regNo} ${item.bib} ${item.club} ${item.event} ${item.group}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+          const rawPhoto = getCellText(c[8]);
+          if (rawPhoto) masterPhotoMap[key] = rawPhoto;
 
-      document.getElementById("filteredCount").textContent = `Showing ${filtered.length} of ${allResults.length} records`;
-      renderResultsTable(filtered);
-      renderPhotoCards(filtered);
-    }
+          const resolvedPhoto = (photoIdMap[key] ? `https://lh3.googleusercontent.com/d/${photoIdMap[key]}=s300` : "") || buildDrivePhotoUrl(rawPhoto);
+          const normName = normalizePersonKey(name);
+          if (normName && resolvedPhoto && !namePhotoMap[normName]) {
+            namePhotoMap[normName] = resolvedPhoto;
+          }
 
-    function renderResultsTable(rows) {
-      const tbody = document.getElementById("resultsTableBody");
-      const emptyEl = document.getElementById("emptyTableNotice");
+          masterProfileMap[key] = {
+            name,
+            fatherName: getCellText(c[5]),
+            dob: formatCellDate(c[6]),
+            club: getCellText(c[1])
+          };
+        });
+      }
+      onPhotoMapUpdated();
+    };
 
-      if (!rows.length) {
-        tbody.innerHTML = "";
-        emptyEl.classList.remove("hidden");
-        return;
+    function onPhotoMapUpdated() {
+      const indexCount = Object.keys(photoIdMap).length;
+      const masterCount = Object.keys(masterPhotoMap).length;
+      const badge = document.getElementById("photo-sync-badge");
+
+      if (badge && (indexCount > 0 || masterCount > 0)) {
+        const totalMapped = Math.max(indexCount, masterCount);
+        badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg";
+        badge.innerHTML = `<i class="fa-solid fa-camera text-emerald-600 mr-1"></i>${totalMapped} Reg. Photos Linked`;
       }
 
-      emptyEl.classList.add("hidden");
-      tbody.innerHTML = rows.map(r => {
-        const cancelled = r.name.toUpperCase() === "EVENT CANCELLED";
-        const photoUrl = cancelled ? "" : resolveAthletePhotoUrl(r);
-        const initials = (r.name || "A").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-
-        const avatarHtml = photoUrl
-          ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
-               class="w-10 h-11 rounded-lg object-cover border border-slate-200 flex-shrink-0 bg-slate-100"
-               onerror="this.outerHTML='<div class=\\'w-10 h-11 rounded-lg bg-saffron-100 text-saffron-700 font-extrabold text-xs flex items-center justify-center flex-shrink-0\\'>${escapeHtml(initials)}</div>'">`
-          : `<div class="w-10 h-11 rounded-lg ${cancelled ? "bg-slate-200 text-slate-500" : "bg-saffron-100 text-saffron-700"} font-extrabold text-xs flex items-center justify-center flex-shrink-0">${cancelled ? "—" : escapeHtml(initials)}</div>`;
-
-        const regLink = r.regNo && r.regNo !== "--"
-          ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" title="View full 2022–2026 career profile" class="inline-flex items-center gap-1 text-saffron-700 hover:text-saffron-900 hover:underline font-extrabold">${escapeHtml(r.regNo)}</a>`
-          : escapeHtml(r.regNo || "—");
-
-        return `
-          <tr class="${cancelled ? "bg-slate-50 text-slate-400 italic" : "hover:bg-saffron-50/50 transition"}">
-            <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
-            <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap">${formatRankBadge(r.rank)}</td>
-            <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(r.bib || "—")}</td>
-            <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">
-              ${escapeHtml(r.score || "—")}
-              ${r.recNote ? `<span class="ml-1 text-[10px] bg-red-100 text-red-700 border border-red-200 px-1.5 py-0.5 rounded font-bold">${escapeHtml(r.recNote)}</span>` : ""}
-            </td>
-            <td class="py-2.5 px-3">
-              <div class="flex items-center gap-2.5 min-w-[170px]">
-                ${avatarHtml}
-                <span class="font-bold ${cancelled ? "text-slate-400" : "text-slate-900"}">${escapeHtml(r.name)}</span>
-              </div>
-            </td>
-            <td class="py-2.5 px-3 whitespace-nowrap">${regLink}</td>
-            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(r.father || "—")}</td>
-            <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(r.dob || "—")}</td>
-            <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(r.club || "—")}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderPhotoCards(rows) {
-      const grid = document.getElementById("cardsGrid");
-      const emptyEl = document.getElementById("emptyCardsNotice");
-      const validRows = rows.filter(r => r.name && r.name.toUpperCase() !== "EVENT CANCELLED");
-
-      if (!validRows.length) {
-        grid.innerHTML = "";
-        emptyEl.classList.remove("hidden");
-        return;
+      if (resultSheetLoaded && Object.keys(masterProfileMap).length > 0) {
+        allResults.forEach(r => {
+          const regKey = normalizeRegNo(r.regNo);
+          const profile = masterProfileMap[regKey];
+          if (profile) {
+            if ((!r.fatherName || r.fatherName === "N/A") && profile.fatherName) r.fatherName = profile.fatherName;
+            if ((!r.dob || r.dob === "N/A") && profile.dob && profile.dob !== "N/A") r.dob = profile.dob;
+          }
+        });
       }
 
-      emptyEl.classList.add("hidden");
-      grid.innerHTML = validRows.map(r => {
-        const photoUrl = resolveAthletePhotoUrl(r);
-        const photoHtml = photoUrl
-          ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
-               class="w-full h-full object-cover"
-               onerror="this.parentElement.innerHTML='<span class=\\'text-[11px] text-slate-400 font-semibold\\'>No Photo</span>'">`
-          : `<span class="text-[11px] text-slate-400 font-semibold">No Photo</span>`;
-
-        return `
-          <article class="bg-white rounded-2xl p-4 border border-saffron-200 shadow-sm hover:shadow-md transition flex gap-3.5 items-start">
-            <div class="w-20 h-24 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex items-center justify-center text-center p-1">
-              ${photoHtml}
-            </div>
-            <div class="flex-1 min-w-0 space-y-1">
-              <div class="flex items-center justify-between gap-1.5">
-                ${formatRankBadge(r.rank)}
-                <span class="text-[11px] font-extrabold bg-athleticNavy text-white px-2 py-0.5 rounded">REG: ${escapeHtml(r.regNo || "N/A")}</span>
-              </div>
-              <h3 class="font-display font-extrabold text-sm text-slate-900 truncate" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</h3>
-              <p class="text-xs font-extrabold text-saffron-700">${escapeHtml(r.group)} • ${escapeHtml(r.event)} <span class="text-slate-900">(${escapeHtml(r.score || "—")})</span></p>
-              <p class="text-[11px] text-slate-600 truncate"><span class="font-bold text-slate-500">Father:</span> ${escapeHtml(r.father || "N/A")}</p>
-              <p class="text-[11px] text-slate-600 truncate"><span class="font-bold text-slate-500">Club:</span> ${escapeHtml(r.club || "N/A")}</p>
-              ${r.regNo && r.regNo !== "--" ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" class="inline-block pt-0.5 text-[11px] font-extrabold text-saffron-600 hover:underline">View Career Record →</a>` : ""}
-            </div>
-          </article>
-        `;
-      }).join("");
+      if (resultSheetLoaded) {
+        applyAllFilters();
+        if (activeModalRecordId !== null) openAthleteModal(activeModalRecordId);
+      }
     }
 
-    function renderClubPoints() {
-      const tbody = document.getElementById("clubPointsBody");
-      tbody.innerHTML = clubStandings.map(c => `
-        <tr class="hover:bg-saffron-50/50">
-          <td class="py-2.5 px-3 font-extrabold text-slate-900">${escapeHtml(c.rank)}</td>
-          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(c.club)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b14)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g14)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b16)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g16)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b18)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g18)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.b20)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.g20)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.men)}</td>
-          <td class="py-2.5 px-2 text-center">${escapeHtml(c.women)}</td>
-          <td class="py-2.5 px-3 text-center font-extrabold bg-saffron-50 text-saffron-800">${escapeHtml(c.total)}</td>
-        </tr>
-      `).join("");
-    }
+    function loadJsonpQuery(sheetId, sheetName, query, handlerName, isPrimary) {
+      const oldScript = document.getElementById(`script-${handlerName}`);
+      if (oldScript) oldScript.remove();
 
-    function switchView(view) {
-      currentView = view;
-      const eventsView = document.getElementById("eventsView");
-      const cardsView = document.getElementById("cardsView");
-      const clubsView = document.getElementById("clubsView");
-      const filterBar = document.getElementById("filterBar");
-
-      const activeBtn = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-saffron-500 text-white shadow-sm transition flex items-center gap-1.5";
-      const idleBtn = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5";
-
-      document.getElementById("tabEvents").className = view === "events" ? activeBtn : idleBtn;
-      document.getElementById("tabCards").className = view === "cards" ? activeBtn : idleBtn;
-      document.getElementById("tabClubs").className = view === "clubs" ? activeBtn : idleBtn;
-
-      eventsView.classList.toggle("hidden", view !== "events");
-      cardsView.classList.toggle("hidden", view !== "cards");
-      clubsView.classList.toggle("hidden", view !== "clubs");
-      filterBar.classList.toggle("hidden", view === "clubs");
-    }
-
-    function resetFilters() {
-      document.getElementById("searchBox").value = "";
-      document.getElementById("groupFilter").value = "";
-      document.getElementById("eventFilter").value = "";
-      document.getElementById("rankFilter").value = "";
-      document.getElementById("clubFilter").value = "";
-      applyFilters();
-    }
-
-    function loadJsonp(sheetId, sheetName, query, handlerName) {
       const script = document.createElement("script");
+      script.id = `script-${handlerName}`;
       const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
-      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent(query)}&tqx=${tqx}`;
+      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent(query)}&tqx=${tqx}&_ts=${Date.now()}`;
       script.onerror = () => {
-        if (handlerName === "handleResult2022Sheet") {
-          document.getElementById("statusBadge").innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Network error loading 2022 Result Sheet.</span>`;
+        if (isPrimary) {
+          const syncIcon = document.getElementById("sync-icon");
+          if (syncIcon) syncIcon.classList.remove("fa-spin");
+          showErrorState("Network Error", "Could not connect to Google Sheets servers. Check your internet connection.");
         }
       };
       document.body.appendChild(script);
     }
 
-    ["searchBox", "groupFilter", "eventFilter", "rankFilter", "clubFilter"].forEach(id => {
-      document.getElementById(id).addEventListener(id === "searchBox" ? "input" : "change", applyFilters);
+    function loadAllDataSources() {
+      loadJsonpQuery(RESULT_2022_SHEET_ID, RESULT_2022_TAB, "SELECT *", "handleResult2022Sheet", true);
+      loadJsonpQuery(REG_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A,B", "handlePhotoIndex2022", false);
+      loadJsonpQuery(REG_SHEET_ID, MASTER_TAB, "SELECT A,B,C,D,E,F,G,H,I", "handleMasterPhotos2022", false);
+    }
+
+    function refreshLiveSheet(manual = false) {
+      const syncIcon = document.getElementById("sync-icon");
+      if (syncIcon) syncIcon.classList.add("fa-spin");
+      if (manual) document.getElementById("error-state").classList.add("hidden");
+      loadAllDataSources();
+    }
+
+    function showErrorState(title, desc) {
+      document.getElementById("loading-state").classList.add("hidden");
+      document.getElementById("podium-view-container").classList.add("hidden");
+      document.getElementById("table-view-container").classList.add("hidden");
+      const errEl = document.getElementById("error-state");
+      document.getElementById("error-title").textContent = title;
+      document.getElementById("error-desc").textContent = desc;
+      errEl.classList.remove("hidden");
+    }
+
+    function onDataReady() {
+      document.getElementById("loading-state").classList.add("hidden");
+      document.getElementById("error-state").classList.add("hidden");
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("last-updated-text").innerHTML =
+        `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Synced at ${timeStr}`;
+
+      const validResults = allResults.filter(r => !r.cancelled);
+      const uniqueEvents = new Set(allResults.map(r => `${r.group}||${r.event}`));
+      const uniqueClubs = new Set(validResults.map(r => r.club).filter(c => c && c !== "Unattached" && c.toUpperCase() !== "EVENT CANCELLED"));
+
+      document.getElementById("stat-total-results").textContent = validResults.length;
+      document.getElementById("stat-total-events").textContent = uniqueEvents.size;
+      document.getElementById("stat-total-clubs").textContent = clubPointRows.length || uniqueClubs.size;
+
+      if (clubPointRows.length > 0) {
+        document.getElementById("stat-top-club").textContent = clubPointRows[0].club;
+        document.getElementById("stat-top-club-pts").textContent = `${clubPointRows[0].total} Points (Rank #1)`;
+      } else {
+        document.getElementById("stat-top-club").textContent = "DSGA Alipurduar";
+        document.getElementById("stat-top-club-pts").textContent = "Official 2022 Standings";
+      }
+
+      populateDropdownFilters();
+      renderClubPointsTable();
+      applyAllFilters();
+    }
+
+    function populateDropdownFilters() {
+      const groupSet = Array.from(new Set(allResults.map(r => r.group).filter(Boolean)));
+      groupSet.sort((a, b) => {
+        const ia = GROUP_SORT_ORDER.indexOf(a);
+        const ib = GROUP_SORT_ORDER.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b);
+      });
+
+      const groupSelect = document.getElementById("groupSelect");
+      const prevGroup = groupSelect.value;
+      groupSelect.innerHTML = `<option value="ALL">All Age Groups (${groupSet.length})</option>` +
+        groupSet.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      if (groupSet.includes(prevGroup)) groupSelect.value = prevGroup;
+
+      const clubSet = Array.from(new Set(
+        allResults
+          .filter(r => !r.cancelled && r.club && r.club.toUpperCase() !== "EVENT CANCELLED")
+          .map(r => r.club)
+      )).sort((a, b) => a.localeCompare(b));
+
+      const clubSelect = document.getElementById("clubSelect");
+      const prevClub = clubSelect.value;
+      clubSelect.innerHTML = `<option value="ALL">All Clubs (${clubSet.length})</option>` +
+        clubSet.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (clubSet.includes(prevClub)) clubSelect.value = prevClub;
+
+      updateCascadingEventDropdown();
+    }
+
+    function updateCascadingEventDropdown() {
+      const selectedGroup = document.getElementById("groupSelect").value;
+      const eventSelect = document.getElementById("eventSelect");
+      const previousEvent = eventSelect.value;
+
+      const relevantRows = selectedGroup === "ALL"
+        ? allResults
+        : allResults.filter(r => r.group === selectedGroup);
+
+      const eventCounts = {};
+      relevantRows.forEach(r => {
+        if (!r.event) return;
+        eventCounts[r.event] = (eventCounts[r.event] || 0) + 1;
+      });
+
+      const sortedEvents = Object.keys(eventCounts).sort((a, b) => a.localeCompare(b));
+
+      eventSelect.innerHTML = `<option value="ALL">All Events (${sortedEvents.length})</option>` +
+        sortedEvents.map(ev =>
+          `<option value="${escapeHtml(ev)}">${escapeHtml(ev)} (${eventCounts[ev]})</option>`
+        ).join("");
+
+      if (sortedEvents.includes(previousEvent)) {
+        eventSelect.value = previousEvent;
+      } else {
+        eventSelect.value = "ALL";
+      }
+    }
+
+    function onGroupFilterChange() {
+      updateCascadingEventDropdown();
+      applyAllFilters();
+    }
+
+    function togglePhotoOnlyFilter() {
+      photoOnlyFilter = !photoOnlyFilter;
+      const btn = document.getElementById("photoOnlyToggleBtn");
+      const label = document.getElementById("photoOnlyToggleLabel");
+      btn.setAttribute("aria-pressed", String(photoOnlyFilter));
+
+      if (photoOnlyFilter) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white border border-emerald-700 font-bold shadow-sm transition";
+        label.textContent = "With Photo Only";
+      } else {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
+        label.textContent = "All Candidates";
+      }
+      applyAllFilters();
+    }
+
+    function applyAllFilters() {
+      const selectedGroup = document.getElementById("groupSelect").value;
+      const selectedEvent = document.getElementById("eventSelect").value;
+      const selectedClub = document.getElementById("clubSelect").value;
+      const selectedRank = document.getElementById("rankSelect").value;
+      const query = document.getElementById("quickSearchInput").value.trim().toLowerCase();
+
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", query.length === 0);
+
+      filteredResults = allResults.filter(r => {
+        if (selectedGroup !== "ALL" && r.group !== selectedGroup) return false;
+        if (selectedEvent !== "ALL" && r.event !== selectedEvent) return false;
+        if (selectedClub !== "ALL" && r.club !== selectedClub) return false;
+        if (selectedRank !== "ALL" && r.rank !== selectedRank) return false;
+        if (photoOnlyFilter && !resolveAthletePhoto(r)) return false;
+
+        if (query) {
+          const haystack = `${r.name} ${r.bib} ${r.regNo} ${r.club} ${r.event} ${r.group} ${r.fatherName}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      renderActiveFilterChips(selectedGroup, selectedEvent, selectedClub, selectedRank, query);
+      renderCurrentView();
+    }
+
+    function renderActiveFilterChips(group, event, club, rank, query) {
+      const container = document.getElementById("active-filter-chips");
+      const photosInFiltered = filteredResults.filter(r => Boolean(resolveAthletePhoto(r))).length;
+      let html = `<span class="font-bold text-slate-700 mr-1">Showing <span class="text-saffron-600">${filteredResults.length}</span> of ${allResults.length} results <span class="text-slate-400 font-semibold">(${photosInFiltered} with Reg. Photo)</span></span>`;
+
+      const addChip = (label, clearAction) => {
+        html += `
+          <span class="inline-flex items-center gap-1.5 bg-saffron-100 text-saffron-900 border border-saffron-300 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+            <span>${escapeHtml(label)}</span>
+            <button type="button" onclick="${clearAction}" class="hover:text-red-600 focus:outline-none">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </span>
+        `;
+      };
+
+      if (group !== "ALL") addChip(`Group: ${group}`, "clearSingleFilter('groupSelect')");
+      if (event !== "ALL") addChip(`Event: ${event}`, "clearSingleFilter('eventSelect')");
+      if (club !== "ALL") addChip(`Club: ${club}`, "clearSingleFilter('clubSelect')");
+      if (rank !== "ALL") addChip(`Pos: ${rank}`, "clearSingleFilter('rankSelect')");
+      if (photoOnlyFilter) addChip("With Reg. Photo", "togglePhotoOnlyFilter()");
+      if (query) addChip(`Search: "${query}"`, "clearQuickSearch()");
+
+      container.innerHTML = html;
+    }
+
+    function clearSingleFilter(selectId) {
+      document.getElementById(selectId).value = "ALL";
+      if (selectId === "groupSelect") updateCascadingEventDropdown();
+      applyAllFilters();
+    }
+
+    function clearQuickSearch() {
+      document.getElementById("quickSearchInput").value = "";
+      applyAllFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById("groupSelect").value = "ALL";
+      updateCascadingEventDropdown();
+      document.getElementById("eventSelect").value = "ALL";
+      document.getElementById("clubSelect").value = "ALL";
+      document.getElementById("rankSelect").value = "ALL";
+      document.getElementById("quickSearchInput").value = "";
+      if (photoOnlyFilter) {
+        photoOnlyFilter = false;
+        const btn = document.getElementById("photoOnlyToggleBtn");
+        btn.setAttribute("aria-pressed", "false");
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
+        document.getElementById("photoOnlyToggleLabel").textContent = "All Candidates";
+      }
+      applyAllFilters();
+    }
+
+    function switchViewMode(mode) {
+      currentViewMode = mode;
+
+      document.querySelectorAll(".view-tab-btn").forEach(btn => {
+        const isActive = btn.dataset.view === mode;
+        btn.className = isActive
+          ? "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition"
+          : "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition";
+      });
+
+      document.getElementById("athlete-filter-controls").classList.toggle("hidden", mode === "clubtable");
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const podiumEl = document.getElementById("podium-view-container");
+      const tableEl = document.getElementById("table-view-container");
+      const clubEl = document.getElementById("clubtable-view-container");
+      const emptyEl = document.getElementById("empty-filter-state");
+
+      podiumEl.classList.add("hidden");
+      tableEl.classList.add("hidden");
+      clubEl.classList.add("hidden");
+      emptyEl.classList.add("hidden");
+
+      if (currentViewMode === "clubtable") {
+        clubEl.classList.remove("hidden");
+        renderClubPointsTable();
+        return;
+      }
+
+      if (filteredResults.length === 0) {
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      if (currentViewMode === "podium") {
+        podiumEl.classList.remove("hidden");
+        renderPodiumCards();
+      } else {
+        tableEl.classList.remove("hidden");
+        renderDataTable();
+      }
+    }
+
+    // --- VIEW 1: EVENT-WISE PODIUM CARDS (DEFAULT) ---
+    function renderPodiumCards() {
+      const container = document.getElementById("podium-view-container");
+      const sectionMap = new Map();
+
+      filteredResults.forEach(item => {
+        const key = `${item.group}|||${item.event}`;
+        if (!sectionMap.has(key)) {
+          sectionMap.set(key, {
+            group: item.group,
+            event: item.event,
+            record: item.record,
+            athletes: []
+          });
+        }
+        const sec = sectionMap.get(key);
+        if (!sec.record && item.record) sec.record = item.record;
+        sec.athletes.push(item);
+      });
+
+      const sections = Array.from(sectionMap.values()).sort((a, b) => {
+        const ga = GROUP_SORT_ORDER.indexOf(a.group);
+        const gb = GROUP_SORT_ORDER.indexOf(b.group);
+        if (ga !== gb) {
+          if (ga !== -1 && gb !== -1) return ga - gb;
+          if (ga !== -1) return -1;
+          if (gb !== -1) return 1;
+          return a.group.localeCompare(b.group);
+        }
+        return a.event.localeCompare(b.event);
+      });
+
+      let html = "";
+      sections.forEach(sec => {
+        sec.athletes.sort((a, b) => a.rankOrder - b.rankOrder);
+
+        const recordBadge = sec.record
+          ? `<span class="inline-flex items-center gap-1 bg-amber-300/20 border border-amber-300/40 text-amber-200 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+               <i class="fa-solid fa-star text-amber-300"></i> Record: ${escapeHtml(sec.record)}
+             </span>`
+          : "";
+
+        html += `
+          <article class="bg-white rounded-2xl sm:rounded-3xl border border-saffron-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-athleticNavy via-slate-800 to-slate-900 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-saffron-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg uppercase tracking-wide">
+                  ${escapeHtml(sec.group)}
+                </span>
+                <h3 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-white">
+                  ${escapeHtml(sec.event)}
+                </h3>
+              </div>
+              ${recordBadge}
+            </div>
+
+            <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+        `;
+
+        sec.athletes.forEach(ath => {
+          if (ath.cancelled) {
+            html += `
+              <div class="md:col-span-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs font-bold text-slate-500">
+                <i class="fa-solid fa-ban mr-1.5 text-slate-400"></i>Event Cancelled
+              </div>
+            `;
+            return;
+          }
+
+          const photoUrl = resolveAthletePhoto(ath);
+          const initials = getInitials(ath.name);
+          const hasReg = isValidRegNo(ath.regNo);
+
+          let medalTheme = {
+            cardBorder: "border-slate-200 bg-slate-50/60",
+            badgeBg: "bg-slate-700 text-white",
+            medalIcon: "fa-award",
+            perfColor: "text-slate-900"
+          };
+
+          if (ath.rankOrder === 1) {
+            medalTheme = {
+              cardBorder: "border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-saffron-50/50",
+              badgeBg: "bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-sm",
+              medalIcon: "fa-trophy",
+              perfColor: "text-saffron-700"
+            };
+          } else if (ath.rankOrder === 2) {
+            medalTheme = {
+              cardBorder: "border-slate-300 bg-gradient-to-br from-slate-100/80 via-white to-slate-50",
+              badgeBg: "bg-gradient-to-r from-slate-500 to-slate-600 text-white shadow-sm",
+              medalIcon: "fa-medal",
+              perfColor: "text-slate-800"
+            };
+          } else if (ath.rankOrder === 3) {
+            medalTheme = {
+              cardBorder: "border-orange-300 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40",
+              badgeBg: "bg-gradient-to-r from-orange-600 to-amber-700 text-white shadow-sm",
+              medalIcon: "fa-medal",
+              perfColor: "text-orange-800"
+            };
+          }
+
+          const avatarHtml = photoUrl
+            ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(ath.name)}" referrerpolicy="no-referrer"
+                onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-sm text-saffron-700\\'>${initials}</span><span class=\\'text-[9px] text-slate-400 mt-0.5\\'>No Photo</span>'"
+                class="w-full h-full object-cover block">`
+            : `<span class="font-display font-extrabold text-sm text-saffron-700">${initials}</span><span class="text-[9px] text-slate-400 mt-0.5">No Photo</span>`;
+
+          const careerLinkHtml = hasReg
+            ? `<a href="athlete-profile.html?reg=${encodeURIComponent(ath.regNo)}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">
+                 <span>View Career</span><i class="fa-solid fa-arrow-right text-[9px]"></i>
+               </a>`
+            : "";
+
+          html += `
+            <div onclick="openAthleteModal(${ath.id})" class="cursor-pointer rounded-2xl border ${medalTheme.cardBorder} p-3.5 hover:shadow-md transition flex flex-col justify-between gap-2.5 group">
+              <div class="flex items-start gap-3">
+                <div class="w-16 h-20 sm:w-[74px] sm:h-[92px] rounded-xl bg-saffron-50 border border-saffron-200 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center text-center shadow-sm">
+                  ${avatarHtml}
+                </div>
+
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold ${medalTheme.badgeBg}">
+                      <i class="fa-solid ${medalTheme.medalIcon} text-[10px]"></i> ${escapeHtml(ath.rank)}
+                    </span>
+                    <span class="text-[11px] font-extrabold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-md">
+                      BIB #${escapeHtml(ath.bib)}
+                    </span>
+                  </div>
+
+                  <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-saffron-600 transition leading-snug break-words">
+                    ${escapeHtml(ath.name)}
+                  </h4>
+
+                  <p class="text-[11px] text-slate-600 font-semibold truncate" title="${escapeHtml(ath.club)}">
+                    <i class="fa-solid fa-shield-halved text-saffron-500 mr-1"></i>${escapeHtml(ath.club)}
+                  </p>
+
+                  <div class="pt-0.5 flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-[11px] font-bold bg-athleticNavy text-white px-2 py-0.5 rounded">
+                      REG: ${escapeHtml(ath.regNo)}
+                    </span>
+                    ${careerLinkHtml}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Performance</span>
+                  <span class="font-display font-extrabold text-sm ${medalTheme.perfColor}">
+                    ${escapeHtml(ath.performance)}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${ath.points > 0 ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">+${ath.points} pts</span>` : ""}
+                  <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:bg-saffron-500 group-hover:text-white group-hover:border-saffron-500 flex items-center justify-center transition" title="Open Official Record Card">
+                    <i class="fa-solid fa-id-badge text-xs"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div></article>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // --- VIEW 2: COMPACT DATA TABLE ---
+    function sortTableBy(colKey) {
+      if (currentSortCol === colKey) {
+        currentSortAsc = !currentSortAsc;
+      } else {
+        currentSortCol = colKey;
+        currentSortAsc = true;
+      }
+      renderDataTable();
+    }
+
+    function renderDataTable() {
+      const tbody = document.getElementById("results-table-body");
+      document.getElementById("table-summary-text").textContent =
+        `Showing ${filteredResults.length} official 2022 result record${filteredResults.length === 1 ? "" : "s"}`;
+
+      const sorted = [...filteredResults].sort((a, b) => {
+        let va = a[currentSortCol];
+        let vb = b[currentSortCol];
+        if (currentSortCol === "bib") {
+          va = parseInt(va, 10) || 999999;
+          vb = parseInt(vb, 10) || 999999;
+        }
+        if (typeof va === "number" && typeof vb === "number") {
+          return currentSortAsc ? va - vb : vb - va;
+        }
+        return currentSortAsc
+          ? String(va).localeCompare(String(vb))
+          : String(vb).localeCompare(String(va));
+      });
+
+      tbody.innerHTML = sorted.map(r => {
+        let rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-100 text-slate-700">${escapeHtml(r.rank)}</span>`;
+        if (r.rankOrder === 1) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-amber-100 text-amber-800 border border-amber-300">1ST</span>`;
+        else if (r.rankOrder === 2) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-200 text-slate-800">2ND</span>`;
+        else if (r.rankOrder === 3) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-orange-100 text-orange-800 border border-orange-300">3RD</span>`;
+
+        const photoUrl = resolveAthletePhoto(r);
+        const initials = getInitials(r.name);
+        const hasReg = isValidRegNo(r.regNo);
+
+        const photoCellHtml = photoUrl
+          ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+              onerror="this.parentElement.innerHTML='<span class=\\'font-bold text-[10px] text-saffron-700\\'>${initials}</span>'"
+              class="w-full h-full object-cover">`
+          : `<span class="font-bold text-[10px] text-saffron-700">${initials}</span>`;
+
+        const regCellHtml = hasReg
+          ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" title="View full 2022–2026 career record" class="font-mono text-xs font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">${escapeHtml(r.regNo)}</a>`
+          : `<span class="font-mono text-xs text-slate-500">${escapeHtml(r.regNo)}</span>`;
+
+        return `
+          <tr class="${r.cancelled ? "bg-slate-50 text-slate-400 italic" : "hover:bg-saffron-50/60 transition"}">
+            <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${rankBadge}</td>
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-700">${escapeHtml(r.bib)}</td>
+            <td class="py-2.5 px-3">
+              <div class="w-9 h-11 rounded-md bg-saffron-50 border border-saffron-200 overflow-hidden flex items-center justify-center">
+                ${photoCellHtml}
+              </div>
+            </td>
+            <td class="py-2.5 px-3 font-extrabold text-slate-900">
+              ${escapeHtml(r.name)}
+              ${r.record ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">REC</span>` : ""}
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${regCellHtml}</td>
+            <td class="py-2.5 px-3 text-slate-700 font-medium">${escapeHtml(r.club)}</td>
+            <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.performance)}</td>
+            <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${r.points}</td>
+            <td class="py-2.5 px-3 text-center no-print whitespace-nowrap">
+              ${r.cancelled ? "—" : `
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" onclick="openAthleteModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-bold transition">
+                    Card
+                  </button>
+                  ${hasReg ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" class="px-2.5 py-1 rounded-lg bg-athleticNavy hover:bg-slate-800 text-white text-xs font-bold transition">Career</a>` : ""}
+                </div>
+              `}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // --- VIEW 3: CLUB-WISE POINT TABLE ---
+    function renderClubPointsTable() {
+      const tbody = document.getElementById("club-points-tbody");
+      const search = (document.getElementById("clubTableSearch")?.value || "").trim().toLowerCase();
+      const rows = clubPointRows.filter(c => !search || c.club.toLowerCase().includes(search));
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-500 font-semibold">No club standings match your search.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(c => {
+        let rowClass = "hover:bg-saffron-50/50";
+        let rankDisplay = `<span class="font-bold text-slate-700">${c.rank}</span>`;
+        if (c.rank === 1) {
+          rowClass = "bg-amber-50/70 hover:bg-amber-50";
+          rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-500 text-white font-extrabold text-xs">1</span>`;
+        } else if (c.rank === 2) {
+          rowClass = "bg-slate-50 hover:bg-slate-100/80";
+          rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-500 text-white font-extrabold text-xs">2</span>`;
+        } else if (c.rank === 3) {
+          rowClass = "bg-orange-50/60 hover:bg-orange-50";
+          rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-600 text-white font-extrabold text-xs">3</span>`;
+        }
+
+        const fmtCell = (val) => val > 0 ? `<span class="font-bold text-slate-800">${val}</span>` : `<span class="text-slate-300">0</span>`;
+
+        return `
+          <tr class="${rowClass} transition">
+            <td class="py-2.5 px-3 text-center">${rankDisplay}</td>
+            <td class="py-2.5 px-3 font-extrabold text-slate-900">
+              <button type="button" onclick="jumpToClubResults('${escapeHtml(c.club).replace(/'/g, "\\'")}')" class="text-left hover:text-saffron-600 hover:underline">
+                ${escapeHtml(c.club)}
+              </button>
+            </td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.b14)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.g14)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.b16)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.g16)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.b18)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.g18)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.b20)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.g20)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.men)}</td>
+            <td class="py-2.5 px-2.5 text-center">${fmtCell(c.women)}</td>
+            <td class="py-2.5 px-3 text-center font-display font-extrabold text-sm bg-saffron-50 text-saffron-800">${c.total}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function jumpToClubResults(clubName) {
+      const clubSelect = document.getElementById("clubSelect");
+      const optionExists = Array.from(clubSelect.options).some(o => o.value === clubName);
+      if (optionExists) {
+        clubSelect.value = clubName;
+      } else {
+        document.getElementById("quickSearchInput").value = clubName;
+      }
+      switchViewMode("podium");
+      applyAllFilters();
+    }
+
+    // --- OFFICIAL RECORD CARD MODAL ---
+    function openAthleteModal(recordId) {
+      const r = allResults.find(item => item.id === recordId);
+      if (!r || r.cancelled) return;
+      activeModalRecordId = recordId;
+
+      const photoUrl = resolveAthletePhoto(r);
+      const initials = getInitials(r.name);
+      const hasReg = isValidRegNo(r.regNo);
+
+      const photoMarkup = photoUrl
+        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+            onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-xl text-saffron-700\\'>${initials}</span><span class=\\'text-[10px] text-slate-400 mt-1\\'>No Photo</span>'"
+            class="w-full h-full object-cover">`
+        : `<span class="font-display font-extrabold text-xl text-saffron-700">${initials}</span><span class="text-[10px] text-slate-400 mt-1">No Photo</span>`;
+
+      document.getElementById("athlete-modal-body").innerHTML = `
+        <div id="single-card-print" class="space-y-4">
+          <div class="flex items-center gap-4 bg-saffron-50/70 p-3.5 rounded-2xl border border-saffron-200">
+            <div class="w-24 h-28 rounded-xl bg-white border-2 border-saffron-300 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center shadow-sm">
+              ${photoMarkup}
+            </div>
+            <div class="space-y-1 min-w-0">
+              <span class="inline-block bg-athleticNavy text-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                ${escapeHtml(r.rank)} PLACE • BIB #${escapeHtml(r.bib)}
+              </span>
+              <h4 class="font-display text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(r.name)}</h4>
+              <p class="text-xs font-bold text-saffron-700">REG. NO: ${escapeHtml(r.regNo)}</p>
+              <p class="text-xs text-slate-600 font-semibold">${escapeHtml(r.club)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-400 font-bold uppercase text-[10px] block">Age Group</span>
+              <span class="font-extrabold text-slate-800">${escapeHtml(r.group)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-400 font-bold uppercase text-[10px] block">Event / Discipline</span>
+              <span class="font-extrabold text-slate-800">${escapeHtml(r.event)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-amber-700 font-bold uppercase text-[10px] block">Official Performance</span>
+              <span class="font-display font-extrabold text-sm text-saffron-700">${escapeHtml(r.performance)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-emerald-700 font-bold uppercase text-[10px] block">Points Earned</span>
+              <span class="font-display font-extrabold text-sm text-emerald-700">${r.points} Points</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-400 font-bold uppercase text-[10px] block">Father's Name</span>
+              <span class="font-bold text-slate-800">${escapeHtml(r.fatherName)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-400 font-bold uppercase text-[10px] block">Date of Birth</span>
+              <span class="font-bold text-slate-800">${escapeHtml(r.dob)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modal-career-wrap").innerHTML = hasReg
+        ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-extrabold transition">
+             <i class="fa-solid fa-medal"></i>
+             <span>View Full Career Record</span>
+           </a>`
+        : `<a href="registraion.html" class="text-xs font-bold text-saffron-700 hover:text-saffron-900 inline-flex items-center gap-1.5">
+             <i class="fa-solid fa-id-card"></i>
+             <span>Open Registration Portal</span>
+           </a>`;
+
+      const modal = document.getElementById("athlete-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAthleteModal() {
+      activeModalRecordId = null;
+      const modal = document.getElementById("athlete-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function printSingleCard() {
+      const cardEl = document.getElementById("single-card-print");
+      if (!cardEl) return;
+      const origPrintArea = document.getElementById("print-area");
+      const prevId = origPrintArea ? origPrintArea.id : "";
+      if (origPrintArea) origPrintArea.id = "print-area-backup";
+      cardEl.id = "print-area";
+      window.print();
+      cardEl.id = "single-card-print";
+      if (origPrintArea) origPrintArea.id = prevId;
+    }
+
+    document.getElementById("quickSearchInput").addEventListener("input", applyAllFilters);
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      const menu = document.getElementById("mobile-menu");
+      const icon = document.getElementById("mobile-menu-icon");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      icon.classList.toggle("fa-bars", !isHidden);
+      icon.classList.toggle("fa-xmark", isHidden);
+    });
+
+    document.getElementById("athlete-modal").addEventListener("click", (e) => {
+      if (e.target.id === "athlete-modal") closeAthleteModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAthleteModal();
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      loadJsonp(RESULT_2022_SHEET_ID, RESULT_2022_TAB, "SELECT *", "handleResult2022Sheet");
-      loadJsonp(MASTER_SHEET_ID, "PHOTO_INDEX", "SELECT A,B", "handlePhotoIndex2022");
-      loadJsonp(MASTER_SHEET_ID, "MASTER", "SELECT E,I", "handleMasterPhotos2022");
+      loadAllDataSources();
     });
   </script>
 </body>
