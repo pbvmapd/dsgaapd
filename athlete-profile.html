@@ -109,6 +109,10 @@
         </div>
 
         <div class="flex items-center gap-2 no-print">
+          <button type="button" onclick="forceRefreshFromCloud()" title="Force Re-Sync All Years from Google Sheets" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-2 rounded-xl border border-white/25 transition">
+            <i class="fa-solid fa-rotate" id="syncIcon"></i>
+            <span class="hidden sm:inline">Re-Sync</span>
+          </button>
           <a href="index.html" class="inline-flex items-center gap-1.5 bg-white text-saffron-700 hover:bg-saffron-50 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
             <i class="fa-solid fa-house"></i>
             <span>Home</span>
@@ -149,7 +153,7 @@
 
       <div id="statusBar" class="mt-3 text-xs font-semibold text-slate-500 flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-        <span>Loading DSGA Photo Index, Master Roster &amp; 2022–2026 Result Sheets...</span>
+        <span>Loading DSGA Career Archive (2022–2026)...</span>
       </div>
     </section>
 
@@ -272,23 +276,27 @@
     const PHOTO_INDEX_TAB = "PHOTO_INDEX";
     const MASTER_TAB = "MASTER";
 
+    const CACHE_KEY_CAREER = "dsga_career_archive_v3";
+    const CACHE_KEY_PHOTOS = "dsga_photo_index_v2";
+
     const YEAR_SOURCES = [
-      { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tab: "RESULT 2026", query: "SELECT C,D,E,G,H,J,K,L,M,O" },
-      { year: "2025", meet: "10th Chairman Cup (2025)", sheetId: "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4", tab: "RESULT 2025", query: "SELECT C,D,E,G,H,J,K,L,M,O" },
-      { year: "2024", meet: "9th Chairman Cup (2024)",  sheetId: "1AgzwwKEr4zGaPJQF0sGC2SNCJxo0dEOgRdgsXMVNN6Y", tab: "RESULT 2024", query: "SELECT C,D,E,G,H,J,K,L,M,O" },
-      { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", tab: "ENTRY2023",   query: "SELECT M,N,O,Q,R,T,U,V,X,Z" },
-      { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tab: "RESULT",      query: "SELECT A,B,C,E,F,H,I,J,K,M" }
+      { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tabs: ["RESULT 2026"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
+      { year: "2025", meet: "10th Chairman Cup (2025)", sheetId: "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4", tabs: ["RESULT 2025", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
+      { year: "2024", meet: "9th Chairman Cup (2024)",  sheetId: "1AgzwwKEr4zGaPJQF0sGC2SNCJxo0dEOgRdgsXMVNN6Y", tabs: ["RESULT 2024", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
+      { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", tabs: ["RESULT 2023", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
+      { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tabs: ["RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" }
     ];
 
-    const athletesByReg = {};
-    const photoIndexMap = {};   // Primary single photo source: PHOTO_INDEX (Reg. No. -> Drive File ID / URL)
-    const masterPhotoMap = {};  // Secondary fallback from MASTER Col I (Reg. No. -> Drive File ID / URL)
-    const careerRecords = [];
-    const loadedYears = {};
+    let athletesByReg = {};
+    let photoIndexMap = {};
+    let masterPhotoMap = {};
+    let directPhotoMap = {};
+    let careerRecords = [];
     let pendingJobs = 0;
+    let syncTimeoutHandle = null;
 
     function normalizeReg(val) {
-      return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      return String(val || "").trim().replace(/\.0$/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     }
 
     function escapeHtml(str) {
@@ -331,13 +339,15 @@
       return { url: "", fileId: "" };
     }
 
-    // Unified photo lookup by Registration Number from the central photo file (PHOTO_INDEX)
     function getUnifiedPhotoByReg(regKey) {
       if (regKey && photoIndexMap[regKey]) {
         return buildPhotoSource(photoIndexMap[regKey]);
       }
       if (regKey && masterPhotoMap[regKey]) {
         return buildPhotoSource(masterPhotoMap[regKey]);
+      }
+      if (regKey && directPhotoMap[regKey]) {
+        return buildPhotoSource(directPhotoMap[regKey]);
       }
       return { url: "", fileId: "" };
     }
@@ -375,25 +385,78 @@
       return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
     }
 
+    function tryLoadFromLocalCache() {
+      try {
+        const cachedPhotosRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
+        if (cachedPhotosRaw) {
+          const parsedPhotos = JSON.parse(cachedPhotosRaw);
+          if (parsedPhotos && typeof parsedPhotos === "object") {
+            photoIndexMap = parsedPhotos;
+          }
+        }
+
+        const cachedCareerRaw = localStorage.getItem(CACHE_KEY_CAREER);
+        if (!cachedCareerRaw) return false;
+
+        const payload = JSON.parse(cachedCareerRaw);
+        if (!payload || !Array.isArray(payload.records) || payload.records.length === 0) {
+          return false;
+        }
+
+        athletesByReg = payload.athletes || {};
+        masterPhotoMap = payload.masterPhotos || {};
+        directPhotoMap = payload.directPhotos || {};
+        careerRecords = payload.records;
+
+        const photoCount = Object.keys(photoIndexMap).length + Object.keys(directPhotoMap).length;
+        document.getElementById("statusBar").innerHTML =
+          `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Instant Archive (${payload.savedAt || "Cached"}) • ${careerRecords.length} career records (2022–2026)</span>`;
+
+        applyUrlParamOrCurrentInput();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveCareerCache() {
+      try {
+        if (Object.keys(photoIndexMap).length > 0) {
+          localStorage.setItem(CACHE_KEY_PHOTOS, JSON.stringify(photoIndexMap));
+        }
+        localStorage.setItem(CACHE_KEY_CAREER, JSON.stringify({
+          savedAt: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+          athletes: athletesByReg,
+          masterPhotos: masterPhotoMap,
+          directPhotos: directPhotoMap,
+          records: careerRecords
+        }));
+      } catch (e) { /* ignore quota limits */ }
+    }
+
     window.handleMasterRoster = function (res) {
       if (res && res.status === "ok" && res.table) {
         (res.table.rows || []).forEach(row => {
           const c = row.c || [];
-          const name = getCellText(c[3]);
-          const regNo = getCellText(c[4]);
-          const rawPhoto = getCellText(c[8]);
+          const club = getCellText(c[0]);
+          const group = getCellText(c[1]);
+          const name = getCellText(c[2]);
+          const regNo = getCellText(c[3]);
+          const fatherName = getCellText(c[4]);
+          const dob = formatDate(c[5]);
+          const rawPhoto = getCellText(c[6]);
+
           const key = normalizeReg(regNo);
-          if (key && rawPhoto) {
-            masterPhotoMap[key] = rawPhoto;
-          }
-          if (key && name && name.toUpperCase() !== "NAME OF THE COMPETITORS") {
+          if (!key) return;
+          if (rawPhoto) masterPhotoMap[key] = rawPhoto;
+          if (name && name.toUpperCase() !== "NAME OF THE COMPETITORS") {
             athletesByReg[key] = {
-              club: getCellText(c[1]) || "N/A",
-              group: getCellText(c[2]) || "N/A",
+              club: club || "N/A",
+              group: group || "N/A",
               name,
               regNo,
-              fatherName: getCellText(c[5]) || "N/A",
-              dob: formatDate(c[6])
+              fatherName: fatherName || "N/A",
+              dob
             };
           }
         });
@@ -415,92 +478,184 @@
       jobDone();
     };
 
-    function registerYearCallback(src) {
+    function registerYearCallback(src, bypassCdn) {
       const fnName = `handleYearResult_${src.year}`;
-      loadedYears[src.year] = 0;
+      let tabIdx = 0;
+
+      const tryLoadTab = () => {
+        const tabName = src.tabs[tabIdx] || "";
+        sendJsonp(src.sheetId, tabName, src.query, fnName, bypassCdn);
+      };
 
       window[fnName] = function (res) {
-        if (res && res.status === "ok" && res.table) {
-          (res.table.rows || []).forEach(row => {
-            const c = row.c || [];
-            // Projected columns: [group, event, rank, score, unit, name, dob, father, regNo, club]
-            const group = getCellText(c[0]);
-            const event = getCellText(c[1]);
-            const rank = getCellText(c[2]);
-            const scoreVal = getCellText(c[3]);
-            const unitVal = getCellText(c[4]);
-            const name = getCellText(c[5]);
-            const dob = formatDate(c[6]);
-            const father = getCellText(c[7]);
-            const regNo = getCellText(c[8]);
-            const club = getCellText(c[9]);
-
-            const key = normalizeReg(regNo);
-            if (!key || !name) return;
-
-            const upperName = name.toUpperCase();
-            if (
-              upperName === "NAME OF THE COMPETITORS" ||
-              upperName === "EVENT CANCELLED" ||
-              upperName.includes("CHAIRMAN CUP") ||
-              upperName.includes("DSGA, ALIPURDUAR")
-            ) {
-              return;
-            }
-
-            const scoreDisplay = scoreVal
-              ? (unitVal && !/^\d/.test(unitVal) && unitVal.toLowerCase() !== "points" ? `${scoreVal} ${unitVal}` : scoreVal)
-              : "—";
-
-            careerRecords.push({
-              year: src.year,
-              meet: src.meet,
-              regNo,
-              regKey: key,
-              name,
-              group: group || "—",
-              event: event || "—",
-              rank: rank || "—",
-              score: scoreDisplay,
-              dob: dob || "N/A",
-              father: father || "N/A",
-              club: club || "—"
-            });
-            loadedYears[src.year]++;
-          });
+        if (!res || res.status !== "ok" || !res.table || !(res.table.rows || []).length) {
+          if (tabIdx + 1 < src.tabs.length) {
+            tabIdx++;
+            tryLoadTab();
+            return;
+          }
+          jobDone();
+          return;
         }
+
+        let added = 0;
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          // Projected columns: [0:group, 1:event, 2:rank, 3:score, 4:unit, 5:name, 6:dob, 7:father, 8:regNo, 9:photo, 10:club]
+          const group = getCellText(c[0]);
+          const event = getCellText(c[1]);
+          const rank = getCellText(c[2]);
+          const scoreVal = getCellText(c[3]);
+          const unitVal = getCellText(c[4]);
+          const name = getCellText(c[5]);
+          const dob = formatDate(c[6]);
+          const father = getCellText(c[7]);
+          const regNo = getCellText(c[8]);
+          const rawPhoto = getCellText(c[9]);
+          const club = getCellText(c[10]);
+
+          const key = normalizeReg(regNo);
+          if (!key || !name) return;
+
+          const upperName = name.toUpperCase();
+          if (
+            upperName === "NAME OF THE COMPETITORS" ||
+            upperName === "EVENT CANCELLED" ||
+            upperName.includes("CHAIRMAN CUP") ||
+            upperName.includes("DSGA, ALIPURDUAR")
+          ) {
+            return;
+          }
+
+          if (rawPhoto && !directPhotoMap[key]) {
+            directPhotoMap[key] = rawPhoto;
+          }
+
+          const scoreDisplay = scoreVal
+            ? (unitVal && !/^\d/.test(unitVal) && unitVal.toLowerCase() !== "points" ? `${scoreVal} ${unitVal}` : scoreVal)
+            : "—";
+
+          careerRecords.push({
+            year: src.year,
+            meet: src.meet,
+            regNo,
+            regKey: key,
+            name,
+            group: group || "—",
+            event: event || "—",
+            rank: rank || "—",
+            score: scoreDisplay,
+            dob: dob || "N/A",
+            father: father || "N/A",
+            club: club || "—"
+          });
+          added++;
+        });
+
+        if (added === 0 && tabIdx + 1 < src.tabs.length) {
+          tabIdx++;
+          tryLoadTab();
+          return;
+        }
+
         jobDone();
       };
 
-      return fnName;
+      tryLoadTab();
     }
 
-    function sendJsonp(sheetId, tabName, query, handlerName) {
+    function sendJsonp(sheetId, tabName, query, handlerName, bypassCdn) {
+      const oldScript = document.getElementById(`script-${handlerName}`);
+      if (oldScript) oldScript.remove();
+
       const script = document.createElement("script");
+      script.id = `script-${handlerName}`;
+      script.async = true;
       const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
       const tabParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
-      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabParam}tq=${encodeURIComponent(query)}&tqx=${tqx}`;
+      const cacheBuster = bypassCdn ? `&_ts=${Date.now()}` : "";
+      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabParam}tq=${encodeURIComponent(query)}&tqx=${tqx}${cacheBuster}`;
       script.onerror = () => jobDone();
       document.body.appendChild(script);
     }
 
-    function jobDone() {
-      pendingJobs = Math.max(0, pendingJobs - 1);
+    function finishAllLoading(timedOut) {
+      if (syncTimeoutHandle) {
+        clearTimeout(syncTimeoutHandle);
+        syncTimeoutHandle = null;
+      }
+      pendingJobs = 0;
+      const syncIcon = document.getElementById("syncIcon");
+      if (syncIcon) syncIcon.classList.remove("fa-spin");
+
+      saveCareerCache();
+
       const statusEl = document.getElementById("statusBar");
+      if (timedOut && careerRecords.length === 0) {
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Slow network response. Click <strong>Re-Sync</strong> in top bar to retry.</span>`;
+      } else {
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready • ${careerRecords.length} career records loaded (2022–2026)</span>`;
+      }
+
+      applyUrlParamOrCurrentInput();
+    }
+
+    function jobDone() {
+      if (pendingJobs <= 0) return;
+      pendingJobs--;
+      const totalJobs = 2 + YEAR_SOURCES.length;
 
       if (pendingJobs > 0) {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing Photo Index &amp; 2022–2026 results (${YEAR_SOURCES.length + 2 - pendingJobs}/${YEAR_SOURCES.length + 2} sources)...</span>`;
+        document.getElementById("statusBar").innerHTML =
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing Career Archive (${totalJobs - pendingJobs}/${totalJobs} sources)...</span>`;
         return;
       }
 
-      const photoCount = Object.keys(photoIndexMap).length;
-      statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready • ${photoCount} photos in PHOTO_INDEX • ${careerRecords.length} result rows (2022–2026)</span>`;
+      finishAllLoading(false);
+    }
 
+    function fetchAllFromCloud(bypassCdn) {
+      athletesByReg = {};
+      masterPhotoMap = {};
+      directPhotoMap = {};
+      careerRecords = [];
+      if (bypassCdn) photoIndexMap = {};
+
+      const needPhotos = bypassCdn || Object.keys(photoIndexMap).length === 0;
+      pendingJobs = (needPhotos ? 2 : 1) + YEAR_SOURCES.length;
+
+      if (needPhotos) {
+        sendJsonp(MASTER_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A,B", "handlePhotoIndex", bypassCdn);
+      }
+      sendJsonp(MASTER_SHEET_ID, MASTER_TAB, "SELECT B,C,D,E,F,G,I", "handleMasterRoster", bypassCdn);
+
+      YEAR_SOURCES.forEach(src => {
+        registerYearCallback(src, bypassCdn);
+      });
+
+      if (syncTimeoutHandle) clearTimeout(syncTimeoutHandle);
+      syncTimeoutHandle = setTimeout(() => {
+        if (pendingJobs > 0) {
+          finishAllLoading(true);
+        }
+      }, 10000);
+    }
+
+    function forceRefreshFromCloud() {
+      const syncIcon = document.getElementById("syncIcon");
+      if (syncIcon) syncIcon.classList.add("fa-spin");
+      document.getElementById("statusBar").innerHTML =
+        `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Re-syncing latest 2022–2026 records from Google Sheets...</span>`;
+      fetchAllFromCloud(true);
+    }
+
+    function applyUrlParamOrCurrentInput() {
       const paramReg = new URLSearchParams(window.location.search).get("reg");
-      if (paramReg && !document.getElementById("regInput").value) {
-        document.getElementById("regInput").value = paramReg;
+      const inputEl = document.getElementById("regInput");
+      if (paramReg && !inputEl.value) {
+        inputEl.value = paramReg;
         lookupAthlete();
-      } else if (document.getElementById("regInput").value.trim()) {
+      } else if (inputEl.value.trim()) {
         lookupAthlete();
       }
     }
@@ -549,7 +704,6 @@
       document.getElementById("athleteDob").textContent = dob;
       document.getElementById("athleteClub").textContent = club;
 
-      // Single photo source by Registration Number across all years
       const photoSrc = getUnifiedPhotoByReg(key);
       const photoBox = document.getElementById("photoContainer");
       if (photoSrc.url) {
@@ -614,15 +768,15 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      pendingJobs = 2 + YEAR_SOURCES.length;
+      const paramReg = new URLSearchParams(window.location.search).get("reg");
+      if (paramReg) {
+        document.getElementById("regInput").value = paramReg;
+      }
 
-      sendJsonp(MASTER_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A,B", "handlePhotoIndex");
-      sendJsonp(MASTER_SHEET_ID, MASTER_TAB, "SELECT A,B,C,D,E,F,G,H,I", "handleMasterRoster");
-
-      YEAR_SOURCES.forEach(src => {
-        const cbName = registerYearCallback(src);
-        sendJsonp(src.sheetId, src.tab, src.query, cbName);
-      });
+      const loadedFromCache = tryLoadFromLocalCache();
+      if (!loadedFromCache) {
+        fetchAllFromCloud(false);
+      }
     });
   </script>
 </body>

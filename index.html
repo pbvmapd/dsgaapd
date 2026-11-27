@@ -130,7 +130,7 @@
             </div>
         </div>
 
-        <!-- Top Menu Bar: Home, Results (2026-2022 Sub-Menus), Athlete Career Profile, Official Circular, Find Registration No. -->
+        <!-- Top Menu Bar: Home, Results (2026-2022 Archive Sub-Menus), Athlete Career Profile, Official Circular, Find Registration No. -->
         <nav class="bg-white border-t border-saffron-100" aria-label="Main Navigation">
             <div class="max-w-7xl mx-auto px-3 sm:px-4">
                 <div class="hidden lg:flex items-center justify-between py-1.5">
@@ -140,12 +140,12 @@
                             <span>Home</span>
                         </a>
 
-                        <!-- Results Dropdown with All Year Sub-Menus -->
+                        <!-- Results Archive Dropdown (2022–2026) -->
                         <div class="relative" id="results-dropdown-wrapper">
                             <button type="button" id="results-dropdown-btn" aria-expanded="false" aria-haspopup="true"
                                 class="px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5 border border-transparent hover:border-saffron-200">
                                 <i class="fa-solid fa-trophy text-saffron-500"></i>
-                                <span>Results</span>
+                                <span>Results Archive</span>
                                 <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200" id="results-dropdown-chevron"></i>
                             </button>
 
@@ -173,7 +173,7 @@
                             </div>
                         </div>
 
-                        <!-- NEW TAB: Athlete Career Profile (2022 to Latest Results by Reg. No.) -->
+                        <!-- Athlete Career Profile (2022–2026 Archive by Reg. No.) -->
                         <a href="athlete-profile.html" class="px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5 border border-transparent hover:border-saffron-200">
                             <i class="fa-solid fa-medal text-saffron-500"></i>
                             <span>Athlete Career Profile</span>
@@ -196,7 +196,7 @@
                     </span>
                 </div>
 
-                <!-- Mobile Collapsible Menu with Generous Touch Targets -->
+                <!-- Mobile Collapsible Menu -->
                 <div id="mobile-menu" class="hidden lg:hidden py-2.5 space-y-2 border-t border-slate-100">
                     <a href="#home" class="mobile-nav-link flex items-center px-4 py-3 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-700">
                         <i class="fa-solid fa-house w-6 text-saffron-600"></i> Home
@@ -205,7 +205,7 @@
                     <div class="rounded-xl border border-saffron-200 overflow-hidden">
                         <button type="button" id="mobile-results-toggle" aria-expanded="false"
                             class="w-full flex items-center justify-between px-4 py-3 font-bold text-sm text-slate-800 bg-saffron-50/70">
-                            <span><i class="fa-solid fa-trophy text-saffron-500 w-6"></i> Results (2022–2026)</span>
+                            <span><i class="fa-solid fa-trophy text-saffron-500 w-6"></i> Results Archive (2022–2026)</span>
                             <i class="fa-solid fa-chevron-down text-xs text-saffron-600 transition-transform duration-200" id="mobile-results-chevron"></i>
                         </button>
                         <div id="mobile-results-submenu" class="hidden bg-white divide-y divide-slate-100 border-t border-saffron-100 grid grid-cols-1">
@@ -218,7 +218,7 @@
                     </div>
 
                     <a href="athlete-profile.html" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <span><i class="fa-solid fa-medal text-saffron-500 w-6"></i> Athlete Career Profile (2022–Latest)</span>
+                        <span><i class="fa-solid fa-medal text-saffron-500 w-6"></i> Athlete Career Profile (2022–2026)</span>
                         <i class="fa-solid fa-arrow-right text-xs text-saffron-500"></i>
                     </a>
 
@@ -255,13 +255,9 @@
                     <i class="fa-solid fa-id-card text-saffron-400"></i>
                     <span>Find Registration No.</span>
                 </a>
-                <a href="athlete-profile.html" class="inline-flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-xs px-4 py-3 sm:py-2.5 rounded-xl transition">
+                <a href="athlete-profile.html" class="inline-flex items-center justify-center gap-1.5 bg-saffron-500 hover:bg-saffron-600 active:bg-saffron-700 text-white font-bold text-xs px-4 py-3 sm:py-2.5 rounded-xl transition">
                     <i class="fa-solid fa-medal"></i>
                     <span>Athlete Career Profile</span>
-                </a>
-                <a href="result2026.html" class="inline-flex items-center justify-center gap-1.5 bg-saffron-500 hover:bg-saffron-600 active:bg-saffron-700 text-white font-bold text-xs px-4 py-3 sm:py-2.5 rounded-xl transition">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span>2026 Results</span>
                 </a>
             </div>
         </section>
@@ -477,9 +473,9 @@
                 <i class="fa-solid fa-house text-sm mb-0.5"></i>
                 <span>Home</span>
             </a>
-            <a href="result2026.html" class="flex flex-col items-center justify-center py-2 text-slate-700 active:bg-saffron-50 active:text-saffron-600">
-                <i class="fa-solid fa-trophy text-sm mb-0.5 text-saffron-500"></i>
-                <span>2026 Result</span>
+            <a href="#notice" class="flex flex-col items-center justify-center py-2 text-slate-700 active:bg-saffron-50 active:text-saffron-600">
+                <i class="fa-solid fa-bullhorn text-sm mb-0.5 text-saffron-500"></i>
+                <span>Circular</span>
             </a>
             <a href="athlete-profile.html" class="flex flex-col items-center justify-center py-2 text-slate-700 active:bg-saffron-50 active:text-saffron-600">
                 <i class="fa-solid fa-medal text-sm mb-0.5 text-amber-600"></i>

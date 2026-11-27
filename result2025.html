@@ -93,8 +93,8 @@
     <div class="bg-athleticNavy text-slate-200 text-xs py-1.5 px-4 border-b border-saffron-500/40 no-print">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
             <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                <span>Auto-Synced 2025 Championship Result Archive • <strong>DSGA, Alipurduar District</strong></span>
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>2025 Championship Official Archive • <strong>DSGA, Alipurduar District</strong></span>
             </div>
             <div class="flex items-center gap-3 text-slate-300">
                 <span><i class="fa-solid fa-location-dot text-saffron-400 mr-1"></i>Alipurduar District, WB</span>
@@ -128,9 +128,9 @@
                         <i class="fa-solid fa-medal text-saffron-400"></i>
                         <span>Career View</span>
                     </a>
-                    <button type="button" onclick="refreshLiveSheet(true)" title="Sync Latest Results & Photos" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
+                    <button type="button" onclick="forceRefreshFromCloud()" title="Force Re-Sync from Google Sheets" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
                         <i class="fa-solid fa-rotate" id="sync-icon"></i>
-                        <span class="hidden sm:inline">Refresh</span>
+                        <span class="hidden sm:inline">Sync</span>
                     </button>
                     <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
                         <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
@@ -148,11 +148,7 @@
                             <i class="fa-solid fa-house text-saffron-500"></i>
                             <span>Home</span>
                         </a>
-                        <a href="result2026.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-trophy text-saffron-500"></i>
-                            <span>2026</span>
-                            <span class="bg-emerald-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">LIVE</span>
-                        </a>
+                        <a href="result2026.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2026</a>
                         <a href="result2025.html" class="px-3 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-medal text-saffron-500"></i>
                             <span>2025</span>
@@ -172,10 +168,10 @@
 
                     <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
                         <span id="photo-sync-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">
-                            <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Syncing Reg. Photos...
+                            <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Photos Ready
                         </span>
                         <span id="last-updated-text" class="bg-saffron-50 text-saffron-800 border border-saffron-200 px-2.5 py-1 rounded-lg">
-                            <i class="fa-solid fa-database text-saffron-500 mr-1"></i>Connecting 2025 Sheet...
+                            <i class="fa-solid fa-bolt text-saffron-500 mr-1"></i>Loading 2025 Archive...
                         </span>
                     </div>
                 </div>
@@ -342,15 +338,15 @@
             <div class="w-12 h-12 mx-auto rounded-full bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl animate-spin">
                 <i class="fa-solid fa-circle-notch"></i>
             </div>
-            <h3 class="font-display text-lg font-extrabold text-slate-900">Fetching 2025 Official Results &amp; Registration Photos...</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Auto-syncing live records from your 2025 Google Spreadsheet and linking athlete registration photos.</p>
+            <h3 class="font-display text-lg font-extrabold text-slate-900">Loading 2025 Official Results...</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Fetching archived records from 2025 Result Sheet and caching locally for instant future loads.</p>
         </div>
 
         <div id="error-state" class="hidden bg-red-50 rounded-2xl p-6 text-center border border-red-200 space-y-3">
             <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
-            <h3 class="font-display text-base font-extrabold text-red-900" id="error-title">Unable to connect to 2025 Google Sheet</h3>
-            <p class="text-xs sm:text-sm text-red-700 max-w-lg mx-auto" id="error-desc">Please verify your internet connection or sheet sharing permissions and click Retry.</p>
-            <button type="button" onclick="refreshLiveSheet(true)" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">
+            <h3 class="font-display text-base font-extrabold text-red-900" id="error-title">Unable to load 2025 Result Sheet</h3>
+            <p class="text-xs sm:text-sm text-red-700 max-w-lg mx-auto" id="error-desc">Google Sheets took too long to respond or sharing is restricted. Click Retry to connect again.</p>
+            <button type="button" onclick="forceRefreshFromCloud()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">
                 <i class="fa-solid fa-rotate-right mr-1.5"></i>Retry Connection
             </button>
         </div>
@@ -482,7 +478,7 @@
                 <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-11 h-11 rounded-full bg-white p-0.5 object-contain">
                 <div>
                     <p class="font-display font-bold text-white text-sm">District Sports &amp; Games Association, Alipurduar District</p>
-                    <p class="text-slate-400">2025 Athletics Championship Official Results • Auto-Synced Google Sheets</p>
+                    <p class="text-slate-400">2025 Athletics Championship Official Results • Fast Cached Archive</p>
                 </div>
             </div>
             <div class="flex flex-wrap gap-3.5 font-semibold">
@@ -498,14 +494,17 @@
         </div>
     </footer>
 
-    <!-- LIVE GOOGLE SHEETS JSONP & SMART AUTO-SCHEMA ENGINE -->
+    <!-- FAST CACHED + LIGHTWEIGHT GOOGLE SHEETS ENGINE -->
     <script>
         const RESULT_2025_SHEET_ID = "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4";
         const CANDIDATE_2025_TABS = ["RESULT 2025", "FINAL RESULT", "RESULT", "Sheet1", ""];
 
         const REG_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
-        const MASTER_TAB = "MASTER";
         const PHOTO_INDEX_TAB = "PHOTO_INDEX";
+
+        // LocalStorage cache keys (2025 archive rarely changes -> instant load on repeat opens)
+        const CACHE_KEY_RESULTS = "dsga_2025_results_v2";
+        const CACHE_KEY_PHOTOS = "dsga_photo_index_v2";
 
         const GROUP_SORT_ORDER = [
             "14 Y BOYS", "14 Y GIRLS",
@@ -520,10 +519,7 @@
         let allResults = [];
         let filteredResults = [];
         let clubPointRows = [];
-        const photoIdMap = {};
-        const masterPhotoMap = {};
-        const masterProfileMap = {};
-        const namePhotoMap = {};
+        let photoIdMap = {};
         let currentViewMode = "podium";
         let currentSortCol = "group";
         let currentSortAsc = true;
@@ -531,6 +527,8 @@
         let resultSheetLoaded = false;
         let activeModalRecordId = null;
         let tabAttemptIndex = 0;
+        let fetchTimeoutHandle = null;
+        let currentBypassCdn = false;
 
         function getCellText(cell) {
             if (!cell) return "";
@@ -547,10 +545,6 @@
         function isValidRegNo(rawReg) {
             const cleaned = normalizeRegNo(rawReg);
             return cleaned && cleaned !== "N/A" && cleaned !== "--" && cleaned !== "—" && cleaned !== "NIL";
-        }
-
-        function normalizePersonKey(rawName) {
-            return String(rawName || "").trim().toUpperCase().replace(/\s+/g, " ");
         }
 
         function formatCellDate(cell) {
@@ -587,28 +581,20 @@
         function buildDrivePhotoUrl(rawValue) {
             if (!rawValue) return "";
             const fid = extractDriveFileId(rawValue);
-            if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s300`;
+            if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s240`;
             const val = String(rawValue).trim();
             if (val.startsWith("http")) return val;
             return "";
         }
 
         function resolveAthletePhoto(record) {
-            const regKey = normalizeRegNo(record.regNo);
-            if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
-                return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
-            }
-            if (regKey && regKey !== "N/A" && masterPhotoMap[regKey]) {
-                const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey]);
-                if (masterUrl) return masterUrl;
-            }
             if (record.rawPhoto) {
                 const resUrl = buildDrivePhotoUrl(record.rawPhoto);
                 if (resUrl) return resUrl;
             }
-            const nameKey = normalizePersonKey(record.name);
-            if (nameKey && namePhotoMap[nameKey]) {
-                return namePhotoMap[nameKey];
+            const regKey = normalizeRegNo(record.regNo);
+            if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
+                return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s240`;
             }
             return "";
         }
@@ -658,6 +644,61 @@
             return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         }
 
+        // ============================================================
+        // LOCAL CACHE HELPERS (INSTANT LOAD ON REPEAT VISITS)
+        // ============================================================
+        function tryLoadFromLocalCache() {
+            try {
+                const cachedPhotoRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
+                if (cachedPhotoRaw) {
+                    const parsedPhotos = JSON.parse(cachedPhotoRaw);
+                    if (parsedPhotos && typeof parsedPhotos === "object") {
+                        photoIdMap = parsedPhotos;
+                        updatePhotoBadge();
+                    }
+                }
+
+                const cachedResRaw = localStorage.getItem(CACHE_KEY_RESULTS);
+                if (!cachedResRaw) return false;
+
+                const payload = JSON.parse(cachedResRaw);
+                if (!payload || !Array.isArray(payload.results) || payload.results.length === 0) {
+                    return false;
+                }
+
+                allResults = payload.results;
+                clubPointRows = payload.clubs || [];
+                if (payload.title) {
+                    document.getElementById("meet-main-title").textContent = payload.title;
+                }
+                resultSheetLoaded = true;
+                onDataReady(true, payload.savedAt);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function saveResultsToLocalCache(meetTitle) {
+            try {
+                localStorage.setItem(CACHE_KEY_RESULTS, JSON.stringify({
+                    savedAt: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+                    title: meetTitle || "",
+                    results: allResults,
+                    clubs: clubPointRows
+                }));
+            } catch (e) { /* ignore storage quota errors */ }
+        }
+
+        function savePhotosToLocalCache() {
+            try {
+                localStorage.setItem(CACHE_KEY_PHOTOS, JSON.stringify(photoIdMap));
+            } catch (e) { /* ignore storage quota errors */ }
+        }
+
+        // ============================================================
+        // AUTO-SCHEMA DETECTION & JSONP HANDLERS
+        // ============================================================
         function detectColumnMapping(table) {
             const cols = table.cols || [];
             const rows = table.rows || [];
@@ -776,6 +817,10 @@
         }
 
         window.handleResult2025Response = function (response) {
+            if (fetchTimeoutHandle) {
+                clearTimeout(fetchTimeoutHandle);
+                fetchTimeoutHandle = null;
+            }
             const syncIcon = document.getElementById("sync-icon");
 
             if (!response || response.status !== "ok" || !response.table) {
@@ -785,10 +830,12 @@
                     return;
                 }
                 if (syncIcon) syncIcon.classList.remove("fa-spin");
-                showErrorState(
-                    "Could not read 2025 Result Sheet",
-                    "Ensure the Google Sheet is shared as 'Anyone with the link can view' and contains result rows."
-                );
+                if (!resultSheetLoaded) {
+                    showErrorState(
+                        "Could not read 2025 Result Sheet",
+                        "Ensure the Google Sheet is shared as 'Anyone with the link can view' and contains result rows."
+                    );
+                }
                 return;
             }
 
@@ -842,8 +889,6 @@
                         rank,
                         rankOrder,
                         bib: bib || "—",
-                        scoreVal,
-                        scoreUnit,
                         performance,
                         record: dsgaRecord,
                         name: athleteName,
@@ -881,7 +926,9 @@
                     return;
                 }
                 if (syncIcon) syncIcon.classList.remove("fa-spin");
-                showErrorState("No result rows found in 2025 Sheet", "The sheet loaded, but no valid result entries were detected.");
+                if (!resultSheetLoaded) {
+                    showErrorState("No result rows found in 2025 Sheet", "The sheet loaded, but no valid result entries were detected.");
+                }
                 return;
             }
 
@@ -892,105 +939,78 @@
                 b.total - a.total || b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze || a.club.localeCompare(b.club)
             );
             clubPointRows = sortedUnits.map((u, idx) => ({ rank: idx + 1, ...u }));
-
             resultSheetLoaded = true;
-            onDataReady();
+
+            saveResultsToLocalCache(detectedTitle);
+            onDataReady(false);
         };
 
         window.handlePhotoIndexResponse = function (response) {
-            if (response && response.status === "ok" && response.table) {
-                const rows = response.table.rows || [];
-                for (let i = 0; i < rows.length; i++) {
-                    const c = rows[i].c || [];
-                    const regNo = normalizeRegNo(getCellText(c[0]));
-                    const fileId = extractDriveFileId(getCellText(c[1]));
-                    if (regNo && fileId) {
-                        photoIdMap[regNo] = fileId;
-                    }
+            if (!response || response.status !== "ok" || !response.table) return;
+            const rows = response.table.rows || [];
+            const nextMap = {};
+            for (let i = 0; i < rows.length; i++) {
+                const c = rows[i].c || [];
+                const regNo = normalizeRegNo(getCellText(c[0]));
+                const fileId = extractDriveFileId(getCellText(c[1]));
+                if (regNo && fileId) {
+                    nextMap[regNo] = fileId;
                 }
             }
-            onPhotoMapUpdated();
-        };
-
-        window.handleMasterRegResponse = function (response) {
-            if (response && response.status === "ok" && response.table) {
-                const rows = response.table.rows || [];
-                for (let i = 0; i < rows.length; i++) {
-                    const c = rows[i].c || [];
-                    const name = getCellText(c[3]);
-                    const regNo = normalizeRegNo(getCellText(c[4]));
-                    if (!regNo || name.toUpperCase() === "NAME OF THE COMPETITORS") continue;
-
-                    const rawPhoto = getCellText(c[8]);
-                    if (rawPhoto) {
-                        masterPhotoMap[regNo] = rawPhoto;
-                    }
-
-                    const resolvedPhoto = (photoIdMap[regNo] ? `https://lh3.googleusercontent.com/d/${photoIdMap[regNo]}=s300` : "") || buildDrivePhotoUrl(rawPhoto);
-                    const normName = normalizePersonKey(name);
-                    if (normName && resolvedPhoto && !namePhotoMap[normName]) {
-                        namePhotoMap[normName] = resolvedPhoto;
-                    }
-
-                    masterProfileMap[regNo] = {
-                        name,
-                        fatherName: getCellText(c[5]),
-                        dob: formatCellDate(c[6]),
-                        club: getCellText(c[1])
-                    };
+            if (Object.keys(nextMap).length > 0) {
+                photoIdMap = nextMap;
+                savePhotosToLocalCache();
+                updatePhotoBadge();
+                if (resultSheetLoaded) {
+                    applyAllFilters();
+                    if (activeModalRecordId !== null) openAthleteModal(activeModalRecordId);
                 }
             }
-            onPhotoMapUpdated();
         };
 
-        function onPhotoMapUpdated() {
-            const indexCount = Object.keys(photoIdMap).length;
-            const masterCount = Object.keys(masterPhotoMap).length;
+        function updatePhotoBadge() {
+            const count = Object.keys(photoIdMap).length;
             const badge = document.getElementById("photo-sync-badge");
-
-            if (badge && (indexCount > 0 || masterCount > 0)) {
-                const totalMapped = Math.max(indexCount, masterCount);
+            if (badge && count > 0) {
                 badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg";
-                badge.innerHTML = `<i class="fa-solid fa-camera text-emerald-600 mr-1"></i>${totalMapped} Reg. Photos Linked`;
-            }
-
-            if (resultSheetLoaded && Object.keys(masterProfileMap).length > 0) {
-                allResults.forEach((r) => {
-                    const regKey = normalizeRegNo(r.regNo);
-                    const profile = masterProfileMap[regKey];
-                    if (profile) {
-                        if ((!r.fatherName || r.fatherName === "N/A") && profile.fatherName) {
-                            r.fatherName = profile.fatherName;
-                        }
-                        if ((!r.dob || r.dob === "N/A") && profile.dob && profile.dob !== "N/A") {
-                            r.dob = profile.dob;
-                        }
-                    }
-                });
-            }
-
-            if (resultSheetLoaded) {
-                applyAllFilters();
-                if (activeModalRecordId !== null) {
-                    openAthleteModal(activeModalRecordId);
-                }
+                badge.innerHTML = `<i class="fa-solid fa-camera text-emerald-600 mr-1"></i>${count} Photos Linked`;
             }
         }
 
-        function loadJsonpQuery(sheetId, tabName, query, handlerName, isPrimary) {
+        function loadJsonpQuery(sheetId, tabName, query, handlerName, isPrimary, bypassCdn) {
             const oldScript = document.getElementById(`script-${handlerName}`);
             if (oldScript) oldScript.remove();
 
             const script = document.createElement("script");
             script.id = `script-${handlerName}`;
+            script.async = true;
             const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
             const sheetParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
-            script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${sheetParam}tq=${encodeURIComponent(query)}&tqx=${tqx}&_ts=${Date.now()}`;
-            script.onerror = function () {
-                if (isPrimary) {
+            const cacheBuster = bypassCdn ? `&_ts=${Date.now()}` : "";
+            script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${sheetParam}tq=${encodeURIComponent(query)}&tqx=${tqx}${cacheBuster}`;
+
+            if (isPrimary) {
+                if (fetchTimeoutHandle) clearTimeout(fetchTimeoutHandle);
+                fetchTimeoutHandle = setTimeout(() => {
                     const syncIcon = document.getElementById("sync-icon");
                     if (syncIcon) syncIcon.classList.remove("fa-spin");
-                    showErrorState("Network Error", "Could not connect to Google Sheets servers. Check your internet connection.");
+                    if (!resultSheetLoaded) {
+                        showErrorState(
+                            "Sheet Request Timed Out",
+                            "Google Sheets took longer than 10 seconds to respond. Please click Retry."
+                        );
+                    }
+                }, 10000);
+            }
+
+            script.onerror = function () {
+                if (isPrimary) {
+                    if (fetchTimeoutHandle) clearTimeout(fetchTimeoutHandle);
+                    const syncIcon = document.getElementById("sync-icon");
+                    if (syncIcon) syncIcon.classList.remove("fa-spin");
+                    if (!resultSheetLoaded) {
+                        showErrorState("Network Error", "Could not connect to Google Sheets servers. Check your internet connection.");
+                    }
                 }
             };
             document.body.appendChild(script);
@@ -998,23 +1018,26 @@
 
         function load2025SheetAttempt() {
             const tabName = CANDIDATE_2025_TABS[tabAttemptIndex] || "";
-            loadJsonpQuery(RESULT_2025_SHEET_ID, tabName, "SELECT *", "handleResult2025Response", true);
+            loadJsonpQuery(RESULT_2025_SHEET_ID, tabName, "SELECT *", "handleResult2025Response", true, currentBypassCdn);
         }
 
-        function loadAllDataSources() {
+        function fetchFromGoogleSheets(bypassCdn) {
+            currentBypassCdn = bypassCdn;
             tabAttemptIndex = 0;
             load2025SheetAttempt();
-            loadJsonpQuery(REG_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A, B", "handlePhotoIndexResponse", false);
-            loadJsonpQuery(REG_SHEET_ID, MASTER_TAB, "SELECT A, B, C, D, E, F, G, H, I", "handleMasterRegResponse", false);
+
+            if (bypassCdn || Object.keys(photoIdMap).length === 0) {
+                loadJsonpQuery(REG_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A, B", "handlePhotoIndexResponse", false, bypassCdn);
+            }
         }
 
-        function refreshLiveSheet(manual = false) {
+        function forceRefreshFromCloud() {
             const syncIcon = document.getElementById("sync-icon");
             if (syncIcon) syncIcon.classList.add("fa-spin");
-            if (manual) {
-                document.getElementById("error-state").classList.add("hidden");
-            }
-            loadAllDataSources();
+            document.getElementById("error-state").classList.add("hidden");
+            document.getElementById("last-updated-text").innerHTML =
+                `<i class="fa-solid fa-rotate fa-spin text-saffron-500 mr-1"></i>Syncing from Google Sheet...`;
+            fetchFromGoogleSheets(true);
         }
 
         function showErrorState(title, desc) {
@@ -1027,14 +1050,20 @@
             errEl.classList.remove("hidden");
         }
 
-        function onDataReady() {
+        // ============================================================
+        // INITIALIZE STATS, DROPDOWNS & VIEWS
+        // ============================================================
+        function onDataReady(fromCache, savedDateLabel) {
             document.getElementById("loading-state").classList.add("hidden");
             document.getElementById("error-state").classList.add("hidden");
 
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-            document.getElementById("last-updated-text").innerHTML =
-                `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Synced at ${timeStr}`;
+            const statusEl = document.getElementById("last-updated-text");
+            if (fromCache) {
+                statusEl.innerHTML = `<i class="fa-solid fa-bolt text-emerald-500 mr-1"></i>Instant Archive (${savedDateLabel || "Cached"})`;
+            } else {
+                const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Synced at ${timeStr}`;
+            }
 
             const uniqueEvents = new Set(allResults.map(r => `${r.group}||${r.event}`));
             const uniqueClubs = new Set(allResults.map(r => r.club).filter(c => c && c !== "Unattached"));
@@ -1162,7 +1191,7 @@
         function renderActiveFilterChips(group, event, club, rank, query) {
             const container = document.getElementById("active-filter-chips");
             const photosInFiltered = filteredResults.filter(r => Boolean(resolveAthletePhoto(r))).length;
-            let html = `<span class="font-bold text-slate-700 mr-1">Showing <span class="text-saffron-600">${filteredResults.length}</span> of ${allResults.length} results <span class="text-slate-400 font-semibold">(${photosInFiltered} with Reg. Photo)</span></span>`;
+            let html = `<span class="font-bold text-slate-700 mr-1">Showing <span class="text-saffron-600">${filteredResults.length}</span> of ${allResults.length} results <span class="text-slate-400 font-semibold">(${photosInFiltered} with Photo)</span></span>`;
 
             const addChip = (label, clearAction) => {
                 html += `
@@ -1179,7 +1208,7 @@
             if (event !== "ALL") addChip(`Event: ${event}`, "clearSingleFilter('eventSelect')");
             if (club !== "ALL") addChip(`Unit: ${club}`, "clearSingleFilter('clubSelect')");
             if (rank !== "ALL") addChip(`Pos: ${rank}`, "clearSingleFilter('rankSelect')");
-            if (photoOnlyFilter) addChip("With Reg. Photo", "togglePhotoOnlyFilter()");
+            if (photoOnlyFilter) addChip("With Photo", "togglePhotoOnlyFilter()");
             if (query) addChip(`Search: "${query}"`, "clearQuickSearch()");
 
             container.innerHTML = html;
@@ -1220,16 +1249,12 @@
 
             document.querySelectorAll(".view-tab-btn").forEach(btn => {
                 const isActive = btn.dataset.view === mode;
-                if (isActive) {
-                    btn.className = "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition";
-                } else {
-                    btn.className = "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition";
-                }
+                btn.className = isActive
+                    ? "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition"
+                    : "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition";
             });
 
-            const filterControls = document.getElementById("athlete-filter-controls");
-            filterControls.classList.toggle("hidden", mode === "clubtable");
-
+            document.getElementById("athlete-filter-controls").classList.toggle("hidden", mode === "clubtable");
             renderCurrentView();
         }
 
@@ -1358,7 +1383,7 @@
                     }
 
                     const avatarHtml = photoUrl
-                        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(ath.name)}" referrerpolicy="no-referrer"
+                        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(ath.name)}" loading="lazy" referrerpolicy="no-referrer"
                             onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-sm text-saffron-700\\'>${initials}</span><span class=\\'text-[9px] text-slate-400 mt-0.5\\'>No Photo</span>'"
                             class="w-full h-full object-cover block">`
                         : `<span class="font-display font-extrabold text-sm text-saffron-700">${initials}</span><span class="text-[9px] text-slate-400 mt-0.5">No Photo</span>`;
@@ -1468,7 +1493,7 @@
                 const hasReg = isValidRegNo(r.regNo);
 
                 const photoCellHtml = photoUrl
-                    ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+                    ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" loading="lazy" referrerpolicy="no-referrer"
                         onerror="this.parentElement.innerHTML='<span class=\\'font-bold text-[10px] text-saffron-700\\'>${initials}</span>'"
                         class="w-full h-full object-cover">`
                     : `<span class="font-bold text-[10px] text-saffron-700">${initials}</span>`;
@@ -1564,6 +1589,9 @@
             applyAllFilters();
         }
 
+        // ============================================================
+        // OFFICIAL RECORD CARD MODAL
+        // ============================================================
         function openAthleteModal(recordId) {
             const r = allResults.find(item => item.id === recordId);
             if (!r) return;
@@ -1658,30 +1686,6 @@
             if (origPrintArea) origPrintArea.id = prevId;
         }
 
-        function exportFilteredCsv() {
-            if (filteredResults.length === 0) return;
-            const headers = ["Group", "Event", "Rank", "Bib No", "Competitor Name", "Reg No", "Father Name", "DOB", "Club/School", "Performance", "Points"];
-            const csvRows = [headers.join(",")];
-
-            filteredResults.forEach(r => {
-                const row = [
-                    r.group, r.event, r.rank, r.bib, r.name,
-                    r.regNo, r.fatherName, r.dob, r.club, r.performance, r.points
-                ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
-                csvRows.push(row.join(","));
-            });
-
-            const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "DSGA_Alipurduar_2025_Athletics_Results.csv";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
         document.getElementById("quickSearchInput").addEventListener("input", applyAllFilters);
 
         document.getElementById("mobile-menu-btn").addEventListener("click", () => {
@@ -1702,9 +1706,13 @@
         });
 
         window.addEventListener("DOMContentLoaded", () => {
-            loadAllDataSources();
+            // 1. Load instantly from local cache if available
+            const loadedFromCache = tryLoadFromLocalCache();
+            // 2. If not cached yet, fetch via Google CDN without cache-buster
+            if (!loadedFromCache) {
+                fetchFromGoogleSheets(false);
+            }
         });
     </script>
 </body>
 </html>
-```[cite: 4]

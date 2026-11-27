@@ -93,8 +93,8 @@
     <div class="bg-athleticNavy text-slate-200 text-xs py-1.5 px-4 border-b border-saffron-500/40 no-print">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 text-center sm:text-left">
             <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Live 2026 Championship Result Portal • <strong>DSGA, Alipurduar District</strong></span>
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>2026 Championship Official Archive • <strong>DSGA, Alipurduar District</strong></span>
             </div>
             <div class="flex items-center gap-3 text-slate-300">
                 <span><i class="fa-solid fa-location-dot text-saffron-400 mr-1"></i>Parade Ground, Alipurduar</span>
@@ -128,9 +128,9 @@
                         <i class="fa-solid fa-medal text-saffron-400"></i>
                         <span>Career View</span>
                     </a>
-                    <button type="button" onclick="refreshLiveSheet(true)" title="Sync Latest Results & Photos" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
+                    <button type="button" onclick="forceRefreshFromCloud()" title="Force Re-Sync from Google Sheets" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition border border-white/25">
                         <i class="fa-solid fa-rotate" id="sync-icon"></i>
-                        <span class="hidden sm:inline">Refresh</span>
+                        <span class="hidden sm:inline">Sync</span>
                     </button>
                     <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition">
                         <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
@@ -151,7 +151,6 @@
                         <a href="result2026.html" class="px-3 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
                             <i class="fa-solid fa-trophy text-saffron-500"></i>
                             <span>2026</span>
-                            <span class="bg-emerald-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">LIVE</span>
                         </a>
                         <a href="result2025.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2025</a>
                         <a href="result2024.html" class="px-3 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition">2024</a>
@@ -169,10 +168,10 @@
 
                     <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
                         <span id="photo-sync-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">
-                            <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Syncing Reg. Photos...
+                            <i class="fa-solid fa-camera text-saffron-500 mr-1"></i>Photos Ready
                         </span>
                         <span id="last-updated-text" class="bg-saffron-50 text-saffron-800 border border-saffron-200 px-2.5 py-1 rounded-lg">
-                            <i class="fa-solid fa-database text-saffron-500 mr-1"></i>Connected to RESULT 2026
+                            <i class="fa-solid fa-bolt text-saffron-500 mr-1"></i>Loading 2026 Archive...
                         </span>
                     </div>
                 </div>
@@ -317,7 +316,7 @@
                 <!-- Active Filter Chips, Photo Toggle & Match Counter Row -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
                     <div class="flex flex-wrap items-center gap-1.5" id="active-filter-chips">
-                        <span class="font-bold text-slate-700" id="match-count-label">Loading results...</span>
+                        <span class="font-bold text-slate-700" id="match-count-label">Loading 2026 results...</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" id="photoOnlyToggleBtn" onclick="togglePhotoOnlyFilter()" aria-pressed="false"
@@ -339,15 +338,15 @@
             <div class="w-12 h-12 mx-auto rounded-full bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl animate-spin">
                 <i class="fa-solid fa-circle-notch"></i>
             </div>
-            <h3 class="font-display text-lg font-extrabold text-slate-900">Fetching 2026 Official Results &amp; Registration Photos...</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Syncing live records from Google Sheets (RESULT 2026) and matching athlete registration photos.</p>
+            <h3 class="font-display text-lg font-extrabold text-slate-900">Loading 2026 Official Results...</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Fetching archived records from RESULT 2026 and caching locally for instant future loads.</p>
         </div>
 
         <div id="error-state" class="hidden bg-red-50 rounded-2xl p-6 text-center border border-red-200 space-y-3">
             <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
-            <h3 class="font-display text-base font-extrabold text-red-900" id="error-title">Unable to connect to Google Sheet</h3>
-            <p class="text-xs sm:text-sm text-red-700 max-w-lg mx-auto" id="error-desc">Please verify your internet connection or sheet sharing permissions and click Retry.</p>
-            <button type="button" onclick="refreshLiveSheet(true)" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">
+            <h3 class="font-display text-base font-extrabold text-red-900" id="error-title">Unable to load RESULT 2026</h3>
+            <p class="text-xs sm:text-sm text-red-700 max-w-lg mx-auto" id="error-desc">Google Sheets took too long to respond or sharing is restricted. Click Retry to connect again.</p>
+            <button type="button" onclick="forceRefreshFromCloud()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow">
                 <i class="fa-solid fa-rotate-right mr-1.5"></i>Retry Connection
             </button>
         </div>
@@ -485,7 +484,7 @@
                 <img src="logo.png" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
                 <div>
                     <p class="font-display font-bold text-white text-sm">District Sports &amp; Games Association, Alipurduar District</p>
-                    <p class="text-slate-400">11th Chairman Cup Inter Club Athletics Competition 2026 • Live Google Sheets Sync</p>
+                    <p class="text-slate-400">11th Chairman Cup Inter Club Athletics Competition 2026 • Fast Cached Archive</p>
                 </div>
             </div>
             <div class="flex flex-wrap gap-3.5 font-semibold">
@@ -501,15 +500,15 @@
         </div>
     </footer>
 
-    <!-- LIVE GOOGLE SHEETS JSONP & FILTERING ENGINE -->
+    <!-- FAST CACHED + LIGHTWEIGHT GOOGLE SHEETS ENGINE -->
     <script>
         const RESULT_SHEET_ID = "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0";
         const RESULT_TAB = "RESULT 2026";
-        const ENTRY_TAB = "ENTRY 2026";
-
         const REG_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
-        const MASTER_TAB = "MASTER";
         const PHOTO_INDEX_TAB = "PHOTO_INDEX";
+
+        const CACHE_KEY_RESULTS = "dsga_2026_results_v3";
+        const CACHE_KEY_PHOTOS = "dsga_photo_index_v2";
 
         const GROUP_SORT_ORDER = [
             "14 Y BOYS", "14 Y GIRLS",
@@ -522,26 +521,19 @@
         let allResults = [];
         let filteredResults = [];
         let clubPointRows = [];
-        const photoIdMap = {};
-        const masterPhotoMap = {};
-        const masterProfileMap = {};
-        const namePhotoMap = {};
-        const entryPhotoMap = {};
+        let photoIdMap = {};
         let currentViewMode = "podium";
         let currentSortCol = "group";
         let currentSortAsc = true;
         let photoOnlyFilter = false;
         let resultSheetLoaded = false;
         let activeModalRecordId = null;
+        let fetchTimeoutHandle = null;
 
         function getCellText(cell) {
             if (!cell) return "";
-            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") {
-                return String(cell.f).trim();
-            }
-            if (cell.v !== undefined && cell.v !== null) {
-                return String(cell.v).trim();
-            }
+            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
+            if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
             return "";
         }
 
@@ -558,10 +550,6 @@
         function isValidRegNo(rawReg) {
             const cleaned = normalizeRegNo(rawReg);
             return cleaned && cleaned !== "N/A" && cleaned !== "--" && cleaned !== "—" && cleaned !== "NIL";
-        }
-
-        function normalizePersonKey(rawName) {
-            return String(rawName || "").trim().toUpperCase().replace(/\s+/g, " ");
         }
 
         function formatCellDate(cell) {
@@ -598,32 +586,20 @@
         function buildDrivePhotoUrl(rawValue) {
             if (!rawValue) return "";
             const fid = extractDriveFileId(rawValue);
-            if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s300`;
+            if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s240`;
             const val = String(rawValue).trim();
             if (val.startsWith("http")) return val;
             return "";
         }
 
         function resolveAthletePhoto(record) {
-            const regKey = normalizeRegNo(record.regNo);
-
-            if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
-                return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
-            }
-            if (regKey && regKey !== "N/A" && masterPhotoMap[regKey]) {
-                const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey]);
-                if (masterUrl) return masterUrl;
-            }
             if (record.rawPhoto) {
                 const resUrl = buildDrivePhotoUrl(record.rawPhoto);
                 if (resUrl) return resUrl;
             }
-            if (regKey && regKey !== "N/A" && entryPhotoMap[regKey]) {
-                return `https://lh3.googleusercontent.com/d/${entryPhotoMap[regKey]}=s300`;
-            }
-            const nameKey = normalizePersonKey(record.name);
-            if (nameKey && namePhotoMap[nameKey]) {
-                return namePhotoMap[nameKey];
+            const regKey = normalizeRegNo(record.regNo);
+            if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
+                return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s240`;
             }
             return "";
         }
@@ -661,9 +637,930 @@
             return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         }
 
+        function tryLoadFromLocalCache() {
+            try {
+                const cachedPhotoRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
+                if (cachedPhotoRaw) {
+                    const parsedPhotos = JSON.parse(cachedPhotoRaw);
+                    if (parsedPhotos && typeof parsedPhotos === "object") {
+                        photoIdMap = parsedPhotos;
+                        updatePhotoBadge();
+                    }
+                }
+
+                const cachedResRaw = localStorage.getItem(CACHE_KEY_RESULTS);
+                if (!cachedResRaw) return false;
+
+                const payload = JSON.parse(cachedResRaw);
+                if (!payload || !Array.isArray(payload.results) || payload.results.length === 0) {
+                    return false;
+                }
+
+                allResults = payload.results;
+                clubPointRows = payload.clubs || [];
+                resultSheetLoaded = true;
+                onDataReady(true, payload.savedAt);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function saveResultsToLocalCache() {
+            try {
+                localStorage.setItem(CACHE_KEY_RESULTS, JSON.stringify({
+                    savedAt: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+                    results: allResults,
+                    clubs: clubPointRows
+                }));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
+        function savePhotosToLocalCache() {
+            try {
+                localStorage.setItem(CACHE_KEY_PHOTOS, JSON.stringify(photoIdMap));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
         window.handleResult2026Response = function (response) {
+            if (fetchTimeoutHandle) {
+                clearTimeout(fetchTimeoutHandle);
+                fetchTimeoutHandle = null;
+            }
             const syncIcon = document.getElementById("sync-icon");
             if (syncIcon) syncIcon.classList.remove("fa-spin");
 
             if (!response || response.status !== "ok" || !response.table) {
-                showErrorState(
+                if (!resultSheetLoaded) {
+                    showErrorState(
+                        "Could not read RESULT 2026 sheet",
+                        "Ensure the Google Sheet is shared as 'Anyone with the link can view' and click Retry."
+                    );
+                }
+                return;
+            }
+
+            const rows = response.table.rows || [];
+            const parsedResults = [];
+            const parsedClubs = [];
+
+            for (let i = 0; i < rows.length; i++) {
+                const c = rows[i].c || [];
+
+                const group = getCellText(c[0]);
+                const eventName = getCellText(c[1]);
+                const rank = getCellText(c[2]).toUpperCase();
+                const bib = getCellText(c[3]);
+                const scoreVal = getCellText(c[4]);
+                const scoreUnit = getCellText(c[5]);
+                const dsgaRecord = getCellText(c[6]);
+                const athleteName = getCellText(c[7]);
+                const dob = formatCellDate(c[8]);
+                const fatherName = getCellText(c[9]);
+                const regNo = getCellText(c[10]);
+                const rawPhoto = getCellText(c[11]);
+                const clubName = getCellText(c[12]);
+                const pointsRaw = getCellText(c[13]);
+
+                const isHeaderRow =
+                    group.toUpperCase() === "GROUP" ||
+                    athleteName.toUpperCase() === "NAME OF THE COMPETITORS" ||
+                    group.toUpperCase().includes("FINAL RESULT") ||
+                    group.toUpperCase().includes("DSGA, ALIPURDUAR");
+
+                if (!isHeaderRow && group && eventName && athleteName) {
+                    const rankOrder = getRankOrder(rank);
+                    const performance = [scoreVal, scoreUnit].filter(Boolean).join(" ").trim() || "—";
+                    const pts = getPointsForRank(rankOrder, pointsRaw);
+
+                    parsedResults.push({
+                        id: parsedResults.length + 1,
+                        group: group.toUpperCase(),
+                        event: eventName.toUpperCase(),
+                        rank: rank || `${rankOrder}`,
+                        rankOrder,
+                        bib: bib || "—",
+                        performance,
+                        record: dsgaRecord,
+                        name: athleteName,
+                        dob: dob || "N/A",
+                        fatherName: fatherName || "N/A",
+                        regNo: regNo || "N/A",
+                        rawPhoto,
+                        club: clubName || "Unattached",
+                        points: pts
+                    });
+                }
+
+                const clubRankText = getCellText(c[14]);
+                const tableClubName = getCellText(c[15]);
+                const isClubHeader =
+                    clubRankText.toUpperCase() === "RANK" ||
+                    tableClubName.toUpperCase() === "CLUB" ||
+                    tableClubName.toUpperCase().includes("CLUB WISE POINT TABLE");
+
+                if (!isClubHeader && tableClubName && /^\d+$/.test(clubRankText)) {
+                    const toNum = (idx) => {
+                        const v = parseFloat(getCellRaw(c[idx]));
+                        return isNaN(v) ? 0 : v;
+                    };
+                    parsedClubs.push({
+                        rank: parseInt(clubRankText, 10),
+                        club: tableClubName,
+                        p14B: toNum(16),
+                        p14G: toNum(17),
+                        p16B: toNum(18),
+                        p16G: toNum(19),
+                        p18B: toNum(20),
+                        p18G: toNum(21),
+                        p20B: toNum(22),
+                        p20G: toNum(23),
+                        pMen: toNum(24),
+                        pWomen: toNum(25),
+                        total: toNum(26)
+                    });
+                }
+            }
+
+            if (parsedResults.length === 0) {
+                if (!resultSheetLoaded) {
+                    showErrorState("No result rows found in RESULT 2026", "The sheet loaded, but no valid result entries were detected.");
+                }
+                return;
+            }
+
+            allResults = parsedResults;
+            clubPointRows = parsedClubs.sort((a, b) => a.rank - b.rank || b.total - a.total);
+            resultSheetLoaded = true;
+
+            saveResultsToLocalCache();
+            onDataReady(false);
+        };
+
+        window.handlePhotoIndexResponse = function (response) {
+            if (!response || response.status !== "ok" || !response.table) return;
+            const rows = response.table.rows || [];
+            const nextMap = {};
+            for (let i = 0; i < rows.length; i++) {
+                const c = rows[i].c || [];
+                const regNo = normalizeRegNo(getCellText(c[0]));
+                const fileId = extractDriveFileId(getCellText(c[1]));
+                if (regNo && fileId) {
+                    nextMap[regNo] = fileId;
+                }
+            }
+            if (Object.keys(nextMap).length > 0) {
+                photoIdMap = nextMap;
+                savePhotosToLocalCache();
+                updatePhotoBadge();
+                if (resultSheetLoaded) {
+                    applyAllFilters();
+                    if (activeModalRecordId !== null) openAthleteModal(activeModalRecordId);
+                }
+            }
+        };
+
+        function updatePhotoBadge() {
+            const count = Object.keys(photoIdMap).length;
+            const badge = document.getElementById("photo-sync-badge");
+            if (badge && count > 0) {
+                badge.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg";
+                badge.innerHTML = `<i class="fa-solid fa-camera text-emerald-600 mr-1"></i>${count} Photos Linked`;
+            }
+        }
+
+        function loadJsonpQuery(sheetId, tabName, query, handlerName, isPrimary, bypassCdn) {
+            const oldScript = document.getElementById(`script-${handlerName}`);
+            if (oldScript) oldScript.remove();
+
+            const script = document.createElement("script");
+            script.id = `script-${handlerName}`;
+            script.async = true;
+            const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
+            const cacheBuster = bypassCdn ? `&_ts=${Date.now()}` : "";
+            script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(tabName)}&tq=${encodeURIComponent(query)}&tqx=${tqx}${cacheBuster}`;
+
+            if (isPrimary) {
+                if (fetchTimeoutHandle) clearTimeout(fetchTimeoutHandle);
+                fetchTimeoutHandle = setTimeout(() => {
+                    const syncIcon = document.getElementById("sync-icon");
+                    if (syncIcon) syncIcon.classList.remove("fa-spin");
+                    if (!resultSheetLoaded) {
+                        showErrorState(
+                            "Sheet Request Timed Out",
+                            "Google Sheets took longer than 10 seconds to respond. Please click Retry."
+                        );
+                    }
+                }, 10000);
+            }
+
+            script.onerror = function () {
+                if (isPrimary) {
+                    if (fetchTimeoutHandle) clearTimeout(fetchTimeoutHandle);
+                    const syncIcon = document.getElementById("sync-icon");
+                    if (syncIcon) syncIcon.classList.remove("fa-spin");
+                    if (!resultSheetLoaded) {
+                        showErrorState("Network Error", "Could not connect to Google Sheets servers. Check your internet connection.");
+                    }
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        function fetchFromGoogleSheets(bypassCdn) {
+            const compactResultQuery = "SELECT C,D,E,F,G,H,I,J,K,L,M,N,O,Q,S,T,U,V,W,X,Y,Z,AA,AB,AC,AD,AE";
+            loadJsonpQuery(RESULT_SHEET_ID, RESULT_TAB, compactResultQuery, "handleResult2026Response", true, bypassCdn);
+
+            if (bypassCdn || Object.keys(photoIdMap).length === 0) {
+                loadJsonpQuery(REG_SHEET_ID, PHOTO_INDEX_TAB, "SELECT A, B", "handlePhotoIndexResponse", false, bypassCdn);
+            }
+        }
+
+        function forceRefreshFromCloud() {
+            const syncIcon = document.getElementById("sync-icon");
+            if (syncIcon) syncIcon.classList.add("fa-spin");
+            document.getElementById("error-state").classList.add("hidden");
+            document.getElementById("last-updated-text").innerHTML =
+                `<i class="fa-solid fa-rotate fa-spin text-saffron-500 mr-1"></i>Syncing from Google Sheet...`;
+            fetchFromGoogleSheets(true);
+        }
+
+        function showErrorState(title, desc) {
+            document.getElementById("loading-state").classList.add("hidden");
+            document.getElementById("podium-view-container").classList.add("hidden");
+            document.getElementById("table-view-container").classList.add("hidden");
+            const errEl = document.getElementById("error-state");
+            document.getElementById("error-title").textContent = title;
+            document.getElementById("error-desc").textContent = desc;
+            errEl.classList.remove("hidden");
+        }
+
+        function onDataReady(fromCache, savedDateLabel) {
+            document.getElementById("loading-state").classList.add("hidden");
+            document.getElementById("error-state").classList.add("hidden");
+
+            const statusEl = document.getElementById("last-updated-text");
+            if (fromCache) {
+                statusEl.innerHTML = `<i class="fa-solid fa-bolt text-emerald-500 mr-1"></i>Instant Archive (${savedDateLabel || "Cached"})`;
+            } else {
+                const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>Synced at ${timeStr}`;
+            }
+
+            const uniqueEvents = new Set(allResults.map(r => `${r.group}||${r.event}`));
+            const uniqueClubs = new Set(allResults.map(r => r.club).filter(c => c && c !== "Unattached"));
+
+            document.getElementById("stat-total-results").textContent = allResults.length;
+            document.getElementById("stat-total-events").textContent = uniqueEvents.size;
+            document.getElementById("stat-total-clubs").textContent = uniqueClubs.size;
+
+            if (clubPointRows.length > 0) {
+                document.getElementById("stat-top-club").textContent = clubPointRows[0].club;
+                document.getElementById("stat-top-club-pts").textContent = `${clubPointRows[0].total} Points (Rank #1)`;
+            } else {
+                document.getElementById("stat-top-club").textContent = "MANABIK MUKH";
+                document.getElementById("stat-top-club-pts").textContent = "Official Standings";
+            }
+
+            populateDropdownFilters();
+            renderClubPointsTable();
+            applyAllFilters();
+        }
+
+        function populateDropdownFilters() {
+            const groupSet = Array.from(new Set(allResults.map(r => r.group)));
+            groupSet.sort((a, b) => {
+                const ia = GROUP_SORT_ORDER.indexOf(a);
+                const ib = GROUP_SORT_ORDER.indexOf(b);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.localeCompare(b);
+            });
+
+            const groupSelect = document.getElementById("groupSelect");
+            const prevGroup = groupSelect.value;
+            groupSelect.innerHTML = `<option value="ALL">All Age Groups (${groupSet.length})</option>` +
+                groupSet.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+            if (groupSet.includes(prevGroup)) groupSelect.value = prevGroup;
+
+            const clubSet = Array.from(new Set(allResults.map(r => r.club))).sort((a, b) => a.localeCompare(b));
+            const clubSelect = document.getElementById("clubSelect");
+            const prevClub = clubSelect.value;
+            clubSelect.innerHTML = `<option value="ALL">All Clubs (${clubSet.length})</option>` +
+                clubSet.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+            if (clubSet.includes(prevClub)) clubSelect.value = prevClub;
+
+            updateCascadingEventDropdown();
+        }
+
+        function updateCascadingEventDropdown() {
+            const selectedGroup = document.getElementById("groupSelect").value;
+            const eventSelect = document.getElementById("eventSelect");
+            const previousEvent = eventSelect.value;
+
+            const relevantRows = selectedGroup === "ALL"
+                ? allResults
+                : allResults.filter(r => r.group === selectedGroup);
+
+            const eventCounts = {};
+            relevantRows.forEach(r => {
+                eventCounts[r.event] = (eventCounts[r.event] || 0) + 1;
+            });
+
+            const sortedEvents = Object.keys(eventCounts).sort((a, b) => a.localeCompare(b));
+
+            eventSelect.innerHTML = `<option value="ALL">All Events (${sortedEvents.length})</option>` +
+                sortedEvents.map(ev =>
+                    `<option value="${escapeHtml(ev)}">${escapeHtml(ev)} (${eventCounts[ev]})</option>`
+                ).join("");
+
+            if (sortedEvents.includes(previousEvent)) {
+                eventSelect.value = previousEvent;
+            } else {
+                eventSelect.value = "ALL";
+            }
+        }
+
+        function onGroupFilterChange() {
+            updateCascadingEventDropdown();
+            applyAllFilters();
+        }
+
+        function togglePhotoOnlyFilter() {
+            photoOnlyFilter = !photoOnlyFilter;
+            const btn = document.getElementById("photoOnlyToggleBtn");
+            const label = document.getElementById("photoOnlyToggleLabel");
+            btn.setAttribute("aria-pressed", String(photoOnlyFilter));
+
+            if (photoOnlyFilter) {
+                btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white border border-emerald-700 font-bold shadow-sm transition";
+                label.textContent = "With Photo Only";
+            } else {
+                btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
+                label.textContent = "All Candidates";
+            }
+            applyAllFilters();
+        }
+
+        function applyAllFilters() {
+            const selectedGroup = document.getElementById("groupSelect").value;
+            const selectedEvent = document.getElementById("eventSelect").value;
+            const selectedClub = document.getElementById("clubSelect").value;
+            const selectedRank = document.getElementById("rankSelect").value;
+            const query = document.getElementById("quickSearchInput").value.trim().toLowerCase();
+
+            document.getElementById("clearSearchBtn").classList.toggle("hidden", query.length === 0);
+
+            filteredResults = allResults.filter(r => {
+                if (selectedGroup !== "ALL" && r.group !== selectedGroup) return false;
+                if (selectedEvent !== "ALL" && r.event !== selectedEvent) return false;
+                if (selectedClub !== "ALL" && r.club !== selectedClub) return false;
+                if (selectedRank !== "ALL" && r.rank !== selectedRank) return false;
+                if (photoOnlyFilter && !resolveAthletePhoto(r)) return false;
+
+                if (query) {
+                    const haystack = `${r.name} ${r.bib} ${r.regNo} ${r.club} ${r.event} ${r.group} ${r.fatherName}`.toLowerCase();
+                    if (!haystack.includes(query)) return false;
+                }
+                return true;
+            });
+
+            renderActiveFilterChips(selectedGroup, selectedEvent, selectedClub, selectedRank, query);
+            renderCurrentView();
+        }
+
+        function renderActiveFilterChips(group, event, club, rank, query) {
+            const container = document.getElementById("active-filter-chips");
+            const photosInFiltered = filteredResults.filter(r => Boolean(resolveAthletePhoto(r))).length;
+            let html = `<span class="font-bold text-slate-700 mr-1">Showing <span class="text-saffron-600">${filteredResults.length}</span> of ${allResults.length} results <span class="text-slate-400 font-semibold">(${photosInFiltered} with Photo)</span></span>`;
+
+            const addChip = (label, clearAction) => {
+                html += `
+                    <span class="inline-flex items-center gap-1.5 bg-saffron-100 text-saffron-900 border border-saffron-300 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+                        <span>${escapeHtml(label)}</span>
+                        <button type="button" onclick="${clearAction}" class="hover:text-red-600 focus:outline-none">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `;
+            };
+
+            if (group !== "ALL") addChip(`Group: ${group}`, "clearSingleFilter('groupSelect')");
+            if (event !== "ALL") addChip(`Event: ${event}`, "clearSingleFilter('eventSelect')");
+            if (club !== "ALL") addChip(`Club: ${club}`, "clearSingleFilter('clubSelect')");
+            if (rank !== "ALL") addChip(`Pos: ${rank}`, "clearSingleFilter('rankSelect')");
+            if (photoOnlyFilter) addChip("With Photo", "togglePhotoOnlyFilter()");
+            if (query) addChip(`Search: "${query}"`, "clearQuickSearch()");
+
+            container.innerHTML = html;
+        }
+
+        function clearSingleFilter(selectId) {
+            document.getElementById(selectId).value = "ALL";
+            if (selectId === "groupSelect") {
+                updateCascadingEventDropdown();
+            }
+            applyAllFilters();
+        }
+
+        function clearQuickSearch() {
+            document.getElementById("quickSearchInput").value = "";
+            applyAllFilters();
+        }
+
+        function resetAllFilters() {
+            document.getElementById("groupSelect").value = "ALL";
+            updateCascadingEventDropdown();
+            document.getElementById("eventSelect").value = "ALL";
+            document.getElementById("clubSelect").value = "ALL";
+            document.getElementById("rankSelect").value = "ALL";
+            document.getElementById("quickSearchInput").value = "";
+            if (photoOnlyFilter) {
+                photoOnlyFilter = false;
+                const btn = document.getElementById("photoOnlyToggleBtn");
+                btn.setAttribute("aria-pressed", "false");
+                btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
+                document.getElementById("photoOnlyToggleLabel").textContent = "All Candidates";
+            }
+            applyAllFilters();
+        }
+
+        function switchViewMode(mode) {
+            currentViewMode = mode;
+
+            document.querySelectorAll(".view-tab-btn").forEach(btn => {
+                const isActive = btn.dataset.view === mode;
+                btn.className = isActive
+                    ? "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition"
+                    : "view-tab-btn px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition";
+            });
+
+            document.getElementById("athlete-filter-controls").classList.toggle("hidden", mode === "clubtable");
+            renderCurrentView();
+        }
+
+        function renderCurrentView() {
+            const podiumEl = document.getElementById("podium-view-container");
+            const tableEl = document.getElementById("table-view-container");
+            const clubEl = document.getElementById("clubtable-view-container");
+            const emptyEl = document.getElementById("empty-filter-state");
+
+            podiumEl.classList.add("hidden");
+            tableEl.classList.add("hidden");
+            clubEl.classList.add("hidden");
+            emptyEl.classList.add("hidden");
+
+            if (currentViewMode === "clubtable") {
+                clubEl.classList.remove("hidden");
+                renderClubPointsTable();
+                return;
+            }
+
+            if (filteredResults.length === 0) {
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+
+            if (currentViewMode === "podium") {
+                podiumEl.classList.remove("hidden");
+                renderPodiumCards();
+            } else {
+                tableEl.classList.remove("hidden");
+                renderDataTable();
+            }
+        }
+
+        function renderPodiumCards() {
+            const container = document.getElementById("podium-view-container");
+            const sectionMap = new Map();
+
+            filteredResults.forEach(item => {
+                const key = `${item.group}|||${item.event}`;
+                if (!sectionMap.has(key)) {
+                    sectionMap.set(key, {
+                        group: item.group,
+                        event: item.event,
+                        record: item.record,
+                        athletes: []
+                    });
+                }
+                const sec = sectionMap.get(key);
+                if (!sec.record && item.record) sec.record = item.record;
+                sec.athletes.push(item);
+            });
+
+            const sections = Array.from(sectionMap.values()).sort((a, b) => {
+                const ga = GROUP_SORT_ORDER.indexOf(a.group);
+                const gb = GROUP_SORT_ORDER.indexOf(b.group);
+                if (ga !== gb) {
+                    if (ga !== -1 && gb !== -1) return ga - gb;
+                    if (ga !== -1) return -1;
+                    if (gb !== -1) return 1;
+                    return a.group.localeCompare(b.group);
+                }
+                return a.event.localeCompare(b.event);
+            });
+
+            let html = "";
+            sections.forEach(sec => {
+                sec.athletes.sort((a, b) => a.rankOrder - b.rankOrder);
+
+                const recordBadge = sec.record
+                    ? `<span class="inline-flex items-center gap-1 bg-amber-300/20 border border-amber-300/40 text-amber-200 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+                         <i class="fa-solid fa-star text-amber-300"></i> DSGA Record: ${escapeHtml(sec.record)}
+                       </span>`
+                    : "";
+
+                html += `
+                    <article class="bg-white rounded-2xl sm:rounded-3xl border border-saffron-200 shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-athleticNavy via-slate-800 to-slate-900 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-saffron-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg uppercase tracking-wide">
+                                    ${escapeHtml(sec.group)}
+                                </span>
+                                <h3 class="font-display text-sm sm:text-base font-extrabold tracking-tight text-white">
+                                    ${escapeHtml(sec.event)}
+                                </h3>
+                            </div>
+                            ${recordBadge}
+                        </div>
+
+                        <div class="p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+                `;
+
+                sec.athletes.forEach(ath => {
+                    const photoUrl = resolveAthletePhoto(ath);
+                    const initials = getInitials(ath.name);
+                    const hasReg = isValidRegNo(ath.regNo);
+
+                    let medalTheme = {
+                        cardBorder: "border-slate-200 bg-slate-50/60",
+                        badgeBg: "bg-slate-700 text-white",
+                        medalIcon: "fa-award",
+                        perfColor: "text-slate-900"
+                    };
+
+                    if (ath.rankOrder === 1) {
+                        medalTheme = {
+                            cardBorder: "border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-saffron-50/50",
+                            badgeBg: "bg-gradient-to-r from-amber-500 to-yellow-500 text-white shadow-sm",
+                            medalIcon: "fa-trophy",
+                            perfColor: "text-saffron-700"
+                        };
+                    } else if (ath.rankOrder === 2) {
+                        medalTheme = {
+                            cardBorder: "border-slate-300 bg-gradient-to-br from-slate-100/80 via-white to-slate-50",
+                            badgeBg: "bg-gradient-to-r from-slate-500 to-slate-600 text-white shadow-sm",
+                            medalIcon: "fa-medal",
+                            perfColor: "text-slate-800"
+                        };
+                    } else if (ath.rankOrder === 3) {
+                        medalTheme = {
+                            cardBorder: "border-orange-300 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40",
+                            badgeBg: "bg-gradient-to-r from-orange-600 to-amber-700 text-white shadow-sm",
+                            medalIcon: "fa-medal",
+                            perfColor: "text-orange-800"
+                        };
+                    }
+
+                    const avatarHtml = photoUrl
+                        ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(ath.name)}" loading="lazy" referrerpolicy="no-referrer"
+                            onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-sm text-saffron-700\\'>${initials}</span><span class=\\'text-[9px] text-slate-400 mt-0.5\\'>No Photo</span>'"
+                            class="w-full h-full object-cover block">`
+                        : `<span class="font-display font-extrabold text-sm text-saffron-700">${initials}</span><span class="text-[9px] text-slate-400 mt-0.5">No Photo</span>`;
+
+                    const careerLinkHtml = hasReg
+                        ? `<a href="athlete-profile.html?reg=${encodeURIComponent(normalizeRegNo(ath.regNo))}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">
+                             <span>Career View</span><i class="fa-solid fa-arrow-right text-[9px]"></i>
+                           </a>`
+                        : "";
+
+                    html += `
+                        <div onclick="openAthleteModal(${ath.id})" class="cursor-pointer rounded-2xl border ${medalTheme.cardBorder} p-3.5 hover:shadow-md transition flex flex-col justify-between gap-2.5 group">
+                            <div class="flex items-start gap-3">
+                                <div class="w-16 h-20 sm:w-[74px] sm:h-[92px] rounded-xl bg-saffron-50 border border-saffron-200 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center text-center shadow-sm">
+                                    ${avatarHtml}
+                                </div>
+
+                                <div class="min-w-0 flex-1 space-y-1">
+                                    <div class="flex items-center justify-between gap-1.5">
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold ${medalTheme.badgeBg}">
+                                            <i class="fa-solid ${medalTheme.medalIcon} text-[10px]"></i> ${escapeHtml(ath.rank)}
+                                        </span>
+                                        <span class="text-[11px] font-extrabold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-md">
+                                            BIB #${escapeHtml(ath.bib)}
+                                        </span>
+                                    </div>
+
+                                    <h4 class="font-display font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-saffron-600 transition leading-snug break-words">
+                                        ${escapeHtml(ath.name)}
+                                    </h4>
+
+                                    <p class="text-[11px] text-slate-600 font-semibold truncate" title="${escapeHtml(ath.club)}">
+                                        <i class="fa-solid fa-shield-halved text-saffron-500 mr-1"></i>${escapeHtml(ath.club)}
+                                    </p>
+
+                                    <div class="pt-0.5 flex flex-wrap items-center gap-2">
+                                        <span class="font-mono text-[11px] font-bold bg-athleticNavy text-white px-2 py-0.5 rounded">
+                                            REG: ${escapeHtml(normalizeRegNo(ath.regNo) || ath.regNo)}
+                                        </span>
+                                        ${careerLinkHtml}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                                <div>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Performance</span>
+                                    <span class="font-display font-extrabold text-sm ${medalTheme.perfColor}">
+                                        ${escapeHtml(ath.performance)}
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    ${ath.points > 0 ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">+${ath.points} pts</span>` : ""}
+                                    <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:bg-saffron-500 group-hover:text-white group-hover:border-saffron-500 flex items-center justify-center transition" title="View Official Result Card">
+                                        <i class="fa-solid fa-id-badge text-xs"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></article>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function sortTableBy(colKey) {
+            if (currentSortCol === colKey) {
+                currentSortAsc = !currentSortAsc;
+            } else {
+                currentSortCol = colKey;
+                currentSortAsc = true;
+            }
+            renderDataTable();
+        }
+
+        function renderDataTable() {
+            const tbody = document.getElementById("results-table-body");
+            document.getElementById("table-summary-text").textContent =
+                `Showing ${filteredResults.length} official result record${filteredResults.length === 1 ? "" : "s"}`;
+
+            const sorted = [...filteredResults].sort((a, b) => {
+                let va = a[currentSortCol];
+                let vb = b[currentSortCol];
+                if (currentSortCol === "bib") {
+                    va = parseInt(va, 10) || 999999;
+                    vb = parseInt(vb, 10) || 999999;
+                }
+                if (typeof va === "number" && typeof vb === "number") {
+                    return currentSortAsc ? va - vb : vb - va;
+                }
+                return currentSortAsc
+                    ? String(va).localeCompare(String(vb))
+                    : String(vb).localeCompare(String(va));
+            });
+
+            tbody.innerHTML = sorted.map(r => {
+                let rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-100 text-slate-700">${escapeHtml(r.rank)}</span>`;
+                if (r.rankOrder === 1) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-amber-100 text-amber-800 border border-amber-300">1ST</span>`;
+                else if (r.rankOrder === 2) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-200 text-slate-800">2ND</span>`;
+                else if (r.rankOrder === 3) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-orange-100 text-orange-800 border border-orange-300">3RD</span>`;
+
+                const photoUrl = resolveAthletePhoto(r);
+                const initials = getInitials(r.name);
+                const hasReg = isValidRegNo(r.regNo);
+                const cleanReg = normalizeRegNo(r.regNo) || r.regNo;
+
+                const photoCellHtml = photoUrl
+                    ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.parentElement.innerHTML='<span class=\\'font-bold text-[10px] text-saffron-700\\'>${initials}</span>'"
+                        class="w-full h-full object-cover">`
+                    : `<span class="font-bold text-[10px] text-saffron-700">${initials}</span>`;
+
+                const regCellHtml = hasReg
+                    ? `<a href="athlete-profile.html?reg=${encodeURIComponent(cleanReg)}" title="View full 2022–2026 career record" class="font-mono text-xs font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">${escapeHtml(cleanReg)}</a>`
+                    : `<span class="font-mono text-xs font-semibold text-saffron-700">${escapeHtml(cleanReg)}</span>`;
+
+                return `
+                    <tr class="hover:bg-saffron-50/60 transition">
+                        <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${rankBadge}</td>
+                        <td class="py-2.5 px-3 font-mono font-bold text-slate-700">${escapeHtml(r.bib)}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="w-9 h-11 rounded-md bg-saffron-50 border border-saffron-200 overflow-hidden flex items-center justify-center">
+                                ${photoCellHtml}
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 font-extrabold text-slate-900">
+                            ${escapeHtml(r.name)}
+                            ${r.record ? `<span class="ml-1 text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-bold">REC</span>` : ""}
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${regCellHtml}</td>
+                        <td class="py-2.5 px-3 text-slate-700 font-medium">${escapeHtml(r.club)}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.performance)}</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${r.points}</td>
+                        <td class="py-2.5 px-3 text-center no-print whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" onclick="openAthleteModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-bold transition">
+                                    Card
+                                </button>
+                                ${hasReg ? `<a href="athlete-profile.html?reg=${encodeURIComponent(cleanReg)}" class="px-2.5 py-1 rounded-lg bg-athleticNavy hover:bg-slate-800 text-white text-xs font-bold transition">Career</a>` : ""}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function renderClubPointsTable() {
+            const tbody = document.getElementById("club-points-tbody");
+            const search = (document.getElementById("clubTableSearch")?.value || "").trim().toLowerCase();
+
+            const rows = clubPointRows.filter(c => !search || c.club.toLowerCase().includes(search));
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-500 font-semibold">No club standings match your search.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(c => {
+                let rowClass = "hover:bg-saffron-50/50";
+                let rankDisplay = `<span class="font-bold text-slate-700">${c.rank}</span>`;
+                if (c.rank === 1) {
+                    rowClass = "bg-amber-50/70 hover:bg-amber-50";
+                    rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-500 text-white font-extrabold text-xs">1</span>`;
+                } else if (c.rank === 2) {
+                    rowClass = "bg-slate-50 hover:bg-slate-100/80";
+                    rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-500 text-white font-extrabold text-xs">2</span>`;
+                } else if (c.rank === 3) {
+                    rowClass = "bg-orange-50/60 hover:bg-orange-50";
+                    rankDisplay = `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-orange-600 text-white font-extrabold text-xs">3</span>`;
+                }
+
+                const fmtCell = (val) => val > 0 ? `<span class="font-bold text-slate-800">${val}</span>` : `<span class="text-slate-300">0</span>`;
+
+                return `
+                    <tr class="${rowClass} transition">
+                        <td class="py-2.5 px-3 text-center">${rankDisplay}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-slate-900">
+                            <button type="button" onclick="jumpToClubResults('${escapeHtml(c.club).replace(/'/g, "\\'")}')" class="text-left hover:text-saffron-600 hover:underline">
+                                ${escapeHtml(c.club)}
+                            </button>
+                        </td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p14B)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p14G)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p16B)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p16G)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p18B)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p18G)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p20B)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.p20G)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.pMen)}</td>
+                        <td class="py-2.5 px-2.5 text-center">${fmtCell(c.pWomen)}</td>
+                        <td class="py-2.5 px-3 text-center font-display font-extrabold text-sm bg-saffron-50 text-saffron-800">${c.total}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function jumpToClubResults(clubName) {
+            const clubSelect = document.getElementById("clubSelect");
+            const optionExists = Array.from(clubSelect.options).some(o => o.value === clubName);
+            if (optionExists) {
+                clubSelect.value = clubName;
+            } else {
+                document.getElementById("quickSearchInput").value = clubName;
+            }
+            switchViewMode("podium");
+            applyAllFilters();
+        }
+
+        function openAthleteModal(recordId) {
+            const r = allResults.find(item => item.id === recordId);
+            if (!r) return;
+            activeModalRecordId = recordId;
+
+            const photoUrl = resolveAthletePhoto(r);
+            const initials = getInitials(r.name);
+            const hasReg = isValidRegNo(r.regNo);
+            const cleanReg = normalizeRegNo(r.regNo) || r.regNo;
+
+            const photoMarkup = photoUrl
+                ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+                    onerror="this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-xl text-saffron-700\\'>${initials}</span><span class=\\'text-[10px] text-slate-400 mt-1\\'>No Photo</span>'"
+                    class="w-full h-full object-cover">`
+                : `<span class="font-display font-extrabold text-xl text-saffron-700">${initials}</span><span class="text-[10px] text-slate-400 mt-1">No Photo</span>`;
+
+            document.getElementById("athlete-modal-body").innerHTML = `
+                <div id="single-card-print" class="space-y-4">
+                    <div class="flex items-center gap-4 bg-saffron-50/70 p-3.5 rounded-2xl border border-saffron-200">
+                        <div class="w-24 h-28 rounded-xl bg-white border-2 border-saffron-300 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center shadow-sm">
+                            ${photoMarkup}
+                        </div>
+                        <div class="space-y-1 min-w-0">
+                            <span class="inline-block bg-athleticNavy text-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                                ${escapeHtml(r.rank)} PLACE • BIB #${escapeHtml(r.bib)}
+                            </span>
+                            <h4 class="font-display text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(r.name)}</h4>
+                            <p class="text-xs font-bold text-saffron-700">REG. NO: ${escapeHtml(cleanReg)}</p>
+                            <p class="text-xs text-slate-600 font-semibold">${escapeHtml(r.club)}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Age Group</span>
+                            <span class="font-extrabold text-slate-800">${escapeHtml(r.group)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Event / Discipline</span>
+                            <span class="font-extrabold text-slate-800">${escapeHtml(r.event)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <span class="text-amber-700 font-bold uppercase text-[10px] block">Official Performance</span>
+                            <span class="font-display font-extrabold text-sm text-saffron-700">${escapeHtml(r.performance)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span class="text-emerald-700 font-bold uppercase text-[10px] block">Club Points Earned</span>
+                            <span class="font-display font-extrabold text-sm text-emerald-700">${r.points} Points</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Father's Name</span>
+                            <span class="font-bold text-slate-800">${escapeHtml(r.fatherName)}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-400 font-bold uppercase text-[10px] block">Date of Birth</span>
+                            <span class="font-bold text-slate-800">${escapeHtml(r.dob)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("modal-career-wrap").innerHTML = hasReg
+                ? `<a href="athlete-profile.html?reg=${encodeURIComponent(cleanReg)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-extrabold transition">
+                     <i class="fa-solid fa-medal"></i>
+                     <span>Career View</span>
+                   </a>`
+                : `<a href="registraion.html" class="text-xs font-bold text-saffron-700 hover:text-saffron-900 inline-flex items-center gap-1.5">
+                     <i class="fa-solid fa-id-card"></i>
+                     <span>Open Registration Portal</span>
+                   </a>`;
+
+            const modal = document.getElementById("athlete-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAthleteModal() {
+            activeModalRecordId = null;
+            const modal = document.getElementById("athlete-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function printSingleCard() {
+            const cardEl = document.getElementById("single-card-print");
+            if (!cardEl) return;
+            const origPrintArea = document.getElementById("print-area");
+            const prevId = origPrintArea ? origPrintArea.id : "";
+            if (origPrintArea) origPrintArea.id = "print-area-backup";
+            cardEl.id = "print-area";
+            window.print();
+            cardEl.id = "single-card-print";
+            if (origPrintArea) origPrintArea.id = prevId;
+        }
+
+        document.getElementById("quickSearchInput").addEventListener("input", applyAllFilters);
+
+        document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("mobile-menu-icon");
+            const isHidden = menu.classList.contains("hidden");
+            menu.classList.toggle("hidden");
+            icon.classList.toggle("fa-bars", !isHidden);
+            icon.classList.toggle("fa-xmark", isHidden);
+        });
+
+        document.getElementById("athlete-modal").addEventListener("click", (e) => {
+            if (e.target.id === "athlete-modal") closeAthleteModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeAthleteModal();
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const loadedFromCache = tryLoadFromLocalCache();
+            if (!loadedFromCache) {
+                fetchFromGoogleSheets(false);
+            }
+        });
+    </script>
+</body>
+</html>
+```[cite: 12]
