@@ -86,7 +86,7 @@
   <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40 no-print">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
       <span>Regd. No. <strong>S/M/2340 of 2017</strong> • Affiliated to <strong>WBAA</strong></span>
-      <span class="hidden sm:inline text-slate-300">DSGA Alipurduar • Registration &amp; Career Archive (2022–2026)</span>
+      <span class="hidden sm:inline text-slate-300">DSGA Alipurduar • Live Auto-Sync Career Archive (2022–2026)</span>
     </div>
   </div>
 
@@ -109,9 +109,9 @@
         </div>
 
         <div class="flex items-center gap-2 no-print">
-          <button type="button" onclick="forceRefreshFromCloud()" title="Re-Sync All Data from Google Sheets" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-2 rounded-xl border border-white/25 transition">
+          <button type="button" onclick="forceRefreshFromCloud()" title="Sync Now from Google Sheets" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-3 py-2 rounded-xl border border-white/25 transition">
             <i class="fa-solid fa-rotate" id="syncIcon"></i>
-            <span class="hidden sm:inline">Re-Sync</span>
+            <span class="hidden sm:inline">Sync Now</span>
           </button>
           <a href="index.html" class="inline-flex items-center gap-1.5 bg-white text-saffron-700 hover:bg-saffron-50 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition">
             <i class="fa-solid fa-house"></i>
@@ -150,7 +150,7 @@
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
         <div id="statusBar" class="text-slate-500 flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-          <span>Loading Registration Roster &amp; Career Archive (2022–2026)...</span>
+          <span>Auto-Syncing Registration Roster &amp; Career Archive (2022–2026)...</span>
         </div>
         <span id="matchCountText" class="text-saffron-700 font-bold"></span>
       </div>
@@ -293,6 +293,7 @@
 
     const CACHE_KEY_CAREER = "dsga_career_archive_v7";
     const CACHE_KEY_PHOTOS = "dsga_photo_index_v2";
+    const AUTO_SYNC_INTERVAL_MS = 180000; // Auto-sync every 3 minutes while open
 
     // Projected column order for all years:
     // [0:group, 1:event, 2:rank, 3:score, 4:unit, 5:name, 6:dob, 7:father, 8:regNo, 9:photo, 10:club]
@@ -304,16 +305,31 @@
       { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tabs: ["RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" }
     ];
 
+    // Active live dataset rendered in UI
     let athletesByReg = {};
-    let nameToRealRegKey = {};
     let photoIndexMap = {};
     let masterPhotoMap = {};
     let directPhotoMap = {};
     let careerRecords = [];
     let unifiedDirectory = [];
-    let currentMatchedList = [];
+
+    // Staging buffers for background auto-sync (prevents blank UI while syncing)
+    let syncInProgress = false;
+    let isSilentSync = false;
+    let draftAthletesByReg = {};
+    let draftNameToRealRegKey = {};
+    let draftPhotoIndexMap = {};
+    let draftMasterPhotoMap = {};
+    let draftDirectPhotoMap = {};
+    let draftCareerRecords = [];
     let pendingJobs = 0;
     let syncTimeoutHandle = null;
+    let lastSyncTimestamp = 0;
+
+    // UI navigation state
+    let currentMatchedList = [];
+    let activeProfileRegKey = null;
+    let activeProfileFromList = false;
 
     function normalizeReg(val) {
       const cleaned = String(val || "").trim().replace(/\.0$/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -409,26 +425,25 @@
       return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
     }
 
-    function rebuildUnifiedDirectory() {
-      // Bridge any un-numbered result rows to a unique MASTER athlete with the exact same name
-      careerRecords.forEach(r => {
+    function buildDirectoryFromData(athMap, nameIndex, directPhotos, records) {
+      records.forEach(r => {
         if (r.regKey.startsWith("NAME_")) {
           const cleanName = normalizeName(r.name);
-          if (nameToRealRegKey[cleanName] && nameToRealRegKey[cleanName].length === 1) {
-            const realKey = nameToRealRegKey[cleanName][0];
-            if (directPhotoMap[r.regKey] && !directPhotoMap[realKey]) {
-              directPhotoMap[realKey] = directPhotoMap[r.regKey];
+          if (nameIndex[cleanName] && nameIndex[cleanName].length === 1) {
+            const realKey = nameIndex[cleanName][0];
+            if (directPhotos[r.regKey] && !directPhotos[realKey]) {
+              directPhotos[realKey] = directPhotos[r.regKey];
             }
             r.regKey = realKey;
-            r.regNo = (athletesByReg[realKey] && athletesByReg[realKey].regNo) || realKey;
+            r.regNo = (athMap[realKey] && athMap[realKey].regNo) || realKey;
           }
         }
       });
 
       const map = new Map();
 
-      Object.keys(athletesByReg).forEach(key => {
-        const a = athletesByReg[key];
+      Object.keys(athMap).forEach(key => {
+        const a = athMap[key];
         map.set(key, {
           regKey: key,
           regNo: a.regNo || key,
@@ -441,7 +456,7 @@
         });
       });
 
-      careerRecords.forEach(r => {
+      records.forEach(r => {
         if (!r.regKey) return;
         const existing = map.get(r.regKey);
         if (existing) {
@@ -465,7 +480,7 @@
         }
       });
 
-      unifiedDirectory = Array.from(map.values()).map(item => ({
+      return Array.from(map.values()).map(item => ({
         ...item,
         nameLower: normalizeName(item.name),
         yearsList: Array.from(item.years).sort((a, b) => Number(b) - Number(a))
@@ -502,10 +517,19 @@
         directPhotoMap = payload.directPhotos || {};
         careerRecords = payload.records;
 
-        rebuildUnifiedDirectory();
+        const rebuiltNameIndex = {};
+        Object.keys(athletesByReg).forEach(k => {
+          const nKey = normalizeName(athletesByReg[k].name);
+          if (nKey) {
+            if (!rebuiltNameIndex[nKey]) rebuiltNameIndex[nKey] = [];
+            rebuiltNameIndex[nKey].push(k);
+          }
+        });
+
+        unifiedDirectory = buildDirectoryFromData(athletesByReg, rebuiltNameIndex, directPhotoMap, careerRecords);
 
         document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready (${payload.savedAt || "Cached"}) • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records (2022–2026)</span>`;
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Loaded ${unifiedDirectory.length} athletes • Checking for live sheet updates...</span>`;
 
         applyUrlParamOrCurrentInput();
         return true;
@@ -520,7 +544,7 @@
           localStorage.setItem(CACHE_KEY_PHOTOS, JSON.stringify(photoIndexMap));
         }
         localStorage.setItem(CACHE_KEY_CAREER, JSON.stringify({
-          savedAt: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+          savedAt: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
           athletes: athletesByReg,
           masterPhotos: masterPhotoMap,
           directPhotos: directPhotoMap,
@@ -543,9 +567,9 @@
 
           const key = normalizeReg(regNo);
           if (!key) return;
-          if (rawPhoto) masterPhotoMap[key] = rawPhoto;
+          if (rawPhoto) draftMasterPhotoMap[key] = rawPhoto;
           if (name && name.toUpperCase() !== "NAME OF THE COMPETITORS") {
-            athletesByReg[key] = {
+            draftAthletesByReg[key] = {
               club: club || "N/A",
               group: group || "N/A",
               name,
@@ -554,8 +578,8 @@
               dob
             };
             const nKey = normalizeName(name);
-            if (!nameToRealRegKey[nKey]) nameToRealRegKey[nKey] = [];
-            if (!nameToRealRegKey[nKey].includes(key)) nameToRealRegKey[nKey].push(key);
+            if (!draftNameToRealRegKey[nKey]) draftNameToRealRegKey[nKey] = [];
+            if (!draftNameToRealRegKey[nKey].includes(key)) draftNameToRealRegKey[nKey].push(key);
           }
         });
       }
@@ -569,7 +593,7 @@
           const key = normalizeReg(getCellText(c[0]));
           const photoVal = getCellText(c[1]);
           if (key && photoVal) {
-            photoIndexMap[key] = photoVal;
+            draftPhotoIndexMap[key] = photoVal;
           }
         });
       }
@@ -638,8 +662,8 @@
           const realRegKey = normalizeReg(regNo);
           const key = realRegKey || makeNameOnlyKey(name);
 
-          if (rawPhoto && !directPhotoMap[key]) {
-            directPhotoMap[key] = rawPhoto;
+          if (rawPhoto && !draftDirectPhotoMap[key]) {
+            draftDirectPhotoMap[key] = rawPhoto;
           }
 
           const cleanUnit = (unitVal && !/^\d+(\.\d+)?$/.test(unitVal) && unitVal.toLowerCase() !== "points") ? unitVal : "";
@@ -649,7 +673,7 @@
 
           const cleanClub = (club && club.toUpperCase() !== "X") ? club : "—";
 
-          careerRecords.push({
+          draftCareerRecords.push({
             year: src.year,
             meet: src.meet,
             regNo: realRegKey ? regNo : "N/A",
@@ -692,26 +716,55 @@
       document.body.appendChild(script);
     }
 
+    function commitDraftDataToLive() {
+      const hasNewRoster = Object.keys(draftAthletesByReg).length > 0;
+      const hasNewRecords = draftCareerRecords.length > 0;
+
+      if (hasNewRoster) athletesByReg = draftAthletesByReg;
+      if (Object.keys(draftPhotoIndexMap).length > 0) photoIndexMap = draftPhotoIndexMap;
+      if (Object.keys(draftMasterPhotoMap).length > 0) masterPhotoMap = draftMasterPhotoMap;
+      if (Object.keys(draftDirectPhotoMap).length > 0) directPhotoMap = draftDirectPhotoMap;
+      if (hasNewRecords) careerRecords = draftCareerRecords;
+
+      if (hasNewRoster || hasNewRecords) {
+        unifiedDirectory = buildDirectoryFromData(athletesByReg, draftNameToRealRegKey, directPhotoMap, careerRecords);
+        saveCareerCache();
+      }
+    }
+
+    function refreshCurrentActiveView() {
+      const careerVisible = !document.getElementById("careerSection").classList.contains("hidden");
+      if (careerVisible && activeProfileRegKey) {
+        openCareerProfile(activeProfileRegKey, activeProfileFromList);
+        return;
+      }
+      applyUrlParamOrCurrentInput();
+    }
+
     function finishAllLoading(timedOut) {
       if (syncTimeoutHandle) {
         clearTimeout(syncTimeoutHandle);
         syncTimeoutHandle = null;
       }
       pendingJobs = 0;
+      syncInProgress = false;
+      lastSyncTimestamp = Date.now();
+
       const syncIcon = document.getElementById("syncIcon");
       if (syncIcon) syncIcon.classList.remove("fa-spin");
 
-      rebuildUnifiedDirectory();
-      saveCareerCache();
+      commitDraftDataToLive();
 
+      const timeLabel = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       const statusEl = document.getElementById("statusBar");
+
       if (timedOut && unifiedDirectory.length === 0) {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Slow network response. Click <strong>Re-Sync</strong> in top bar to retry.</span>`;
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Slow network response. Click <strong>Sync Now</strong> in top bar to retry.</span>`;
       } else {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Ready • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records loaded (2022–2026)</span>`;
+        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Auto-Synced (${timeLabel}) • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records (2022–2026)</span>`;
       }
 
-      applyUrlParamOrCurrentInput();
+      refreshCurrentActiveView();
     }
 
     function jobDone() {
@@ -719,30 +772,40 @@
       pendingJobs--;
       const totalJobs = 2 + YEAR_SOURCES.length;
 
-      if (pendingJobs > 0) {
+      if (pendingJobs > 0 && !isSilentSync) {
         document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing Archive (${totalJobs - pendingJobs}/${totalJobs} sources)...</span>`;
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Auto-Syncing Archive (${totalJobs - pendingJobs}/${totalJobs} sources)...</span>`;
         return;
       }
 
-      finishAllLoading(false);
+      if (pendingJobs === 0) {
+        finishAllLoading(false);
+      }
     }
 
-    function fetchAllFromCloud(bypassCdn) {
-      athletesByReg = {};
-      nameToRealRegKey = {};
-      masterPhotoMap = {};
-      directPhotoMap = {};
-      careerRecords = [];
-      unifiedDirectory = [];
-      if (bypassCdn) photoIndexMap = {};
+    function fetchAllFromCloud(bypassCdn, silent) {
+      if (syncInProgress) return;
+      syncInProgress = true;
+      isSilentSync = Boolean(silent);
 
-      const needPhotos = bypassCdn || Object.keys(photoIndexMap).length === 0;
-      pendingJobs = (needPhotos ? 2 : 1) + YEAR_SOURCES.length;
+      draftAthletesByReg = {};
+      draftNameToRealRegKey = {};
+      draftPhotoIndexMap = {};
+      draftMasterPhotoMap = {};
+      draftDirectPhotoMap = {};
+      draftCareerRecords = [];
 
-      if (needPhotos) {
-        sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(PHOTO_INDEX_TAB)}&`, "SELECT A,B", "handlePhotoIndex", bypassCdn);
+      const syncIcon = document.getElementById("syncIcon");
+      if (syncIcon) syncIcon.classList.add("fa-spin");
+
+      if (!isSilentSync) {
+        document.getElementById("statusBar").innerHTML =
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing latest 2022–2026 records from Google Sheets...</span>`;
       }
+
+      pendingJobs = 2 + YEAR_SOURCES.length;
+
+      sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(PHOTO_INDEX_TAB)}&`, "SELECT A,B", "handlePhotoIndex", bypassCdn);
       sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(MASTER_TAB)}&`, "SELECT B,C,D,E,F,G,I", "handleMasterRoster", bypassCdn);
 
       YEAR_SOURCES.forEach(src => {
@@ -754,15 +817,11 @@
         if (pendingJobs > 0) {
           finishAllLoading(true);
         }
-      }, 10000);
+      }, 12000);
     }
 
     function forceRefreshFromCloud() {
-      const syncIcon = document.getElementById("syncIcon");
-      if (syncIcon) syncIcon.classList.add("fa-spin");
-      document.getElementById("statusBar").innerHTML =
-        `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Re-syncing latest 2022–2026 records from Google Sheets...</span>`;
-      fetchAllFromCloud(true);
+      fetchAllFromCloud(true, false);
     }
 
     function applyUrlParamOrCurrentInput() {
@@ -798,7 +857,7 @@
         if (exactReg) return [exactReg];
       }
 
-      // 2. Name or partial Reg No match (returns all matching athletes without cap)
+      // 2. Name or partial Reg No match (unlimited results)
       const results = [];
       for (const athlete of unifiedDirectory) {
         const allNameTokensMatch = tokens.length > 0 && tokens.every(t => athlete.nameLower.includes(t));
@@ -870,6 +929,8 @@
     }
 
     function backToCardList() {
+      activeProfileRegKey = null;
+      activeProfileFromList = false;
       if (!currentMatchedList.length) return;
       document.getElementById("careerSection").classList.add("hidden");
       document.getElementById("emptyPrompt").classList.add("hidden");
@@ -877,6 +938,9 @@
     }
 
     function openCareerProfile(regKey, fromCardList) {
+      activeProfileRegKey = regKey;
+      activeProfileFromList = Boolean(fromCardList);
+
       const emptyEl = document.getElementById("emptyPrompt");
       const careerEl = document.getElementById("careerSection");
       const cardsEl = document.getElementById("cardsSection");
@@ -890,7 +954,6 @@
         backBtn.classList.add("hidden");
       }
 
-      // Retrieve ALL career records across 2022–2026 with no row cap
       const matches = careerRecords
         .filter(r => r.regKey === regKey)
         .sort((a, b) => Number(b.year) - Number(a.year));
@@ -982,6 +1045,8 @@
       const countEl = document.getElementById("matchCountText");
 
       currentMatchedList = [];
+      activeProfileRegKey = null;
+      activeProfileFromList = false;
       countEl.textContent = "";
 
       if (!raw) {
@@ -1018,6 +1083,8 @@
     function resetAllSearch() {
       document.getElementById("searchInput").value = "";
       currentMatchedList = [];
+      activeProfileRegKey = null;
+      activeProfileFromList = false;
       handleSearch();
       document.getElementById("searchInput").focus();
     }
@@ -1028,6 +1095,17 @@
       if (e.key === "Enter") handleSearch();
     });
 
+    // Automatic background re-sync on tab focus & network reconnect
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - lastSyncTimestamp > 30000) {
+        fetchAllFromCloud(true, true);
+      }
+    });
+
+    window.addEventListener("online", () => {
+      fetchAllFromCloud(true, true);
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
       const paramQuery = params.get("reg") || params.get("q") || params.get("name");
@@ -1035,10 +1113,18 @@
         document.getElementById("searchInput").value = paramQuery;
       }
 
+      // 1. Render cached records immediately if available
       const loadedFromCache = tryLoadFromLocalCache();
-      if (!loadedFromCache) {
-        fetchAllFromCloud(false);
-      }
+
+      // 2. Always auto-sync live from Google Sheets on open (silently if cache rendered, visibly if cold start)
+      fetchAllFromCloud(true, loadedFromCache);
+
+      // 3. Keep Career View auto-synced every 3 minutes while page stays open
+      setInterval(() => {
+        if (document.visibilityState === "visible") {
+          fetchAllFromCloud(true, true);
+        }
+      }, AUTO_SYNC_INTERVAL_MS);
     });
   </script>
 </body>
