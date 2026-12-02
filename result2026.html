@@ -77,6 +77,11 @@
                 width: 100%;
                 background: white !important;
             }
+            body.printing-certificate #certificate-scale-wrapper {
+                width: auto !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
             body.printing-certificate #certificate-sheet,
             body.printing-certificate #certificate-sheet * {
                 visibility: visible !important;
@@ -89,6 +94,7 @@
                 top: 0 !important;
                 width: 297mm !important;
                 height: 210mm !important;
+                transform: none !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 z-index: 99999 !important;
@@ -533,202 +539,208 @@
         </div>
     </div>
 
-    <!-- OFFICIAL MERIT CERTIFICATE MODAL (1ST, 2ND & 3RD POSITION HOLDERS) -->
-    <div id="certificate-modal" class="fixed inset-0 z-[60] hidden flex-col bg-slate-950/90 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true">
+    <!-- OFFICIAL MERIT CERTIFICATE MODAL (MOBILE-FITTED + ZOOMABLE) -->
+    <div id="certificate-modal" class="fixed inset-0 z-[60] hidden flex-col bg-slate-950/95 backdrop-blur-md" role="dialog" aria-modal="true">
         <!-- Top Action Bar -->
-        <div class="sticky top-0 z-20 bg-athleticNavy text-white px-4 py-3 border-b border-saffron-500/40 shadow-lg flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-xl bg-saffron-500 flex items-center justify-center text-white shadow">
+        <div class="sticky top-0 z-20 bg-athleticNavy text-white px-3 sm:px-4 py-2.5 sm:py-3 border-b border-saffron-500/40 shadow-lg flex flex-wrap items-center justify-between gap-2 no-print">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-saffron-500 flex items-center justify-center text-white shadow flex-shrink-0">
                     <i class="fa-solid fa-certificate"></i>
                 </span>
-                <div>
-                    <h3 class="font-display text-sm sm:text-base font-extrabold leading-tight">Official Merit Certificate — Alipurduar D.S.G.A</h3>
-                    <p class="text-[11px] text-slate-300">A4 Landscape Format • Select "Save as PDF" in Print Dialog to download</p>
+                <div class="min-w-0">
+                    <h3 class="font-display text-xs sm:text-base font-extrabold leading-tight truncate">Official Merit Certificate — Alipurduar D.S.G.A</h3>
+                    <p class="text-[10px] sm:text-[11px] text-slate-300 truncate">Fitted to your screen • Tap 100% Zoom to inspect details</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="downloadOfficialCertificate()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-500 hover:from-saffron-600 hover:to-amber-600 text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md transition">
-                    <i class="fa-solid fa-file-pdf"></i>
-                    <span>Download PDF / Print Certificate</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+                <button type="button" id="cert-zoom-btn" onclick="toggleCertificateZoom()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-xs inline-flex items-center gap-1.5 border border-white/20 transition">
+                    <i class="fa-solid fa-magnifying-glass-plus" id="cert-zoom-icon"></i>
+                    <span id="cert-zoom-label">100% Zoom</span>
                 </button>
-                <button type="button" onclick="closeCertificateModal()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs inline-flex items-center gap-1.5 transition">
+                <button type="button" onclick="downloadOfficialCertificate()" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-500 hover:from-saffron-600 hover:to-amber-600 text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-md transition">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>PDF / Print</span>
+                </button>
+                <button type="button" onclick="closeCertificateModal()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs inline-flex items-center gap-1 transition">
                     <i class="fa-solid fa-xmark"></i>
-                    <span>Close</span>
+                    <span class="hidden sm:inline">Close</span>
                 </button>
             </div>
         </div>
 
-        <!-- Scrollable Certificate Canvas Wrapper -->
-        <div class="flex-grow flex items-center justify-center p-3 sm:p-6 overflow-x-auto">
-            <div id="certificate-sheet" class="cert-paper w-[1080px] min-w-[1080px] min-h-[755px] bg-white shadow-2xl border-[10px] border-double border-amber-600 p-2.5 text-slate-900 select-none">
-                <!-- Inner Decorative Border -->
-                <div class="w-full h-full border-2 border-emerald-800/80 px-8 py-4 flex flex-col justify-between relative overflow-hidden">
+        <!-- Responsive Scaled Certificate Viewport (Fits 100% on Phone Screens) -->
+        <div id="certificate-viewport" class="flex-grow w-full overflow-auto flex items-center justify-center p-2.5 sm:p-6">
+            <div id="certificate-scale-wrapper" class="relative flex-shrink-0">
+                <div id="certificate-sheet" class="cert-paper w-[1080px] h-[755px] bg-white shadow-2xl border-[10px] border-double border-amber-600 p-2.5 text-slate-900 select-none origin-top-left">
+                    <!-- Inner Decorative Border -->
+                    <div class="w-full h-full border-2 border-emerald-800/80 px-8 py-4 flex flex-col justify-between relative overflow-hidden">
 
-                    <!-- Corner Ornaments -->
-                    <div class="absolute top-2 left-2 w-7 h-7 border-t-4 border-l-4 border-amber-600"></div>
-                    <div class="absolute top-2 right-2 w-7 h-7 border-t-4 border-r-4 border-amber-600"></div>
-                    <div class="absolute bottom-2 left-2 w-7 h-7 border-b-4 border-l-4 border-amber-600"></div>
-                    <div class="absolute bottom-2 right-2 w-7 h-7 border-b-4 border-r-4 border-amber-600"></div>
+                        <!-- Corner Ornaments -->
+                        <div class="absolute top-2 left-2 w-7 h-7 border-t-4 border-l-4 border-amber-600"></div>
+                        <div class="absolute top-2 right-2 w-7 h-7 border-t-4 border-r-4 border-amber-600"></div>
+                        <div class="absolute bottom-2 left-2 w-7 h-7 border-b-4 border-l-4 border-amber-600"></div>
+                        <div class="absolute bottom-2 right-2 w-7 h-7 border-b-4 border-r-4 border-amber-600"></div>
 
-                    <!-- Center Watermark -->
-                    <div class="cert-watermark">
-                        <img src="DSGA logo.jpeg" alt="" onerror="applyDsgaCertLogoFallback(this)" class="w-[380px] h-[380px] object-contain rounded-full">
-                    </div>
-
-                    <!-- TOP HEADER: ALIPURDUAR DSGA LOGO AT TOP + ORGANIZATION TITLE -->
-                    <div class="relative z-10 text-center space-y-1">
-                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 px-2">
-                            <span id="cert-serial-no" class="font-mono bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded text-slate-800">CERT NO: DSGA/APD/2026/0001</span>
-                            <span class="uppercase tracking-wider text-emerald-900">Date: 28th February 2026</span>
-                            <span id="cert-reg-top" class="font-mono bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded text-slate-800">REG NO: —</span>
+                        <!-- Center Watermark -->
+                        <div class="cert-watermark">
+                            <img src="DSGA logo.jpeg" alt="" onerror="applyDsgaCertLogoFallback(this)" class="w-[380px] h-[380px] object-contain rounded-full">
                         </div>
 
-                        <!-- Alipurduar DSGA Official Logo Centered at Top -->
-                        <div class="flex justify-center pt-0.5">
-                            <div class="w-24 h-24 rounded-full bg-white p-0.5 border-2 border-emerald-800 shadow-md flex items-center justify-center overflow-hidden">
-                                <img src="DSGA logo.jpeg" alt="Alipurduar District Sports & Games Association Logo" onerror="applyDsgaCertLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+                        <!-- TOP HEADER: ALIPURDUAR DSGA LOGO AT TOP + ORGANIZATION TITLE -->
+                        <div class="relative z-10 text-center space-y-1">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 px-2">
+                                <span id="cert-serial-no" class="font-mono bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded text-slate-800">CERT NO: DSGA/APD/2026/0001</span>
+                                <span class="uppercase tracking-wider text-emerald-900">Date: 28th February 2026</span>
+                                <span id="cert-reg-top" class="font-mono bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded text-slate-800">REG NO: —</span>
                             </div>
-                        </div>
 
-                        <h1 class="font-certTitle text-2xl font-black tracking-wide text-emerald-950 uppercase">
-                            Alipurduar District Sports &amp; Games Association
-                        </h1>
-                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-700">
-                            Parade Ground, Alipurduar • West Bengal, India • Estd. 2014
-                        </p>
-
-                        <div class="pt-0.5">
-                            <span class="inline-block bg-gradient-to-r from-athleticNavy via-slate-800 to-athleticNavy text-amber-300 font-display font-extrabold text-xs uppercase tracking-[0.18em] px-6 py-1.5 rounded-full border border-amber-400 shadow-sm">
-                                11th Chairman Cup Inter Club Athletics Competition — 28th February 2026
-                            </span>
-                        </div>
-
-                        <div class="pt-1">
-                            <h2 class="font-certTitle text-3xl font-black tracking-[0.16em] text-amber-700 uppercase drop-shadow-sm">
-                                Certificate of Merit
-                            </h2>
-                            <div class="w-64 h-0.5 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- MIDDLE SECTION: ATHLETE PHOTO | MERIT CITATION & DETAILS | QR CODE -->
-                    <div class="relative z-10 grid grid-cols-12 gap-5 items-center my-2 px-2">
-
-                        <!-- Left Column: Athlete Photo + Bib Only -->
-                        <div class="col-span-3 flex flex-col items-center space-y-2">
-                            <div id="cert-photo-box" class="w-32 h-40 rounded-xl bg-white border-[3px] border-amber-500 shadow-md overflow-hidden flex flex-col items-center justify-center text-center">
-                                <!-- Injected dynamically -->
+                            <!-- Alipurduar DSGA Official Logo Centered at Top -->
+                            <div class="flex justify-center pt-0.5">
+                                <div class="w-24 h-24 rounded-full bg-white p-0.5 border-2 border-emerald-800 shadow-md flex items-center justify-center overflow-hidden">
+                                    <img src="DSGA logo.jpeg" alt="Alipurduar District Sports & Games Association Logo" onerror="applyDsgaCertLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+                                </div>
                             </div>
-                            <div class="text-center">
-                                <span id="cert-bib-badge" class="inline-block bg-athleticNavy text-white font-mono text-[11px] font-extrabold px-3.5 py-0.5 rounded">
-                                    BIB #—
-                                </span>
-                            </div>
-                        </div>
 
-                        <!-- Center Column: Formal Citation + Rank + Event Metrics -->
-                        <div class="col-span-6 text-center space-y-2">
-                            <p class="font-certSerif italic text-base text-slate-700">
-                                This is to proudly certify that
+                            <h1 class="font-certTitle text-2xl font-black tracking-wide text-emerald-950 uppercase">
+                                Alipurduar District Sports &amp; Games Association
+                            </h1>
+                            <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-700">
+                                Parade Ground, Alipurduar • West Bengal, India • Estd. 2014
                             </p>
 
-                            <div>
-                                <h3 id="cert-athlete-name" class="font-certTitle text-2xl sm:text-[26px] font-black text-athleticNavy uppercase tracking-wide border-b-2 border-amber-400/80 inline-block px-5 pb-0.5">
-                                    ATHLETE NAME
-                                </h3>
-                                <p id="cert-father-club" class="text-xs font-semibold text-slate-600 mt-1">
-                                    Son / Daughter of <strong class="text-slate-900">—</strong> • Representing <strong class="text-saffron-800">—</strong>
+                            <div class="pt-0.5">
+                                <span class="inline-block bg-gradient-to-r from-athleticNavy via-slate-800 to-athleticNavy text-amber-300 font-display font-extrabold text-xs uppercase tracking-[0.18em] px-6 py-1.5 rounded-full border border-amber-400 shadow-sm">
+                                    11th Chairman Cup Inter Club Athletics Competition — 28th February 2026
+                                </span>
+                            </div>
+
+                            <div class="pt-1">
+                                <h2 class="font-certTitle text-3xl font-black tracking-[0.16em] text-amber-700 uppercase drop-shadow-sm">
+                                    Certificate of Merit
+                                </h2>
+                                <div class="w-64 h-0.5 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- MIDDLE SECTION: ATHLETE PHOTO | MERIT CITATION & DETAILS | QR CODE -->
+                        <div class="relative z-10 grid grid-cols-12 gap-5 items-center my-2 px-2">
+
+                            <!-- Left Column: Athlete Photo + Bib Only -->
+                            <div class="col-span-3 flex flex-col items-center space-y-2">
+                                <div id="cert-photo-box" class="w-32 h-40 rounded-xl bg-white border-[3px] border-amber-500 shadow-md overflow-hidden flex flex-col items-center justify-center text-center">
+                                    <!-- Injected dynamically -->
+                                </div>
+                                <div class="text-center">
+                                    <span id="cert-bib-badge" class="inline-block bg-athleticNavy text-white font-mono text-[11px] font-extrabold px-3.5 py-0.5 rounded">
+                                        BIB #—
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Center Column: Formal Citation + Rank + Event Metrics -->
+                            <div class="col-span-6 text-center space-y-2">
+                                <p class="font-certSerif italic text-base text-slate-700">
+                                    This is to proudly certify that
                                 </p>
+
+                                <div>
+                                    <h3 id="cert-athlete-name" class="font-certTitle text-2xl sm:text-[26px] font-black text-athleticNavy uppercase tracking-wide border-b-2 border-amber-400/80 inline-block px-5 pb-0.5">
+                                        ATHLETE NAME
+                                    </h3>
+                                    <p id="cert-father-club" class="text-xs font-semibold text-slate-600 mt-1">
+                                        Son / Daughter of <strong class="text-slate-900">—</strong> • Representing <strong class="text-saffron-800">—</strong>
+                                    </p>
+                                </div>
+
+                                <!-- Rank & Position Highlight Pill -->
+                                <div class="py-0.5">
+                                    <span id="cert-rank-pill" class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border-2 border-amber-500 shadow-sm">
+                                        <i class="fa-solid fa-trophy text-amber-600"></i>
+                                        <span>1ST POSITION — GOLD MEDALIST</span>
+                                    </span>
+                                </div>
+
+                                <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700">
+                                    has secured <strong id="cert-position-inline" class="text-slate-950 uppercase">1ST</strong> rank in
+                                    <strong id="cert-event-inline" class="text-athleticNavy uppercase">EVENT NAME</strong>
+                                    under <strong id="cert-group-inline" class="text-saffron-800 uppercase">AGE GROUP</strong> category
+                                    with an official performance of <strong id="cert-perf-inline" class="font-mono text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">—</strong>
+                                    held on <strong class="text-slate-900">28th February 2026</strong>.
+                                </p>
+
+                                <!-- Structured Verification Strip: Position/Rank, Official Timing/Dist., Date of Birth -->
+                                <div class="grid grid-cols-3 gap-2.5 pt-1 text-left">
+                                    <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
+                                        <span class="block text-[9px] font-extrabold uppercase text-slate-500">Position / Rank</span>
+                                        <span id="cert-box-rank" class="font-display font-extrabold text-xs text-saffron-700">1ST (Rank #1)</span>
+                                    </div>
+                                    <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
+                                        <span class="block text-[9px] font-extrabold uppercase text-slate-500">Official Timing / Dist.</span>
+                                        <span id="cert-box-perf" class="font-display font-extrabold text-xs text-slate-900">—</span>
+                                    </div>
+                                    <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
+                                        <span class="block text-[9px] font-extrabold uppercase text-slate-500">Date of Birth</span>
+                                        <span id="cert-box-dob" class="font-display font-extrabold text-xs text-slate-900">—</span>
+                                    </div>
+                                </div>
                             </div>
 
-                            <!-- Rank & Position Highlight Pill -->
-                            <div class="py-0.5">
-                                <span id="cert-rank-pill" class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border-2 border-amber-500 shadow-sm">
-                                    <i class="fa-solid fa-trophy text-amber-600"></i>
-                                    <span>1ST POSITION — GOLD MEDALIST</span>
-                                </span>
-                            </div>
-
-                            <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700">
-                                has secured <strong id="cert-position-inline" class="text-slate-950 uppercase">1ST</strong> rank in
-                                <strong id="cert-event-inline" class="text-athleticNavy uppercase">EVENT NAME</strong>
-                                under <strong id="cert-group-inline" class="text-saffron-800 uppercase">AGE GROUP</strong> category
-                                with an official performance of <strong id="cert-perf-inline" class="font-mono text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">—</strong>
-                                held on <strong class="text-slate-900">28th February 2026</strong>.
-                            </p>
-
-                            <!-- Structured Verification Strip: Position/Rank, Official Timing/Dist., Date of Birth -->
-                            <div class="grid grid-cols-3 gap-2.5 pt-1 text-left">
-                                <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
-                                    <span class="block text-[9px] font-extrabold uppercase text-slate-500">Position / Rank</span>
-                                    <span id="cert-box-rank" class="font-display font-extrabold text-xs text-saffron-700">1ST (Rank #1)</span>
+                            <!-- Right Column: QR Verification Code -->
+                            <div class="col-span-3 flex flex-col items-center justify-center space-y-1.5">
+                                <div class="p-2 bg-white rounded-xl border-2 border-slate-300 shadow-sm">
+                                    <div id="cert-qr-container" class="w-[108px] h-[108px] flex items-center justify-center"></div>
                                 </div>
-                                <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
-                                    <span class="block text-[9px] font-extrabold uppercase text-slate-500">Official Timing / Dist.</span>
-                                    <span id="cert-box-perf" class="font-display font-extrabold text-xs text-slate-900">—</span>
-                                </div>
-                                <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
-                                    <span class="block text-[9px] font-extrabold uppercase text-slate-500">Date of Birth</span>
-                                    <span id="cert-box-dob" class="font-display font-extrabold text-xs text-slate-900">—</span>
+                                <div class="text-center">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-athleticNavy">
+                                        <i class="fa-solid fa-qrcode text-saffron-600 mr-1"></i>Scan to Verify
+                                    </span>
+                                    <span id="cert-qr-caption" class="block font-mono text-[9px] text-slate-500">
+                                        DSGA-2026-VERIFIED
+                                    </span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Right Column: QR Verification Code -->
-                        <div class="col-span-3 flex flex-col items-center justify-center space-y-1.5">
-                            <div class="p-2 bg-white rounded-xl border-2 border-slate-300 shadow-sm">
-                                <div id="cert-qr-container" class="w-[108px] h-[108px] flex items-center justify-center"></div>
+                        <!-- BOTTOM SECTION: THREE OFFICIAL SIGNATURES -->
+                        <div class="relative z-10 pt-1.5 border-t border-amber-300/80 grid grid-cols-3 gap-5 items-end text-center px-2">
+                            <!-- Signature 1: Sri Parag Bhowmick -->
+                            <div class="flex flex-col items-center">
+                                <div class="h-12 w-full flex items-end justify-center pb-0.5">
+                                    <img src="parag bhowmick.png" alt="Signature of Sri Parag Bhowmick" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[180px] object-contain">
+                                </div>
+                                <div class="w-64 mx-auto border-t border-slate-800 pt-1">
+                                    <p class="font-display font-black text-xs text-slate-950 leading-tight">Sri Parag Bhowmick</p>
+                                    <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Secretary, Athletics Sub-committee</p>
+                                    <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
+                                </div>
                             </div>
-                            <div class="text-center">
-                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-athleticNavy">
-                                    <i class="fa-solid fa-qrcode text-saffron-600 mr-1"></i>Scan to Verify
-                                </span>
-                                <span id="cert-qr-caption" class="block font-mono text-[9px] text-slate-500">
-                                    DSGA-2026-VERIFIED
-                                </span>
+
+                            <!-- Signature 2: Sri Sanchay Ghosh -->
+                            <div class="flex flex-col items-center">
+                                <div class="h-12 w-full flex items-end justify-center pb-0.5">
+                                    <img src="sanchay ghosh.png" alt="Signature of Sri Sanchay Ghosh" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[180px] object-contain">
+                                </div>
+                                <div class="w-64 mx-auto border-t border-slate-800 pt-1">
+                                    <p class="font-display font-black text-xs text-slate-950 leading-tight">Sri Sanchay Ghosh</p>
+                                    <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Hon’ble General Secretary</p>
+                                    <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
+                                </div>
+                            </div>
+
+                            <!-- Signature 3: Dr. Sourav Chakraborty -->
+                            <div class="flex flex-col items-center">
+                                <div class="h-12 w-full flex items-end justify-center pb-0.5">
+                                    <img src="sourav chakraborty.png" alt="Signature of Dr. Sourav Chakraborty" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[190px] object-contain">
+                                </div>
+                                <div class="w-64 mx-auto border-t border-slate-800 pt-1">
+                                    <p class="font-display font-black text-xs text-slate-950 leading-tight">Dr. Sourav Chakraborty</p>
+                                    <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Working President</p>
+                                    <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
+                                </div>
                             </div>
                         </div>
+
                     </div>
-
-                    <!-- BOTTOM SECTION: THREE OFFICIAL SIGNATURES -->
-                    <div class="relative z-10 pt-1.5 border-t border-amber-300/80 grid grid-cols-3 gap-5 items-end text-center px-2">
-                        <!-- Signature 1: Sri Parag Bhowmick -->
-                        <div class="flex flex-col items-center">
-                            <div class="h-12 w-full flex items-end justify-center pb-0.5">
-                                <img src="parag bhowmick.png" alt="Signature of Sri Parag Bhowmick" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[180px] object-contain">
-                            </div>
-                            <div class="w-64 mx-auto border-t border-slate-800 pt-1">
-                                <p class="font-display font-black text-xs text-slate-950 leading-tight">Sri Parag Bhowmick</p>
-                                <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Secretary, Athletics Sub-committee</p>
-                                <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
-                            </div>
-                        </div>
-
-                        <!-- Signature 2: Sri Sanchay Ghosh -->
-                        <div class="flex flex-col items-center">
-                            <div class="h-12 w-full flex items-end justify-center pb-0.5">
-                                <img src="sanchay ghosh.png" alt="Signature of Sri Sanchay Ghosh" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[180px] object-contain">
-                            </div>
-                            <div class="w-64 mx-auto border-t border-slate-800 pt-1">
-                                <p class="font-display font-black text-xs text-slate-950 leading-tight">Sri Sanchay Ghosh</p>
-                                <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Hon’ble General Secretary</p>
-                                <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
-                            </div>
-                        </div>
-
-                        <!-- Signature 3: Dr. Sourav Chakraborty -->
-                        <div class="flex flex-col items-center">
-                            <div class="h-12 w-full flex items-end justify-center pb-0.5">
-                                <img src="sourav chakraborty.png" alt="Signature of Dr. Sourav Chakraborty" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[190px] object-contain">
-                            </div>
-                            <div class="w-64 mx-auto border-t border-slate-800 pt-1">
-                                <p class="font-display font-black text-xs text-slate-950 leading-tight">Dr. Sourav Chakraborty</p>
-                                <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Working President</p>
-                                <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -786,6 +798,7 @@
         let resultSheetLoaded = false;
         let activeModalRecordId = null;
         let fetchTimeoutHandle = null;
+        let certZoomedFull = false;
 
         function getCellText(cell) {
             if (!cell) return "";
@@ -1824,11 +1837,72 @@
         }
 
         /* =========================================================
+           MOBILE & DESKTOP RESPONSIVE CERTIFICATE SCALING + ZOOM
+           ========================================================= */
+        function fitCertificateToViewport() {
+            const modal = document.getElementById("certificate-modal");
+            if (!modal || modal.classList.contains("hidden")) return;
+
+            const viewport = document.getElementById("certificate-viewport");
+            const wrapper = document.getElementById("certificate-scale-wrapper");
+            const sheet = document.getElementById("certificate-sheet");
+            if (!viewport || !wrapper || !sheet) return;
+
+            const baseWidth = 1080;
+            const baseHeight = 755;
+
+            if (certZoomedFull) {
+                sheet.style.transform = "scale(1)";
+                wrapper.style.width = `${baseWidth}px`;
+                wrapper.style.height = `${baseHeight}px`;
+                viewport.classList.remove("items-center", "justify-center");
+                viewport.classList.add("items-start", "justify-start");
+                return;
+            }
+
+            const padX = window.innerWidth < 640 ? 20 : 48;
+            const padY = window.innerWidth < 640 ? 20 : 48;
+            const availW = Math.max(260, viewport.clientWidth - padX);
+            const availH = Math.max(220, viewport.clientHeight - padY);
+            const scale = Math.min(1, availW / baseWidth, availH / baseHeight);
+
+            sheet.style.transform = `scale(${scale})`;
+            wrapper.style.width = `${Math.round(baseWidth * scale)}px`;
+            wrapper.style.height = `${Math.round(baseHeight * scale)}px`;
+            viewport.classList.add("items-center", "justify-center");
+            viewport.classList.remove("items-start", "justify-start");
+        }
+
+        function toggleCertificateZoom() {
+            certZoomedFull = !certZoomedFull;
+            const label = document.getElementById("cert-zoom-label");
+            const icon = document.getElementById("cert-zoom-icon");
+            if (certZoomedFull) {
+                label.textContent = "Fit Screen";
+                icon.className = "fa-solid fa-compress";
+            } else {
+                label.textContent = "100% Zoom";
+                icon.className = "fa-solid fa-magnifying-glass-plus";
+            }
+            fitCertificateToViewport();
+        }
+
+        window.addEventListener("resize", fitCertificateToViewport);
+        window.addEventListener("orientationchange", () => {
+            setTimeout(fitCertificateToViewport, 120);
+        });
+
+        /* =========================================================
            OFFICIAL MERIT CERTIFICATE GENERATOR & QR ENGINE
            ========================================================= */
         function openCertificateModal(recordId) {
             const r = allResults.find(item => item.id === recordId);
             if (!r || !isPodiumWinner(r)) return;
+
+            // Reset zoom to fit-to-screen whenever opening a certificate
+            certZoomedFull = false;
+            document.getElementById("cert-zoom-label").textContent = "100% Zoom";
+            document.getElementById("cert-zoom-icon").className = "fa-solid fa-magnifying-glass-plus";
 
             const cleanReg = normalizeRegNo(r.regNo) || r.regNo || "N/A";
             const serialCode = `DSGA/APD/2026/${String(r.id).padStart(4, "0")}`;
@@ -1915,10 +1989,11 @@
             }
             document.getElementById("cert-qr-caption").textContent = `${cleanReg} • BIB-${r.bib}`;
 
-            // Open Certificate Modal
+            // Open Certificate Modal & Fit to Screen
             const certModal = document.getElementById("certificate-modal");
             certModal.classList.remove("hidden");
             certModal.classList.add("flex");
+            requestAnimationFrame(fitCertificateToViewport);
         }
 
         function closeCertificateModal() {
@@ -1939,6 +2014,7 @@
             document.body.classList.remove("printing-certificate");
             const injected = document.getElementById("dynamic-cert-page-style");
             if (injected) injected.remove();
+            fitCertificateToViewport();
         }
 
         function printResultsTable() {
