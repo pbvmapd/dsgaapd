@@ -6,12 +6,14 @@
   <title>2022 Official Results — 7th Chairman Cup Athletics | DSGA Alipurduar</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Cinzel/Playfair for Official Certificate -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- QRCode.js for Official Certificate Verification QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -20,6 +22,8 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'sans-serif'],
+            certTitle: ['Cinzel', 'serif'],
+            certSerif: ['Playfair Display', 'serif'],
           },
           colors: {
             saffron: {
@@ -44,6 +48,25 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Official Certificate Ornamental Styling (Matching 2026 Saffron & Amber Heritage Design) */
+    .cert-paper {
+      background: radial-gradient(circle at center, #ffffff 55%, #fffbeb 100%);
+      position: relative;
+    }
+    .cert-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.065;
+      z-index: 0;
+    }
+    .sig-img {
+      mix-blend-mode: multiply;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
@@ -53,6 +76,28 @@
         top: 0;
         width: 100%;
         background: white !important;
+      }
+      body.printing-certificate #certificate-scale-wrapper {
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      body.printing-certificate #certificate-sheet,
+      body.printing-certificate #certificate-sheet * {
+        visibility: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-certificate #certificate-sheet {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        transform: none !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        z-index: 99999 !important;
       }
       .no-print { display: none !important; }
     }
@@ -77,6 +122,31 @@
         </text>
         <ellipse cx="120" cy="156" rx="34" ry="18" fill="#64748b"/>
         <circle cx="152" cy="152" r="12" fill="#64748b"/>
+      </svg>`;
+      imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+    }
+
+    function applyDsgaCertLogoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="106" fill="#0d4a26" stroke="#082e17" stroke-width="3"/>
+        <circle cx="110" cy="110" r="76" fill="#ffffff" stroke="#082e17" stroke-width="3"/>
+        <defs>
+          <path id="dsgaTop" d="M 22,110 A 88,88 0 1,1 198,110" />
+          <path id="dsgaBot" d="M 32,126 A 86,86 0 0,0 188,126" />
+        </defs>
+        <text font-family="Arial, sans-serif" font-weight="800" font-size="12.5" fill="#ffffff" letter-spacing="0.8">
+          <textPath href="#dsgaTop" startOffset="50%" text-anchor="middle">ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION</textPath>
+        </text>
+        <text font-family="Arial, sans-serif" font-weight="900" font-size="14.5" fill="#ffffff" letter-spacing="1.2">
+          <textPath href="#dsgaBot" startOffset="50%" text-anchor="middle">★ ESTD. - 2014 ★</textPath>
+        </text>
+        <path d="M56 142 Q56 105 42 94 Q58 104 60 120 Q64 102 78 94 Q62 108 60 142 Z" fill="#16a34a"/>
+        <path d="M164 142 Q164 105 150 94 Q166 104 168 120 Q172 102 186 94 Q170 108 168 142 Z" fill="#16a34a"/>
+        <text x="110" y="92" font-family="Georgia, serif" font-weight="900" font-size="16" fill="#0d4a26" text-anchor="middle">D.S.G.A</text>
+        <text x="110" y="114" font-family="Arial, sans-serif" font-weight="800" font-size="10" fill="#b45309" text-anchor="middle">ALIPURDUAR</text>
+        <text x="110" y="132" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" fill="#334155" text-anchor="middle">WEST BENGAL</text>
       </svg>`;
       imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
     }
@@ -200,10 +270,10 @@
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-5">
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-5 no-print">
 
     <!-- SUMMARY STATS & CHAMPION CLUB BANNER -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-saffron-200 shadow-sm flex items-center gap-3">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center font-bold text-lg flex-shrink-0">
           <i class="fa-solid fa-medal"></i>
@@ -247,7 +317,7 @@
     </section>
 
     <!-- SMART CASCADING FILTER & SEARCH PANEL -->
-    <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-saffron-200 shadow-md space-y-4 no-print">
+    <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-saffron-200 shadow-md space-y-4">
       <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div class="relative flex-grow">
           <input
@@ -355,12 +425,12 @@
 
     <!-- VIEW 2: COMPACT DATA TABLE VIEW -->
     <section id="table-view-container" class="hidden space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-saffron-200 shadow-sm no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-saffron-200 shadow-sm">
         <span class="text-xs font-bold text-slate-700" id="table-summary-text">Showing all filtered rows</span>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+          <button type="button" onclick="printResultsTable()" class="px-3.5 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
             <i class="fa-solid fa-print"></i>
-            <span>Print</span>
+            <span>Print Table</span>
           </button>
         </div>
       </div>
@@ -444,7 +514,7 @@
   </main>
 
   <!-- OFFICIAL RECORD CARD / RESULT VERIFICATION SLIP MODAL -->
-  <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true">
+  <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4 no-print" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-saffron-300">
       <!-- Modal Header -->
       <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 p-4 text-white flex items-center justify-between gap-3">
@@ -466,14 +536,213 @@
       <!-- Modal Footer -->
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div id="modal-career-wrap"></div>
-        <div class="flex items-center gap-2 ml-auto">
-          <button type="button" onclick="printSingleCard()" class="px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-print"></i>
-            <span>Print Slip</span>
-          </button>
-          <button type="button" onclick="closeAthleteModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
-            Close
-          </button>
+        <div class="flex items-center gap-2 ml-auto" id="modal-action-buttons"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL MERIT CERTIFICATE MODAL (MATCHING 2026 DESIGN — 1ST, 2ND & 3RD POSITION HOLDERS) -->
+  <div id="certificate-modal" class="fixed inset-0 z-[60] hidden flex-col bg-slate-950/95 backdrop-blur-md" role="dialog" aria-modal="true">
+    <!-- Top Action Bar -->
+    <div class="sticky top-0 z-20 bg-athleticNavy text-white px-3 sm:px-4 py-2.5 sm:py-3 border-b border-saffron-500/40 shadow-lg flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-saffron-500 flex items-center justify-center text-white shadow flex-shrink-0">
+          <i class="fa-solid fa-certificate"></i>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xs sm:text-base font-extrabold leading-tight truncate">Official Merit Certificate — Alipurduar D.S.G.A (2022)</h3>
+          <p class="text-[10px] sm:text-[11px] text-slate-300 truncate">Fitted to your screen • Tap 100% Zoom to inspect details</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+        <button type="button" id="cert-zoom-btn" onclick="toggleCertificateZoom()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-xs inline-flex items-center gap-1.5 border border-white/20 transition">
+          <i class="fa-solid fa-magnifying-glass-plus" id="cert-zoom-icon"></i>
+          <span id="cert-zoom-label">100% Zoom</span>
+        </button>
+        <button type="button" onclick="downloadOfficialCertificate()" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-saffron-500 to-amber-500 hover:from-saffron-600 hover:to-amber-600 text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-md transition">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>PDF / Print</span>
+        </button>
+        <button type="button" onclick="closeCertificateModal()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs inline-flex items-center gap-1 transition">
+          <i class="fa-solid fa-xmark"></i>
+          <span class="hidden sm:inline">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Scaled Certificate Viewport (Fits 100% on Phone Screens) -->
+    <div id="certificate-viewport" class="flex-grow w-full overflow-auto flex items-center justify-center p-2.5 sm:p-6">
+      <div id="certificate-scale-wrapper" class="relative flex-shrink-0">
+        <div id="certificate-sheet" class="cert-paper w-[1080px] h-[755px] bg-white shadow-2xl border-[10px] border-double border-amber-600 p-2.5 text-slate-900 select-none origin-top-left">
+          <!-- Inner Decorative Border -->
+          <div class="w-full h-full border-2 border-emerald-800/80 px-8 py-4 flex flex-col justify-between relative overflow-hidden">
+
+            <!-- Corner Ornaments -->
+            <div class="absolute top-2 left-2 w-7 h-7 border-t-4 border-l-4 border-amber-600"></div>
+            <div class="absolute top-2 right-2 w-7 h-7 border-t-4 border-r-4 border-amber-600"></div>
+            <div class="absolute bottom-2 left-2 w-7 h-7 border-b-4 border-l-4 border-amber-600"></div>
+            <div class="absolute bottom-2 right-2 w-7 h-7 border-b-4 border-r-4 border-amber-600"></div>
+
+            <!-- Center Watermark -->
+            <div class="cert-watermark">
+              <img src="DSGA logo.jpeg" alt="" onerror="applyDsgaCertLogoFallback(this)" class="w-[380px] h-[380px] object-contain rounded-full">
+            </div>
+
+            <!-- TOP HEADER: ALIPURDUAR DSGA LOGO AT TOP + ORGANIZATION TITLE -->
+            <div class="relative z-10 text-center space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 px-2">
+                <span id="cert-serial-no" class="font-mono bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded text-slate-800">CERT NO: DSGA/APD/2022/0001</span>
+                <span class="uppercase tracking-wider text-emerald-900">Championship Year: 2022</span>
+                <span id="cert-reg-top" class="font-mono bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded text-slate-800">REG NO: —</span>
+              </div>
+
+              <!-- Alipurduar DSGA Official Logo Centered at Top -->
+              <div class="flex justify-center pt-0.5">
+                <div class="w-24 h-24 rounded-full bg-white p-0.5 border-2 border-emerald-800 shadow-md flex items-center justify-center overflow-hidden">
+                  <img src="DSGA logo.jpeg" alt="Alipurduar District Sports & Games Association Logo" onerror="applyDsgaCertLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+                </div>
+              </div>
+
+              <h1 class="font-certTitle text-2xl font-black tracking-wide text-emerald-950 uppercase">
+                Alipurduar District Sports &amp; Games Association
+              </h1>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-700">
+                Alipurduar • West Bengal, India • Regd. No. S/M/2340 of 2017
+              </p>
+
+              <div class="pt-0.5">
+                <span class="inline-block bg-gradient-to-r from-athleticNavy via-slate-800 to-athleticNavy text-amber-300 font-display font-extrabold text-xs uppercase tracking-[0.18em] px-6 py-1.5 rounded-full border border-amber-400 shadow-sm">
+                  7th Chairman Cup Inter Club Athletic Meet — 2022
+                </span>
+              </div>
+
+              <div class="pt-1">
+                <h2 class="font-certTitle text-3xl font-black tracking-[0.16em] text-amber-700 uppercase drop-shadow-sm">
+                  Certificate of Merit
+                </h2>
+                <div class="w-64 h-0.5 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-1"></div>
+              </div>
+            </div>
+
+            <!-- MIDDLE SECTION: ATHLETE PHOTO | MERIT CITATION & DETAILS | QR CODE -->
+            <div class="relative z-10 grid grid-cols-12 gap-5 items-center my-2 px-2">
+
+              <!-- Left Column: Athlete Photo + Bib Only -->
+              <div class="col-span-3 flex flex-col items-center space-y-2">
+                <div id="cert-photo-box" class="w-32 h-40 rounded-xl bg-white border-[3px] border-amber-500 shadow-md overflow-hidden flex flex-col items-center justify-center text-center">
+                  <!-- Injected dynamically -->
+                </div>
+                <div class="text-center">
+                  <span id="cert-bib-badge" class="inline-block bg-athleticNavy text-white font-mono text-[11px] font-extrabold px-3.5 py-0.5 rounded">
+                    BIB #—
+                  </span>
+                </div>
+              </div>
+
+              <!-- Center Column: Formal Citation + Rank + Event Metrics -->
+              <div class="col-span-6 text-center space-y-2">
+                <p class="font-certSerif italic text-base text-slate-700">
+                  This is to proudly certify that
+                </p>
+
+                <div>
+                  <h3 id="cert-athlete-name" class="font-certTitle text-2xl sm:text-[26px] font-black text-athleticNavy uppercase tracking-wide border-b-2 border-amber-400/80 inline-block px-5 pb-0.5">
+                    ATHLETE NAME
+                  </h3>
+                  <p id="cert-father-club" class="text-xs font-semibold text-slate-600 mt-1">
+                    Son / Daughter of <strong class="text-slate-900">—</strong> • Representing <strong class="text-saffron-800">—</strong>
+                  </p>
+                </div>
+
+                <!-- Rank & Position Highlight Pill -->
+                <div class="py-0.5">
+                  <span id="cert-rank-pill" class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border-2 border-amber-500 shadow-sm">
+                    <i class="fa-solid fa-trophy text-amber-600"></i>
+                    <span>1ST POSITION — GOLD MEDALIST</span>
+                  </span>
+                </div>
+
+                <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700">
+                  has secured <strong id="cert-position-inline" class="text-slate-950 uppercase">1ST</strong> rank in
+                  <strong id="cert-event-inline" class="text-athleticNavy uppercase">EVENT NAME</strong>
+                  under <strong id="cert-group-inline" class="text-saffron-800 uppercase">AGE GROUP</strong> category
+                  with an official performance of <strong id="cert-perf-inline" class="font-mono text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">—</strong>
+                  in the <strong class="text-slate-900">7th Chairman Cup (2022)</strong>.
+                </p>
+
+                <!-- Structured Verification Strip: Position/Rank, Official Timing/Dist., Date of Birth -->
+                <div class="grid grid-cols-3 gap-2.5 pt-1 text-left">
+                  <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
+                    <span class="block text-[9px] font-extrabold uppercase text-slate-500">Position / Rank</span>
+                    <span id="cert-box-rank" class="font-display font-extrabold text-xs text-saffron-700">1ST (Rank #1)</span>
+                  </div>
+                  <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
+                    <span class="block text-[9px] font-extrabold uppercase text-slate-500">Official Timing / Dist.</span>
+                    <span id="cert-box-perf" class="font-display font-extrabold text-xs text-slate-900">—</span>
+                  </div>
+                  <div class="bg-slate-50/90 border border-slate-300 rounded-lg px-3 py-1.5">
+                    <span class="block text-[9px] font-extrabold uppercase text-slate-500">Date of Birth</span>
+                    <span id="cert-box-dob" class="font-display font-extrabold text-xs text-slate-900">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: QR Verification Code -->
+              <div class="col-span-3 flex flex-col items-center justify-center space-y-1.5">
+                <div class="p-2 bg-white rounded-xl border-2 border-slate-300 shadow-sm">
+                  <div id="cert-qr-container" class="w-[108px] h-[108px] flex items-center justify-center"></div>
+                </div>
+                <div class="text-center">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-athleticNavy">
+                    <i class="fa-solid fa-qrcode text-saffron-600 mr-1"></i>Scan to Verify
+                  </span>
+                  <span id="cert-qr-caption" class="block font-mono text-[9px] text-slate-500">
+                    DSGA-2022-VERIFIED
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOTTOM SECTION: THREE OFFICIAL SIGNATURES -->
+            <div class="relative z-10 pt-1.5 border-t border-amber-300/80 grid grid-cols-3 gap-5 items-end text-center px-2">
+              <!-- Signature 1: Sri Parag Bhowmick -->
+              <div class="flex flex-col items-center">
+                <div class="h-12 w-full flex items-end justify-center pb-0.5">
+                  <img src="parag bhowmick.png" alt="Signature of Sri Parag Bhowmick" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[180px] object-contain">
+                </div>
+                <div class="w-64 mx-auto border-t border-slate-800 pt-1">
+                  <p class="font-display font-black text-xs text-slate-950 leading-tight">Sri Parag Bhowmick</p>
+                  <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Secretary, Athletics Sub-committee</p>
+                  <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
+                </div>
+              </div>
+
+              <!-- Signature 2: Sri Sanchay Ghosh -->
+              <div class="flex flex-col items-center">
+                <div class="h-12 w-full flex items-end justify-center pb-0.5">
+                  <img src="sanchay ghosh.png" alt="Signature of Sri Sanchay Ghosh" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[180px] object-contain">
+                </div>
+                <div class="w-64 mx-auto border-t border-slate-800 pt-1">
+                  <p class="font-display font-black text-xs text-slate-950 leading-tight">Sri Sanchay Ghosh</p>
+                  <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Hon’ble General Secretary</p>
+                  <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
+                </div>
+              </div>
+
+              <!-- Signature 3: Dr. Sourav Chakraborty -->
+              <div class="flex flex-col items-center">
+                <div class="h-12 w-full flex items-end justify-center pb-0.5">
+                  <img src="sourav chakraborty.png" alt="Signature of Dr. Sourav Chakraborty" onerror="this.style.display='none'" class="sig-img max-h-11 max-w-[190px] object-contain">
+                </div>
+                <div class="w-64 mx-auto border-t border-slate-800 pt-1">
+                  <p class="font-display font-black text-xs text-slate-950 leading-tight">Dr. Sourav Chakraborty</p>
+                  <p class="font-display font-bold text-[10.5px] text-slate-800 leading-tight mt-0.5">Working President</p>
+                  <p class="text-[10px] font-bold text-emerald-900">Alipurduar D.S.G.A</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>
@@ -502,7 +771,7 @@
     </div>
   </footer>
 
-  <!-- LIVE GOOGLE SHEETS JSONP & FILTERING ENGINE -->
+  <!-- LIVE GOOGLE SHEETS JSONP, FILTERING & CERTIFICATE ENGINE -->
   <script>
     const RESULT_2022_SHEET_ID = "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4";
     const RESULT_2022_TAB = "RESULT";
@@ -532,6 +801,7 @@
     let photoOnlyFilter = false;
     let resultSheetLoaded = false;
     let activeModalRecordId = null;
+    let certZoomedFull = false;
 
     function getCellText(cell) {
       if (!cell) return "";
@@ -548,6 +818,10 @@
     function isValidRegNo(regNo) {
       const cleaned = normalizeRegNo(regNo);
       return cleaned && cleaned !== "N/A" && cleaned !== "--" && cleaned !== "—" && cleaned !== "NIL";
+    }
+
+    function isPodiumWinner(record) {
+      return record && !record.cancelled && (record.rankOrder === 1 || record.rankOrder === 2 || record.rankOrder === 3);
     }
 
     function normalizePersonKey(rawName) {
@@ -585,28 +859,28 @@
       return "";
     }
 
-    function buildDrivePhotoUrl(rawValue) {
+    function buildDrivePhotoUrl(rawValue, size = 300) {
       if (!rawValue) return "";
       const fid = extractDriveFileId(rawValue);
-      if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s300`;
+      if (fid) return `https://lh3.googleusercontent.com/d/${fid}=s${size}`;
       const val = String(rawValue).trim();
       if (val.startsWith("http")) return val;
       return "";
     }
 
-    function resolveAthletePhoto(record) {
+    function resolveAthletePhoto(record, size = 300) {
       if (record.cancelled) return "";
       const regKey = normalizeRegNo(record.regNo);
 
       if (regKey && regKey !== "N/A" && photoIdMap[regKey]) {
-        return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s300`;
+        return `https://lh3.googleusercontent.com/d/${photoIdMap[regKey]}=s${size}`;
       }
       if (regKey && regKey !== "N/A" && masterPhotoMap[regKey]) {
-        const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey]);
+        const masterUrl = buildDrivePhotoUrl(masterPhotoMap[regKey], size);
         if (masterUrl) return masterUrl;
       }
       if (record.rawPhoto) {
-        const resUrl = buildDrivePhotoUrl(record.rawPhoto);
+        const resUrl = buildDrivePhotoUrl(record.rawPhoto, size);
         if (resUrl) return resUrl;
       }
       const nameKey = normalizePersonKey(record.name);
@@ -1184,9 +1458,10 @@
             return;
           }
 
-          const photoUrl = resolveAthletePhoto(ath);
+          const photoUrl = resolveAthletePhoto(ath, 240);
           const initials = getInitials(ath.name);
           const hasReg = isValidRegNo(ath.regNo);
+          const canCert = isPodiumWinner(ath);
 
           let medalTheme = {
             cardBorder: "border-slate-200 bg-slate-50/60",
@@ -1230,6 +1505,14 @@
                </a>`
             : "";
 
+          const certBtnHtml = canCert
+            ? `<button type="button" onclick="event.stopPropagation(); openCertificateModal(${ath.id})" title="Download Official Merit Certificate"
+                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-saffron-600 hover:from-amber-600 hover:to-saffron-700 text-white text-[11px] font-extrabold shadow-sm transition">
+                 <i class="fa-solid fa-certificate text-[10px]"></i>
+                 <span>Certificate</span>
+               </button>`
+            : "";
+
           html += `
             <div onclick="openAthleteModal(${ath.id})" class="cursor-pointer rounded-2xl border ${medalTheme.cardBorder} p-3.5 hover:shadow-md transition flex flex-col justify-between gap-2.5 group">
               <div class="flex items-start gap-3">
@@ -1264,7 +1547,7 @@
                 </div>
               </div>
 
-              <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+              <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
                   <span class="text-[10px] uppercase font-bold text-slate-400 block">Performance</span>
                   <span class="font-display font-extrabold text-sm ${medalTheme.perfColor}">
@@ -1273,7 +1556,8 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   ${ath.points > 0 ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">+${ath.points} pts</span>` : ""}
-                  <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:bg-saffron-500 group-hover:text-white group-hover:border-saffron-500 flex items-center justify-center transition" title="Open Official Record Card">
+                  ${certBtnHtml}
+                  <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:bg-athleticNavy group-hover:text-white group-hover:border-athleticNavy flex items-center justify-center transition" title="Open Official Record Card">
                     <i class="fa-solid fa-id-badge text-xs"></i>
                   </span>
                 </div>
@@ -1325,9 +1609,10 @@
         else if (r.rankOrder === 2) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-slate-200 text-slate-800">2ND</span>`;
         else if (r.rankOrder === 3) rankBadge = `<span class="px-2 py-0.5 rounded font-extrabold text-[11px] bg-orange-100 text-orange-800 border border-orange-300">3RD</span>`;
 
-        const photoUrl = resolveAthletePhoto(r);
+        const photoUrl = resolveAthletePhoto(r, 240);
         const initials = getInitials(r.name);
         const hasReg = isValidRegNo(r.regNo);
+        const canCert = isPodiumWinner(r);
 
         const photoCellHtml = photoUrl
           ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
@@ -1338,6 +1623,14 @@
         const regCellHtml = hasReg
           ? `<a href="athlete-profile.html?reg=${encodeURIComponent(r.regNo)}" title="View full 2022–2026 career record" class="font-mono text-xs font-extrabold text-saffron-700 hover:text-saffron-900 hover:underline">${escapeHtml(r.regNo)}</a>`
           : `<span class="font-mono text-xs text-slate-500">${escapeHtml(r.regNo)}</span>`;
+
+        const certActionBtn = canCert
+          ? `<button type="button" onclick="openCertificateModal(${r.id})" title="Download Official Merit Certificate"
+               class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-saffron-600 hover:from-amber-600 hover:to-saffron-700 text-white text-xs font-extrabold inline-flex items-center gap-1 shadow-sm transition">
+               <i class="fa-solid fa-certificate text-[10px]"></i>
+               <span>Certificate</span>
+             </button>`
+          : "";
 
         return `
           <tr class="${r.cancelled ? "bg-slate-50 text-slate-400 italic" : "hover:bg-saffron-50/60 transition"}">
@@ -1360,7 +1653,8 @@
             <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${r.points}</td>
             <td class="py-2.5 px-3 text-center no-print whitespace-nowrap">
               ${r.cancelled ? "—" : `
-                <div class="inline-flex items-center gap-1">
+                <div class="inline-flex items-center gap-1.5">
+                  ${certActionBtn}
                   <button type="button" onclick="openAthleteModal(${r.id})" class="px-2.5 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-500 text-saffron-800 hover:text-white text-xs font-bold transition">
                     Card
                   </button>
@@ -1442,9 +1736,10 @@
       if (!r || r.cancelled) return;
       activeModalRecordId = recordId;
 
-      const photoUrl = resolveAthletePhoto(r);
+      const photoUrl = resolveAthletePhoto(r, 300);
       const initials = getInitials(r.name);
       const hasReg = isValidRegNo(r.regNo);
+      const canCert = isPodiumWinner(r);
 
       const photoMarkup = photoUrl
         ? `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
@@ -1507,6 +1802,24 @@
              <span>Open Registration Portal</span>
            </a>`;
 
+      const certModalBtn = canCert
+        ? `<button type="button" onclick="openCertificateModal(${r.id})" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-saffron-600 hover:from-amber-600 hover:to-saffron-700 text-white font-extrabold text-xs inline-flex items-center gap-1.5 shadow-sm">
+             <i class="fa-solid fa-certificate"></i>
+             <span>Certificate</span>
+           </button>`
+        : "";
+
+      document.getElementById("modal-action-buttons").innerHTML = `
+        ${certModalBtn}
+        <button type="button" onclick="printSingleCard()" class="px-3.5 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Print Slip</span>
+        </button>
+        <button type="button" onclick="closeAthleteModal()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
+          Close
+        </button>
+      `;
+
       const modal = document.getElementById("athlete-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1517,6 +1830,195 @@
       const modal = document.getElementById("athlete-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+    }
+
+    /* =========================================================
+       MOBILE & DESKTOP RESPONSIVE CERTIFICATE SCALING + ZOOM
+       ========================================================= */
+    function fitCertificateToViewport() {
+      const modal = document.getElementById("certificate-modal");
+      if (!modal || modal.classList.contains("hidden")) return;
+
+      const viewport = document.getElementById("certificate-viewport");
+      const wrapper = document.getElementById("certificate-scale-wrapper");
+      const sheet = document.getElementById("certificate-sheet");
+      if (!viewport || !wrapper || !sheet) return;
+
+      const baseWidth = 1080;
+      const baseHeight = 755;
+
+      if (certZoomedFull) {
+        sheet.style.transform = "scale(1)";
+        wrapper.style.width = `${baseWidth}px`;
+        wrapper.style.height = `${baseHeight}px`;
+        viewport.classList.remove("items-center", "justify-center");
+        viewport.classList.add("items-start", "justify-start");
+        return;
+      }
+
+      const padX = window.innerWidth < 640 ? 20 : 48;
+      const padY = window.innerWidth < 640 ? 20 : 48;
+      const availW = Math.max(260, viewport.clientWidth - padX);
+      const availH = Math.max(220, viewport.clientHeight - padY);
+      const scale = Math.min(1, availW / baseWidth, availH / baseHeight);
+
+      sheet.style.transform = `scale(${scale})`;
+      wrapper.style.width = `${Math.round(baseWidth * scale)}px`;
+      wrapper.style.height = `${Math.round(baseHeight * scale)}px`;
+      viewport.classList.add("items-center", "justify-center");
+      viewport.classList.remove("items-start", "justify-start");
+    }
+
+    function toggleCertificateZoom() {
+      certZoomedFull = !certZoomedFull;
+      const label = document.getElementById("cert-zoom-label");
+      const icon = document.getElementById("cert-zoom-icon");
+      if (certZoomedFull) {
+        label.textContent = "Fit Screen";
+        icon.className = "fa-solid fa-compress";
+      } else {
+        label.textContent = "100% Zoom";
+        icon.className = "fa-solid fa-magnifying-glass-plus";
+      }
+      fitCertificateToViewport();
+    }
+
+    window.addEventListener("resize", fitCertificateToViewport);
+    window.addEventListener("orientationchange", () => {
+      setTimeout(fitCertificateToViewport, 120);
+    });
+
+    /* =========================================================
+       OFFICIAL MERIT CERTIFICATE GENERATOR & QR ENGINE (2022)
+       ========================================================= */
+    function openCertificateModal(recordId) {
+      const r = allResults.find(item => item.id === recordId);
+      if (!r || !isPodiumWinner(r)) return;
+
+      certZoomedFull = false;
+      document.getElementById("cert-zoom-label").textContent = "100% Zoom";
+      document.getElementById("cert-zoom-icon").className = "fa-solid fa-magnifying-glass-plus";
+
+      const cleanReg = normalizeRegNo(r.regNo) || r.regNo || "N/A";
+      const serialCode = `DSGA/APD/2022/${String(r.id).padStart(4, "0")}`;
+      const photoUrl = resolveAthletePhoto(r, 400);
+      const initials = getInitials(r.name);
+
+      // Serial & Registration Numbers
+      document.getElementById("cert-serial-no").textContent = `CERT NO: ${serialCode}`;
+      document.getElementById("cert-reg-top").textContent = `REG NO: ${cleanReg}`;
+
+      // Athlete Photo
+      const photoBox = document.getElementById("cert-photo-box");
+      if (photoUrl) {
+        photoBox.innerHTML = `<img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(r.name)}" referrerpolicy="no-referrer"
+          onerror="this.parentElement.innerHTML='<span class=\\'font-certTitle font-black text-3xl text-saffron-700\\'>${initials}</span><span class=\\'text-[10px] font-bold text-slate-400 mt-1\\'>ATHLETE PHOTO</span>'"
+          class="w-full h-full object-cover block">`;
+      } else {
+        photoBox.innerHTML = `<span class="font-certTitle font-black text-3xl text-saffron-700">${initials}</span><span class="text-[10px] font-bold text-slate-400 mt-1">ATHLETE PHOTO</span>`;
+      }
+
+      // Bib & Date of Birth (DOB placed ONLY in cert-box-dob)
+      document.getElementById("cert-bib-badge").textContent = `BIB #${r.bib}`;
+      document.getElementById("cert-box-dob").textContent = r.dob || "N/A";
+
+      // Name, Father's Name & Club
+      document.getElementById("cert-athlete-name").textContent = r.name;
+      const fatherDisplay = (r.fatherName && r.fatherName !== "N/A") ? r.fatherName : "—";
+      document.getElementById("cert-father-club").innerHTML =
+        `Son / Daughter of <strong class="text-slate-900">${escapeHtml(fatherDisplay)}</strong> • Representing <strong class="text-saffron-800">${escapeHtml(r.club)}</strong>`;
+
+      // Position & Rank Styling (1st Gold, 2nd Silver, 3rd Bronze)
+      const rankPill = document.getElementById("cert-rank-pill");
+      let positionFullLabel = `${r.rank} POSITION`;
+      let rankNumericLabel = `${r.rank} (Rank #${r.rankOrder})`;
+
+      if (r.rankOrder === 1) {
+        positionFullLabel = "1ST POSITION — GOLD MEDALIST";
+        rankPill.className = "inline-flex items-center gap-2 px-6 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wider bg-gradient-to-r from-amber-100 via-yellow-100 to-amber-100 text-amber-950 border-2 border-amber-500 shadow-sm";
+        rankPill.innerHTML = `<i class="fa-solid fa-trophy text-amber-600"></i><span>${positionFullLabel}</span>`;
+      } else if (r.rankOrder === 2) {
+        positionFullLabel = "2ND POSITION — SILVER MEDALIST";
+        rankPill.className = "inline-flex items-center gap-2 px-6 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wider bg-gradient-to-r from-slate-100 via-slate-200 to-slate-100 text-slate-900 border-2 border-slate-500 shadow-sm";
+        rankPill.innerHTML = `<i class="fa-solid fa-medal text-slate-600"></i><span>${positionFullLabel}</span>`;
+      } else if (r.rankOrder === 3) {
+        positionFullLabel = "3RD POSITION — BRONZE MEDALIST";
+        rankPill.className = "inline-flex items-center gap-2 px-6 py-1.5 rounded-full text-sm font-extrabold uppercase tracking-wider bg-gradient-to-r from-orange-100 via-amber-100 to-orange-100 text-orange-950 border-2 border-orange-500 shadow-sm";
+        rankPill.innerHTML = `<i class="fa-solid fa-medal text-orange-600"></i><span>${positionFullLabel}</span>`;
+      }
+
+      // Citation Text & Metrics Boxes
+      document.getElementById("cert-position-inline").textContent = `${r.rank} (Rank #${r.rankOrder})`;
+      document.getElementById("cert-event-inline").textContent = r.event;
+      document.getElementById("cert-group-inline").textContent = r.group;
+      document.getElementById("cert-perf-inline").textContent = r.performance;
+
+      document.getElementById("cert-box-rank").textContent = rankNumericLabel;
+      document.getElementById("cert-box-perf").textContent = r.performance;
+
+      // Generate Verification QR Code
+      const qrContainer = document.getElementById("cert-qr-container");
+      qrContainer.innerHTML = "";
+      const verifyPayload = [
+        "ALIPURDUAR D.S.G.A - 7TH CHAIRMAN CUP 2022",
+        `CERT: ${serialCode}`,
+        `NAME: ${r.name}`,
+        `REG: ${cleanReg} | BIB: ${r.bib}`,
+        `DOB: ${r.dob}`,
+        `GROUP: ${r.group} | EVENT: ${r.event}`,
+        `POS: ${r.rank} | MARK: ${r.performance}`
+      ].join("\n");
+
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrContainer, {
+          text: verifyPayload,
+          width: 104,
+          height: 104,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        qrContainer.innerHTML = `<span class="text-[10px] font-mono text-slate-500 text-center">${escapeHtml(serialCode)}</span>`;
+      }
+      document.getElementById("cert-qr-caption").textContent = `${cleanReg} • BIB-${r.bib}`;
+
+      // Open Certificate Modal & Fit to Screen
+      const certModal = document.getElementById("certificate-modal");
+      certModal.classList.remove("hidden");
+      certModal.classList.add("flex");
+      requestAnimationFrame(fitCertificateToViewport);
+    }
+
+    function closeCertificateModal() {
+      const certModal = document.getElementById("certificate-modal");
+      certModal.classList.add("hidden");
+      certModal.classList.remove("flex");
+    }
+
+    function downloadOfficialCertificate() {
+      const pageStyle = document.createElement("style");
+      pageStyle.id = "dynamic-cert-page-style";
+      pageStyle.textContent = `@page { size: A4 landscape; margin: 0; }`;
+      document.head.appendChild(pageStyle);
+      document.body.classList.add("printing-certificate");
+
+      window.print();
+
+      document.body.classList.remove("printing-certificate");
+      const injected = document.getElementById("dynamic-cert-page-style");
+      if (injected) injected.remove();
+      fitCertificateToViewport();
+    }
+
+    function printResultsTable() {
+      const pageStyle = document.createElement("style");
+      pageStyle.id = "dynamic-table-page-style";
+      pageStyle.textContent = `@page { size: A4 landscape; margin: 10mm; }`;
+      document.head.appendChild(pageStyle);
+      window.print();
+      const injected = document.getElementById("dynamic-table-page-style");
+      if (injected) injected.remove();
     }
 
     function printSingleCard() {
@@ -1547,7 +2049,10 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeAthleteModal();
+      if (e.key === "Escape") {
+        closeCertificateModal();
+        closeAthleteModal();
+      }
     });
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1556,3 +2061,4 @@
   </script>
 </body>
 </html>
+```[cite: 2, 3, 4, 5, 6, 10]
