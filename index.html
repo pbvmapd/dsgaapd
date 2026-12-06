@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>District Sports and Games Association, Alipurduar District — Athletics</title>
-    <meta name="description" content="Official portal for Alipurduar District Sports & Games Association (DSGA) Athletics Wing — 12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026), Official Circular, Registration & Results.">
+    <meta name="description" content="Official portal for Alipurduar District Sports & Games Association (DSGA) Athletics Wing — Meet 2026-27 (12th Chairman Cup Inter Club Athletic Meet, 2026), Entry Forms, Registration & Results.">
 
     <!-- Open Graph / WhatsApp / Facebook / Telegram / LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Alipurduar District Sports & Games Association">
     <meta property="og:url" content="https://dsgaapd.pages.dev/">
     <meta property="og:title" content="Alipurduar District Sports & Games Association — Athletics">
-    <meta property="og:description" content="12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026) at Alipurduar High School Playground. Check Official Circular, Registration No. & Results.">
+    <meta property="og:description" content="12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026) at Alipurduar High School Playground. Check Meet 2026-27 Circular, Entry Forms, Registration No. & Results.">
     <meta property="og:image" content="https://dsgaapd.pages.dev/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dsgaapd.pages.dev/">
     <meta name="twitter:title" content="Alipurduar District Sports & Games Association — Athletics">
-    <meta name="twitter:description" content="12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026) at Alipurduar High School Playground. Check Official Circular, Registration No. & Results.">
+    <meta name="twitter:description" content="12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026) at Alipurduar High School Playground. Check Meet 2026-27 Circular, Entry Forms, Registration No. & Results.">
     <meta name="twitter:image" content="https://dsgaapd.pages.dev/og-image.png">
 
     <!-- Tailwind CSS -->
@@ -139,7 +139,7 @@
                             ALIPURDUAR DISTRICT SPORTS &amp; GAMES ASSOCIATION
                         </h1>
                         <p class="text-[10px] sm:text-xs text-white/95 font-medium truncate">
-                            Athletics Wing • 12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026)
+                            Athletics Wing • Official Portal — Results, Registration &amp; Meet 2026-27
                         </p>
                     </div>
                 </div>
@@ -155,15 +155,17 @@
             <div class="max-w-7xl mx-auto px-3 sm:px-4">
                 <div class="hidden lg:flex items-center justify-between py-2">
                     <div class="flex items-center gap-2.5">
-                        <a href="#home" data-nav="home" class="nav-link px-3 py-1.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5">
+                        <button type="button" data-tab-target="home" class="tab-trigger px-3.5 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-house"></i>
                             <span>Home</span>
-                        </a>
+                        </button>
 
-                        <a href="#notice" data-nav="notice" class="nav-link px-3 py-1.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-bullhorn text-saffron-500"></i>
-                            <span>Official Circular</span>
-                        </a>
+                        <!-- DEDICATED MEET 2026-27 TAB -->
+                        <button type="button" data-tab-target="meet-2026-27" class="tab-trigger px-4 py-2 rounded-xl font-display font-extrabold text-sm text-white bg-gradient-to-r from-saffron-600 to-amber-500 hover:from-saffron-700 hover:to-amber-600 shadow-sm ring-2 ring-saffron-200 flex items-center gap-2 transition">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>MEET 2026-27</span>
+                            <span class="text-[10px] uppercase bg-white/20 px-1.5 py-0.5 rounded font-bold">Circular &amp; Forms</span>
+                        </button>
 
                         <!-- PROMINENT Results Dropdown (2022–2026) -->
                         <div class="relative" id="results-dropdown-wrapper">
@@ -208,20 +210,21 @@
                         </a>
                     </div>
 
-                    <span class="text-xs font-semibold text-saffron-800 bg-saffron-50 border border-saffron-200 px-3 py-1.5 rounded-lg">
-                        <i class="fa-solid fa-calendar-days text-saffron-500 mr-1"></i>28–29 Dec 2026 • Alipurduar High School (HS) Playground
-                    </span>
+                    <button type="button" data-tab-target="meet-2026-27" class="tab-trigger text-xs font-semibold text-saffron-800 bg-saffron-50 hover:bg-saffron-100 border border-saffron-200 px-3 py-1.5 rounded-lg transition">
+                        <i class="fa-solid fa-calendar-days text-saffron-500 mr-1"></i>28–29 Dec 2026 • Meet 2026-27
+                    </button>
                 </div>
 
                 <!-- Mobile Collapsible Menu -->
                 <div id="mobile-menu" class="hidden lg:hidden py-3 space-y-2.5 border-t border-slate-100">
-                    <a href="#home" class="mobile-nav-link flex items-center px-4 py-2.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-700">
+                    <button type="button" data-tab-target="home" class="tab-trigger mobile-nav-link w-full flex items-center px-4 py-2.5 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-700">
                         <i class="fa-solid fa-house w-6 text-saffron-600"></i> Home
-                    </a>
+                    </button>
 
-                    <a href="#notice" class="mobile-nav-link flex items-center px-4 py-2.5 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50">
-                        <i class="fa-solid fa-bullhorn text-saffron-500 w-6"></i> Official Circular
-                    </a>
+                    <button type="button" data-tab-target="meet-2026-27" class="tab-trigger mobile-nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl font-display font-extrabold text-sm text-white bg-gradient-to-r from-saffron-600 to-amber-500 shadow-sm">
+                        <span><i class="fa-solid fa-bullhorn w-6"></i> MEET 2026-27</span>
+                        <span class="text-[10px] uppercase bg-white/20 px-2 py-0.5 rounded font-bold">Circular &amp; Entry Forms</span>
+                    </button>
 
                     <!-- PROMINENT Mobile Results Accordion (2022–2026) -->
                     <div class="rounded-2xl border-2 border-emerald-300 overflow-hidden shadow-sm">
@@ -249,81 +252,198 @@
         </nav>
     </header>
 
-    <!-- Main Compressed Content -->
-    <main id="home" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7 space-y-5 sm:space-y-6">
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7 space-y-5 sm:space-y-6">
 
-        <!-- Compact Quick-Action Bar -->
-        <section class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-saffron-200 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-3">
-                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full overflow-hidden flex-shrink-0 bg-white shadow-sm mt-0.5 sm:mt-0">
-                    <img src="DSGA logo.jpeg" alt="DSGA Emblem" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
-                </div>
-                <div class="min-w-0">
-                    <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-saffron-600">২১ তম ডুয়ার্স উৎসব ২০২৭ • আন্তঃক্লাব বার্ষিক অ্যাথলেটিক্স প্রতিযোগিতা ২০২৬-২৭</p>
-                    <p class="font-display text-sm sm:text-base font-extrabold text-slate-900 leading-snug">12th Chairman Cup Inter Club Athletic Meet, 2026 • 28–29 Dec 2026</p>
-                    <p class="text-xs text-slate-600 font-medium mt-0.5">Alipurduar High School (HS) Playground, Alipurduar • Reporting: 10:00 AM • Fee: Rs. 50/- per athlete</p>
-                </div>
-            </div>
-
-            <!-- PROMINENT Quick-Action Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-nowrap gap-3 w-full lg:w-auto flex-shrink-0">
-                <!-- Quick-Action Results Dropdown -->
-                <div class="relative" id="quick-results-wrapper">
-                    <button type="button" id="quick-results-btn" aria-expanded="false" aria-haspopup="true"
-                        class="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-emerald-200 transition-all">
-                        <i class="fa-solid fa-trophy text-amber-300 text-base"></i>
-                        <span>Results</span>
-                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="quick-results-chevron"></i>
-                    </button>
-                    <div id="quick-results-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto top-full pt-2 w-full sm:w-56 z-50">
-                        <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 py-2 overflow-hidden">
-                            <a href="result2026.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
-                                <span>2026 Results</span>
-                                <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                            </a>
-                            <a href="result2025.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
-                                <span>2025 Results</span>
-                                <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                            </a>
-                            <a href="result2024.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
-                                <span>2024 Results</span>
-                                <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                            </a>
-                            <a href="result2023.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
-                                <span>2023 Results</span>
-                                <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                            </a>
-                            <a href="result2022.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
-                                <span>2022 Results</span>
-                                <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                            </a>
-                        </div>
+        <!-- ========================================================= -->
+        <!-- TAB 1: HOME PANEL                                         -->
+        <!-- ========================================================= -->
+        <div id="tab-home" class="tab-panel space-y-5 sm:space-y-6">
+            <!-- Association Overview & Quick-Action Bar -->
+            <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-saffron-200 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden flex-shrink-0 bg-white shadow-sm mt-0.5 sm:mt-0 border border-slate-100">
+                        <img src="DSGA logo.jpeg" alt="DSGA Emblem" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-saffron-600">Regd. No. S/M/2340 of 2017 • Affiliated to WBAA</p>
+                        <h2 class="font-display text-base sm:text-xl font-extrabold text-slate-900 leading-snug">Alipurduar District Sports &amp; Games Association — Athletics Wing</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">DSGA Office, Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</p>
                     </div>
                 </div>
 
-                <a href="registraion.html" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-athleticNavy to-slate-800 hover:from-slate-800 hover:to-slate-900 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-saffron-300 transition-all">
-                    <i class="fa-solid fa-id-card text-saffron-400 text-base"></i>
-                    <span>Find Registration No.</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-300"></i>
-                </a>
-            </div>
-        </section>
+                <!-- PROMINENT Quick-Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-nowrap gap-3 w-full lg:w-auto flex-shrink-0">
+                    <button type="button" data-tab-target="meet-2026-27"
+                        class="tab-trigger inline-flex items-center justify-center gap-2 bg-gradient-to-r from-saffron-600 to-amber-500 hover:from-saffron-700 hover:to-amber-600 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-saffron-200 transition-all">
+                        <i class="fa-solid fa-bullhorn text-base"></i>
+                        <span>MEET 2026-27</span>
+                    </button>
 
-        <!-- OFFICIAL CIRCULAR & UPCOMING COMPETITION ANNOUNCEMENT SECTION -->
-        <section id="notice" class="space-y-3.5 sm:space-y-4 scroll-mt-24">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5">
+                    <!-- Quick-Action Results Dropdown -->
+                    <div class="relative" id="quick-results-wrapper">
+                        <button type="button" id="quick-results-btn" aria-expanded="false" aria-haspopup="true"
+                            class="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-emerald-200 transition-all">
+                            <i class="fa-solid fa-trophy text-amber-300 text-base"></i>
+                            <span>Results</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="quick-results-chevron"></i>
+                        </button>
+                        <div id="quick-results-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto top-full pt-2 w-full sm:w-56 z-50">
+                            <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 py-2 overflow-hidden">
+                                <a href="result2026.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <span>2026 Results</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                </a>
+                                <a href="result2025.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <span>2025 Results</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                </a>
+                                <a href="result2024.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <span>2024 Results</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                </a>
+                                <a href="result2023.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <span>2023 Results</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                </a>
+                                <a href="result2022.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <span>2022 Results</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="registraion.html" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-athleticNavy to-slate-800 hover:from-slate-800 hover:to-slate-900 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-saffron-300 transition-all">
+                        <i class="fa-solid fa-id-card text-saffron-400 text-base"></i>
+                        <span>Find Registration No.</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-300"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Portal Directory Cards -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-saffron-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-saffron-600">
+                            <i class="fa-solid fa-calendar-check"></i> Upcoming Competition
+                        </span>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">MEET 2026-27 Circular &amp; Entry Forms</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            View the complete circular, age groups, events, terms &amp; conditions, and download printable club entry forms for the 12th Chairman Cup Inter Club Athletic Meet, 2026 (28–29 Dec 2026).
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-tab-target="meet-2026-27" class="tab-trigger inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-xs transition">
+                            <span>Open MEET 2026-27</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="forms.pdf" download="DSGA_Entry_Forms_2026_27.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-saffron-800 border border-saffron-200 font-bold text-xs transition">
+                            <i class="fa-solid fa-file-pdf text-red-600"></i>
+                            <span>Entry Forms (PDF)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-emerald-700">
+                            <i class="fa-solid fa-trophy"></i> Official Meet Archives
+                        </span>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">District Athletics Results (2022–2026)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Browse year-wise event results, winners, and club standings from 2022 through 2026.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <a href="result2026.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-700 transition">2026</a>
+                        <a href="result2025.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2025</a>
+                        <a href="result2024.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2024</a>
+                        <a href="result2023.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2023</a>
+                        <a href="result2022.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2022</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-slate-700">
+                            <i class="fa-solid fa-id-card text-saffron-500"></i> Athlete Database
+                        </span>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">Find DSGA Registration Number</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Athletes who participated up to 2026 can look up their DSGA Registration Number to submit their entry with only one photograph.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="registraion.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs transition">
+                            <span>Search Registration No.</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Office Bearers Strip -->
+            <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-display text-sm font-extrabold text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-2">
+                    Office Bearers &amp; Athletics Sub-Committee — DSGA, Alipurduar
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                        <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FF671F/FFFFFF?text=MG'" class="w-12 h-12 rounded-xl object-cover object-top border border-saffron-400 flex-shrink-0">
+                        <div class="min-w-0">
+                            <p class="font-display font-extrabold text-slate-900 text-sm truncate">Sri Manoj Guha</p>
+                            <p class="text-saffron-700 font-bold text-xs leading-tight">Hon' General Secretary, DSGA, Alipurduar</p>
+                            <a href="tel:9434228808" class="text-slate-700 underline font-semibold text-xs">9434228808</a>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-display font-extrabold text-sm flex-shrink-0">AT</div>
+                        <div class="min-w-0">
+                            <p class="font-display font-extrabold text-slate-900 text-sm truncate">Sri Anil Ch. Talukdar</p>
+                            <p class="text-saffron-700 font-bold text-xs leading-tight">Hon' Chairman, Athletics Sub-Committee</p>
+                            <a href="tel:9735435221" class="text-slate-700 underline font-semibold text-xs">9735435221</a>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-700 flex items-center justify-center font-display font-extrabold text-sm flex-shrink-0">PB</div>
+                        <div class="min-w-0">
+                            <p class="font-display font-extrabold text-slate-900 text-sm truncate">Sri Parag Bhowmick</p>
+                            <p class="text-saffron-700 font-bold text-xs leading-tight">Hon' Secretary, Athletics Sub-Committee</p>
+                            <a href="tel:7001443522" class="text-slate-700 underline font-semibold text-xs">7001443522</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: DEDICATED MEET 2026-27 PANEL (ALL CIRCULAR + PDF)  -->
+        <!-- ========================================================= -->
+        <div id="tab-meet-2026-27" class="tab-panel hidden space-y-4 sm:space-y-5">
+            <!-- Meet Header & PDF Entry Form Download Bar -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-saffron-300 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <span class="inline-flex items-center gap-1.5 text-saffron-600 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider">
                         <i class="fa-solid fa-bullhorn"></i> Official Circular &amp; Announcement • ব্যবস্থাপনায়ঃ D.S.G.A, Alipurduar
                     </span>
-                    <h2 class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                    <h2 class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug mt-0.5">
                         12th Chairman Cup Inter Club Athletic Meet, 2026
                     </h2>
                     <p class="text-xs sm:text-sm font-bold text-saffron-700 mt-0.5">
                         ২১ তম ডুয়ার্স উৎসব ২০২৭ • আন্তঃক্লাব বার্ষিক অ্যাথলেটিক্স প্রতিযোগিতা ২০২৬-২৭
                     </p>
                 </div>
-                <span class="text-[11px] sm:text-xs font-bold text-slate-500">Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122</span>
+
+                <!-- Download Official Entry Forms PDF Button -->
+                <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                    <a href="forms.pdf" download="DSGA_Entry_Forms_2026_27.pdf" target="_blank" rel="noopener"
+                        class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-5 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-red-200 transition-all">
+                        <i class="fa-solid fa-file-pdf text-lg"></i>
+                        <span>Download Entry Forms (PDF)</span>
+                    </a>
+                </div>
             </div>
 
             <article class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-saffron-300 shadow-sm space-y-4 sm:space-y-5">
@@ -509,7 +629,8 @@
                     </div>
                 </div>
             </article>
-        </section>
+        </div>
+
     </main>
 
     <!-- Compact Footer with Manoj Guha Photo -->
@@ -523,6 +644,8 @@
                 </div>
             </div>
             <div class="flex flex-wrap justify-center gap-3 font-semibold">
+                <button type="button" data-tab-target="meet-2026-27" class="tab-trigger hover:text-saffron-400 transition">Meet 2026-27</button>
+                <a href="forms.pdf" download="DSGA_Entry_Forms_2026_27.pdf" target="_blank" rel="noopener" class="hover:text-saffron-400 transition">Entry Forms (PDF)</a>
                 <a href="result2026.html" class="hover:text-saffron-400 transition">2026 Results</a>
                 <a href="result2025.html" class="hover:text-saffron-400 transition">2025 Results</a>
                 <a href="result2024.html" class="hover:text-saffron-400 transition">2024 Results</a>
@@ -555,26 +678,75 @@
     <!-- Sticky Mobile Bottom Action Bar (lg:hidden) -->
     <nav aria-label="Mobile Quick Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-saffron-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
         <div class="grid grid-cols-12 divide-x divide-slate-200 font-extrabold">
-            <a href="#home" class="col-span-2 flex flex-col items-center justify-center py-2.5 text-[10px] text-saffron-600 bg-saffron-50/50">
+            <button type="button" data-tab-target="home" class="tab-trigger col-span-2 flex flex-col items-center justify-center py-2.5 text-[10px] text-saffron-600 bg-saffron-50/50">
                 <i class="fa-solid fa-house text-sm mb-0.5"></i>
                 <span>Home</span>
-            </a>
-            <a href="#notice" class="col-span-2 flex flex-col items-center justify-center py-2.5 text-[10px] text-slate-700 active:bg-saffron-50 active:text-saffron-600">
+            </button>
+            <button type="button" data-tab-target="meet-2026-27" class="tab-trigger col-span-3 flex flex-col items-center justify-center py-2.5 text-[10px] text-saffron-700 active:bg-saffron-50">
                 <i class="fa-solid fa-bullhorn text-sm mb-0.5 text-saffron-500"></i>
-                <span>Circular</span>
-            </a>
-            <button type="button" id="bottom-results-btn" aria-expanded="false" class="col-span-4 flex flex-col items-center justify-center py-2.5 text-xs bg-emerald-600 text-white active:bg-emerald-700">
-                <i class="fa-solid fa-trophy text-base mb-0.5 text-amber-300"></i>
+                <span>Meet 2026-27</span>
+            </button>
+            <button type="button" id="bottom-results-btn" aria-expanded="false" class="col-span-3 flex flex-col items-center justify-center py-2.5 text-[11px] bg-emerald-600 text-white active:bg-emerald-700">
+                <i class="fa-solid fa-trophy text-sm mb-0.5 text-amber-300"></i>
                 <span>Results</span>
             </button>
-            <a href="registraion.html" class="col-span-4 flex flex-col items-center justify-center py-2.5 text-xs bg-athleticNavy text-white active:bg-slate-800">
-                <i class="fa-solid fa-id-card text-base mb-0.5 text-saffron-400"></i>
+            <a href="registraion.html" class="col-span-4 flex flex-col items-center justify-center py-2.5 text-[11px] bg-athleticNavy text-white active:bg-slate-800">
+                <i class="fa-solid fa-id-card text-sm mb-0.5 text-saffron-400"></i>
                 <span>Find Reg. No.</span>
             </a>
         </div>
     </nav>
 
     <script>
+        // Tab Switching Logic (Home vs MEET 2026-27)
+        const tabPanels = document.querySelectorAll(".tab-panel");
+        const tabTriggers = document.querySelectorAll(".tab-trigger");
+
+        function switchTab(tabName) {
+            tabPanels.forEach(panel => {
+                panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+            });
+
+            // Highlight active Home button in desktop/mobile nav
+            document.querySelectorAll('[data-tab-target="home"]').forEach(btn => {
+                if (btn.classList.contains("col-span-2")) {
+                    btn.classList.toggle("text-saffron-600", tabName === "home");
+                    btn.classList.toggle("bg-saffron-50/50", tabName === "home");
+                    btn.classList.toggle("text-slate-600", tabName !== "home");
+                } else if (btn.classList.contains("px-3.5")) {
+                    btn.classList.toggle("bg-saffron-50", tabName === "home");
+                    btn.classList.toggle("text-saffron-600", tabName === "home");
+                    btn.classList.toggle("border-saffron-200", tabName === "home");
+                    btn.classList.toggle("text-slate-700", tabName !== "home");
+                    btn.classList.toggle("border-transparent", tabName !== "home");
+                }
+            });
+
+            // Highlight active Meet 2026-27 button in mobile bottom nav
+            document.querySelectorAll('[data-tab-target="meet-2026-27"]').forEach(btn => {
+                if (btn.classList.contains("col-span-3")) {
+                    btn.classList.toggle("bg-saffron-100", tabName === "meet-2026-27");
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (history.replaceState) {
+                history.replaceState(null, "", tabName === "meet-2026-27" ? "#meet-2026-27" : "#home");
+            }
+        }
+
+        tabTriggers.forEach(trigger => {
+            trigger.addEventListener("click", () => {
+                const target = trigger.getAttribute("data-tab-target");
+                if (target) switchTab(target);
+            });
+        });
+
+        // Open MEET 2026-27 automatically if URL hash is #meet-2026-27
+        if (window.location.hash === "#meet-2026-27") {
+            switchTab("meet-2026-27");
+        }
+
         // Top Nav Results Dropdown
         const resultsDropdownWrapper = document.getElementById("results-dropdown-wrapper");
         const resultsDropdownBtn = document.getElementById("results-dropdown-btn");
