@@ -291,18 +291,18 @@
     const PHOTO_INDEX_TAB = "PHOTO_INDEX";
     const MASTER_TAB = "MASTER";
 
-    const CACHE_KEY_CAREER = "dsga_career_archive_v7";
-    const CACHE_KEY_PHOTOS = "dsga_photo_index_v2";
-    const AUTO_SYNC_INTERVAL_MS = 180000; // Auto-sync every 3 minutes while open
+    const CACHE_KEY_CAREER = "dsga_career_archive_v8";
+    const CACHE_KEY_PHOTOS = "dsga_photo_index_v3";
+    const AUTO_SYNC_INTERVAL_MS = 120000; // Auto-sync every 2 minutes while open
 
     // Projected column order for all years:
     // [0:group, 1:event, 2:rank, 3:score, 4:unit, 5:name, 6:dob, 7:father, 8:regNo, 9:photo, 10:club]
     const YEAR_SOURCES = [
-      { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tabs: ["RESULT 2026"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
+      { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tabs: ["RESULT 2026", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
       { year: "2025", meet: "10th Chairman Cup (2025)", sheetId: "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4", tabs: ["RESULT 2025", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
       { year: "2024", meet: "9th Chairman Cup (2024)",  sheetId: "1AgzwwKEr4zGaPJQF0sGC2SNCJxo0dEOgRdgsXMVNN6Y", tabs: ["RESULT 2024", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
       { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", gid: "1927688538", tabs: ["RESULT 2023", "FINAL RESULT", "RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" },
-      { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tabs: ["RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" }
+      { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tabs: ["RESULT", "FINAL RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" }
     ];
 
     // Active live dataset rendered in UI
@@ -313,17 +313,8 @@
     let careerRecords = [];
     let unifiedDirectory = [];
 
-    // Staging buffers for background auto-sync (prevents blank UI while syncing)
+    // Sync state
     let syncInProgress = false;
-    let isSilentSync = false;
-    let draftAthletesByReg = {};
-    let draftNameToRealRegKey = {};
-    let draftPhotoIndexMap = {};
-    let draftMasterPhotoMap = {};
-    let draftDirectPhotoMap = {};
-    let draftCareerRecords = [];
-    let pendingJobs = 0;
-    let syncTimeoutHandle = null;
     let lastSyncTimestamp = 0;
 
     // UI navigation state
@@ -425,6 +416,211 @@
       return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
     }
 
+    // Parse Google Visualization response text cleanly
+    function parseGvizPayload(rawText) {
+      const start = rawText.indexOf("{");
+      const end = rawText.lastIndexOf("}");
+      if (start === -1 || end === -1 || end <= start) return null;
+      return JSON.parse(rawText.slice(start, end + 1));
+    }
+
+    // Fetch Google Sheet query via fetch() with automatic timeout & JSONP fallback
+    async function fetchSheetQuery(sheetId, tabOrGidParam, query, bypassCdn) {
+      const cacheBuster = bypassCdn ? `&_ts=${Date.now()}_${Math.random().toString(36).slice(2, 7)}` : "";
+      const baseUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabOrGidParam}tq=${encodeURIComponent(query)}${cacheBuster}`;
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        const resp = await fetch(`${baseUrl}&tqx=out:json`, {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+          const text = await resp.text();
+          const parsed = parseGvizPayload(text);
+          if (parsed && parsed.status === "ok" && parsed.table) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        // Fall through to JSONP fallback if CORS or network abort occurs
+      }
+
+      return new Promise(resolve => {
+        const cbName = `gvizCb_${Date.now()}_${Math.floor(Math.random() * 1000000)}`;
+        const script = document.createElement("script");
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve(null);
+        }, 9000);
+
+        window[cbName] = function (res) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(res && res.status === "ok" && res.table ? res : null);
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(null);
+        };
+
+        script.src = `${baseUrl}&tqx=${encodeURIComponent(`responseHandler:${cbName}`)}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadMasterRoster(bypassCdn) {
+      const res = await fetchSheetQuery(MASTER_SHEET_ID, `sheet=${encodeURIComponent(MASTER_TAB)}&`, "SELECT B,C,D,E,F,G,I", bypassCdn);
+      const athMap = {};
+      const nameIndex = {};
+      const mPhotos = {};
+
+      if (res && res.table) {
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const club = getCellText(c[0]);
+          const group = getCellText(c[1]);
+          const name = getCellText(c[2]);
+          const regNo = getCellText(c[3]);
+          const fatherName = getCellText(c[4]);
+          const dob = formatDate(c[5]);
+          const rawPhoto = getCellText(c[6]);
+
+          const key = normalizeReg(regNo);
+          if (!key) return;
+          if (rawPhoto) mPhotos[key] = rawPhoto;
+          if (name && name.toUpperCase() !== "NAME OF THE COMPETITORS") {
+            athMap[key] = {
+              club: club || "N/A",
+              group: group || "N/A",
+              name,
+              regNo,
+              fatherName: fatherName || "N/A",
+              dob
+            };
+            const nKey = normalizeName(name);
+            if (!nameIndex[nKey]) nameIndex[nKey] = [];
+            if (!nameIndex[nKey].includes(key)) nameIndex[nKey].push(key);
+          }
+        });
+      }
+      return { athMap, nameIndex, mPhotos };
+    }
+
+    async function loadPhotoIndex(bypassCdn) {
+      const res = await fetchSheetQuery(MASTER_SHEET_ID, `sheet=${encodeURIComponent(PHOTO_INDEX_TAB)}&`, "SELECT A,B", bypassCdn);
+      const pMap = {};
+      if (res && res.table) {
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const key = normalizeReg(getCellText(c[0]));
+          const photoVal = getCellText(c[1]);
+          if (key && photoVal) {
+            pMap[key] = photoVal;
+          }
+        });
+      }
+      return pMap;
+    }
+
+    async function loadYearSource(src, bypassCdn) {
+      const candidates = [];
+      if (src.gid) candidates.push(`gid=${encodeURIComponent(src.gid)}&`);
+      src.tabs.forEach(t => candidates.push(`sheet=${encodeURIComponent(t)}&`));
+      if (!src.gid) candidates.push("gid=0&");
+
+      for (const tabParam of candidates) {
+        const res = await fetchSheetQuery(src.sheetId, tabParam, src.query, bypassCdn);
+        if (!res || !res.table || !(res.table.rows || []).length) continue;
+
+        const yearRows = [];
+        const yearPhotos = {};
+
+        (res.table.rows || []).forEach(row => {
+          const c = row.c || [];
+          const group = getCellText(c[0]);
+          const event = getCellText(c[1]);
+          const rank = getCellText(c[2]);
+          const scoreVal = getCellText(c[3]);
+          const unitVal = getCellText(c[4]);
+          const name = getCellText(c[5]);
+          const dob = formatDate(c[6]);
+          const father = getCellText(c[7]);
+          const regNo = getCellText(c[8]);
+          const rawPhoto = getCellText(c[9]);
+          const club = getCellText(c[10]);
+
+          if (!name || !event) return;
+
+          const upperName = name.toUpperCase();
+          const upperGroup = group.toUpperCase();
+          if (
+            upperGroup === "GROUP" ||
+            upperGroup === "RESULT" ||
+            upperName === "NAME OF THE COMPETITORS" ||
+            upperName === "EVENT CANCELLED" ||
+            upperName === "X" ||
+            upperName.includes("CHAIRMAN CUP") ||
+            upperName.includes("DSGA, ALIPURDUAR")
+          ) {
+            return;
+          }
+
+          const realRegKey = normalizeReg(regNo);
+          const key = realRegKey || makeNameOnlyKey(name);
+
+          if (rawPhoto && !yearPhotos[key]) {
+            yearPhotos[key] = rawPhoto;
+          }
+
+          const cleanUnit = (unitVal && !/^\d+(\.\d+)?$/.test(unitVal) && unitVal.toLowerCase() !== "points") ? unitVal : "";
+          const scoreDisplay = scoreVal
+            ? (cleanUnit ? `${scoreVal} ${cleanUnit}` : scoreVal)
+            : "—";
+
+          const cleanClub = (club && club.toUpperCase() !== "X") ? club : "—";
+
+          yearRows.push({
+            year: src.year,
+            meet: src.meet,
+            regNo: realRegKey ? regNo : "N/A",
+            regKey: key,
+            name,
+            group: group || "—",
+            event: event || "—",
+            rank: rank || "—",
+            score: scoreDisplay,
+            dob: dob || "N/A",
+            father: father || "N/A",
+            club: cleanClub
+          });
+        });
+
+        if (yearRows.length > 0) {
+          return { records: yearRows, photos: yearPhotos };
+        }
+      }
+
+      return { records: [], photos: {} };
+    }
+
     function buildDirectoryFromData(athMap, nameIndex, directPhotos, records) {
       records.forEach(r => {
         if (r.regKey.startsWith("NAME_")) {
@@ -489,9 +685,14 @@
 
     function tryLoadFromLocalCache() {
       try {
-        ["dsga_career_archive_v3", "dsga_career_archive_v4", "dsga_career_archive_v5", "dsga_career_archive_v6"].forEach(oldKey => {
-          localStorage.removeItem(oldKey);
-        });
+        [
+          "dsga_career_archive_v3",
+          "dsga_career_archive_v4",
+          "dsga_career_archive_v5",
+          "dsga_career_archive_v6",
+          "dsga_career_archive_v7",
+          "dsga_photo_index_v2"
+        ].forEach(oldKey => localStorage.removeItem(oldKey));
 
         const cachedPhotosRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
         if (cachedPhotosRaw) {
@@ -508,9 +709,6 @@
         if (!payload || !Array.isArray(payload.records) || payload.records.length === 0) {
           return false;
         }
-
-        const has2023 = payload.records.some(r => r.year === "2023");
-        if (!has2023) return false;
 
         athletesByReg = payload.athletes || {};
         masterPhotoMap = payload.masterPhotos || {};
@@ -529,7 +727,7 @@
         unifiedDirectory = buildDirectoryFromData(athletesByReg, rebuiltNameIndex, directPhotoMap, careerRecords);
 
         document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Loaded ${unifiedDirectory.length} athletes • Checking for live sheet updates...</span>`;
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Loaded ${unifiedDirectory.length} athletes • Auto-syncing live sheet updates...</span>`;
 
         applyUrlParamOrCurrentInput();
         return true;
@@ -544,191 +742,18 @@
           localStorage.setItem(CACHE_KEY_PHOTOS, JSON.stringify(photoIndexMap));
         }
         localStorage.setItem(CACHE_KEY_CAREER, JSON.stringify({
-          savedAt: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+          savedAt: Date.now(),
           athletes: athletesByReg,
           masterPhotos: masterPhotoMap,
           directPhotos: directPhotoMap,
           records: careerRecords
         }));
-      } catch (e) { /* ignore quota limits */ }
-    }
-
-    window.handleMasterRoster = function (res) {
-      if (res && res.status === "ok" && res.table) {
-        (res.table.rows || []).forEach(row => {
-          const c = row.c || [];
-          const club = getCellText(c[0]);
-          const group = getCellText(c[1]);
-          const name = getCellText(c[2]);
-          const regNo = getCellText(c[3]);
-          const fatherName = getCellText(c[4]);
-          const dob = formatDate(c[5]);
-          const rawPhoto = getCellText(c[6]);
-
-          const key = normalizeReg(regNo);
-          if (!key) return;
-          if (rawPhoto) draftMasterPhotoMap[key] = rawPhoto;
-          if (name && name.toUpperCase() !== "NAME OF THE COMPETITORS") {
-            draftAthletesByReg[key] = {
-              club: club || "N/A",
-              group: group || "N/A",
-              name,
-              regNo,
-              fatherName: fatherName || "N/A",
-              dob
-            };
-            const nKey = normalizeName(name);
-            if (!draftNameToRealRegKey[nKey]) draftNameToRealRegKey[nKey] = [];
-            if (!draftNameToRealRegKey[nKey].includes(key)) draftNameToRealRegKey[nKey].push(key);
-          }
-        });
-      }
-      jobDone();
-    };
-
-    window.handlePhotoIndex = function (res) {
-      if (res && res.status === "ok" && res.table) {
-        (res.table.rows || []).forEach(row => {
-          const c = row.c || [];
-          const key = normalizeReg(getCellText(c[0]));
-          const photoVal = getCellText(c[1]);
-          if (key && photoVal) {
-            draftPhotoIndexMap[key] = photoVal;
-          }
-        });
-      }
-      jobDone();
-    };
-
-    function registerYearCallback(src, bypassCdn) {
-      const fnName = `handleYearResult_${src.year}`;
-      let attemptIdx = 0;
-
-      const tryLoadSource = () => {
-        if (src.gid && attemptIdx === 0) {
-          sendJsonpByParam(src.sheetId, `gid=${encodeURIComponent(src.gid)}&`, src.query, fnName, bypassCdn);
-        } else {
-          const tabIdx = src.gid ? attemptIdx - 1 : attemptIdx;
-          const tabName = src.tabs[tabIdx] || "";
-          const tabParam = tabName ? `sheet=${encodeURIComponent(tabName)}&` : "";
-          sendJsonpByParam(src.sheetId, tabParam, src.query, fnName, bypassCdn);
-        }
-      };
-
-      const maxAttempts = (src.gid ? 1 : 0) + src.tabs.length;
-
-      window[fnName] = function (res) {
-        if (!res || res.status !== "ok" || !res.table || !(res.table.rows || []).length) {
-          if (attemptIdx + 1 < maxAttempts) {
-            attemptIdx++;
-            tryLoadSource();
-            return;
-          }
-          jobDone();
-          return;
-        }
-
-        let added = 0;
-        (res.table.rows || []).forEach(row => {
-          const c = row.c || [];
-          const group = getCellText(c[0]);
-          const event = getCellText(c[1]);
-          const rank = getCellText(c[2]);
-          const scoreVal = getCellText(c[3]);
-          const unitVal = getCellText(c[4]);
-          const name = getCellText(c[5]);
-          const dob = formatDate(c[6]);
-          const father = getCellText(c[7]);
-          const regNo = getCellText(c[8]);
-          const rawPhoto = getCellText(c[9]);
-          const club = getCellText(c[10]);
-
-          if (!name || !event) return;
-
-          const upperName = name.toUpperCase();
-          const upperGroup = group.toUpperCase();
-          if (
-            upperGroup === "GROUP" ||
-            upperGroup === "RESULT" ||
-            upperName === "NAME OF THE COMPETITORS" ||
-            upperName === "EVENT CANCELLED" ||
-            upperName === "X" ||
-            upperName.includes("CHAIRMAN CUP") ||
-            upperName.includes("DSGA, ALIPURDUAR")
-          ) {
-            return;
-          }
-
-          const realRegKey = normalizeReg(regNo);
-          const key = realRegKey || makeNameOnlyKey(name);
-
-          if (rawPhoto && !draftDirectPhotoMap[key]) {
-            draftDirectPhotoMap[key] = rawPhoto;
-          }
-
-          const cleanUnit = (unitVal && !/^\d+(\.\d+)?$/.test(unitVal) && unitVal.toLowerCase() !== "points") ? unitVal : "";
-          const scoreDisplay = scoreVal
-            ? (cleanUnit ? `${scoreVal} ${cleanUnit}` : scoreVal)
-            : "—";
-
-          const cleanClub = (club && club.toUpperCase() !== "X") ? club : "—";
-
-          draftCareerRecords.push({
-            year: src.year,
-            meet: src.meet,
-            regNo: realRegKey ? regNo : "N/A",
-            regKey: key,
-            name,
-            group: group || "—",
-            event: event || "—",
-            rank: rank || "—",
-            score: scoreDisplay,
-            dob: dob || "N/A",
-            father: father || "N/A",
-            club: cleanClub
-          });
-          added++;
-        });
-
-        if (added === 0 && attemptIdx + 1 < maxAttempts) {
-          attemptIdx++;
-          tryLoadSource();
-          return;
-        }
-
-        jobDone();
-      };
-
-      tryLoadSource();
-    }
-
-    function sendJsonpByParam(sheetId, tabOrGidParam, query, handlerName, bypassCdn) {
-      const oldScript = document.getElementById(`script-${handlerName}`);
-      if (oldScript) oldScript.remove();
-
-      const script = document.createElement("script");
-      script.id = `script-${handlerName}`;
-      script.async = true;
-      const tqx = encodeURIComponent(`responseHandler:${handlerName}`);
-      const cacheBuster = bypassCdn ? `&_ts=${Date.now()}` : "";
-      script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabOrGidParam}tq=${encodeURIComponent(query)}&tqx=${tqx}${cacheBuster}`;
-      script.onerror = () => jobDone();
-      document.body.appendChild(script);
-    }
-
-    function commitDraftDataToLive() {
-      const hasNewRoster = Object.keys(draftAthletesByReg).length > 0;
-      const hasNewRecords = draftCareerRecords.length > 0;
-
-      if (hasNewRoster) athletesByReg = draftAthletesByReg;
-      if (Object.keys(draftPhotoIndexMap).length > 0) photoIndexMap = draftPhotoIndexMap;
-      if (Object.keys(draftMasterPhotoMap).length > 0) masterPhotoMap = draftMasterPhotoMap;
-      if (Object.keys(draftDirectPhotoMap).length > 0) directPhotoMap = draftDirectPhotoMap;
-      if (hasNewRecords) careerRecords = draftCareerRecords;
-
-      if (hasNewRoster || hasNewRecords) {
-        unifiedDirectory = buildDirectoryFromData(athletesByReg, draftNameToRealRegKey, directPhotoMap, careerRecords);
-        saveCareerCache();
+      } catch (e) {
+        // If localStorage is full, clear old keys and retry once without blocking UI
+        try {
+          localStorage.removeItem(CACHE_KEY_CAREER);
+          localStorage.removeItem(CACHE_KEY_PHOTOS);
+        } catch (_) {}
       }
     }
 
@@ -741,83 +766,70 @@
       applyUrlParamOrCurrentInput();
     }
 
-    function finishAllLoading(timedOut) {
-      if (syncTimeoutHandle) {
-        clearTimeout(syncTimeoutHandle);
-        syncTimeoutHandle = null;
-      }
-      pendingJobs = 0;
-      syncInProgress = false;
-      lastSyncTimestamp = Date.now();
-
-      const syncIcon = document.getElementById("syncIcon");
-      if (syncIcon) syncIcon.classList.remove("fa-spin");
-
-      commitDraftDataToLive();
-
-      const timeLabel = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      const statusEl = document.getElementById("statusBar");
-
-      if (timedOut && unifiedDirectory.length === 0) {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Slow network response. Click <strong>Sync Now</strong> in top bar to retry.</span>`;
-      } else {
-        statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Auto-Synced (${timeLabel}) • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records (2022–2026)</span>`;
-      }
-
-      refreshCurrentActiveView();
-    }
-
-    function jobDone() {
-      if (pendingJobs <= 0) return;
-      pendingJobs--;
-      const totalJobs = 2 + YEAR_SOURCES.length;
-
-      if (pendingJobs > 0 && !isSilentSync) {
-        document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Auto-Syncing Archive (${totalJobs - pendingJobs}/${totalJobs} sources)...</span>`;
-        return;
-      }
-
-      if (pendingJobs === 0) {
-        finishAllLoading(false);
-      }
-    }
-
-    function fetchAllFromCloud(bypassCdn, silent) {
+    async function fetchAllFromCloud(bypassCdn, silent) {
       if (syncInProgress) return;
       syncInProgress = true;
-      isSilentSync = Boolean(silent);
-
-      draftAthletesByReg = {};
-      draftNameToRealRegKey = {};
-      draftPhotoIndexMap = {};
-      draftMasterPhotoMap = {};
-      draftDirectPhotoMap = {};
-      draftCareerRecords = [];
 
       const syncIcon = document.getElementById("syncIcon");
       if (syncIcon) syncIcon.classList.add("fa-spin");
 
-      if (!isSilentSync) {
+      if (!silent) {
         document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing latest 2022–2026 records from Google Sheets...</span>`;
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Auto-syncing live 2022–2026 records from Google Sheets...</span>`;
       }
 
-      pendingJobs = 2 + YEAR_SOURCES.length;
+      try {
+        const [masterRes, photoIdxRes, ...yearResults] = await Promise.all([
+          loadMasterRoster(bypassCdn),
+          loadPhotoIndex(bypassCdn),
+          ...YEAR_SOURCES.map(src => loadYearSource(src, bypassCdn))
+        ]);
 
-      sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(PHOTO_INDEX_TAB)}&`, "SELECT A,B", "handlePhotoIndex", bypassCdn);
-      sendJsonpByParam(MASTER_SHEET_ID, `sheet=${encodeURIComponent(MASTER_TAB)}&`, "SELECT B,C,D,E,F,G,I", "handleMasterRoster", bypassCdn);
+        const mergedRecords = [];
+        const mergedDirectPhotos = {};
+        yearResults.forEach(yr => {
+          if (yr && Array.isArray(yr.records)) {
+            mergedRecords.push(...yr.records);
+          }
+          if (yr && yr.photos) {
+            Object.assign(mergedDirectPhotos, yr.photos);
+          }
+        });
 
-      YEAR_SOURCES.forEach(src => {
-        registerYearCallback(src, bypassCdn);
-      });
+        const hasNewRoster = Object.keys(masterRes.athMap).length > 0;
+        const hasNewRecords = mergedRecords.length > 0;
 
-      if (syncTimeoutHandle) clearTimeout(syncTimeoutHandle);
-      syncTimeoutHandle = setTimeout(() => {
-        if (pendingJobs > 0) {
-          finishAllLoading(true);
+        if (hasNewRoster) athletesByReg = masterRes.athMap;
+        if (Object.keys(photoIdxRes).length > 0) photoIndexMap = photoIdxRes;
+        if (Object.keys(masterRes.mPhotos).length > 0) masterPhotoMap = masterRes.mPhotos;
+        if (Object.keys(mergedDirectPhotos).length > 0) directPhotoMap = mergedDirectPhotos;
+        if (hasNewRecords) careerRecords = mergedRecords;
+
+        if (hasNewRoster || hasNewRecords) {
+          unifiedDirectory = buildDirectoryFromData(athletesByReg, masterRes.nameIndex, directPhotoMap, careerRecords);
+          saveCareerCache();
         }
-      }, 12000);
+
+        lastSyncTimestamp = Date.now();
+        const timeLabel = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const statusEl = document.getElementById("statusBar");
+
+        if (unifiedDirectory.length === 0) {
+          statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Could not reach Google Sheets. Click <strong>Sync Now</strong> to retry.</span>`;
+        } else {
+          statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Auto-Synced (${timeLabel}) • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records (2022–2026)</span>`;
+        }
+
+        refreshCurrentActiveView();
+      } catch (err) {
+        const statusEl = document.getElementById("statusBar");
+        if (unifiedDirectory.length === 0) {
+          statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Sync interrupted. Click <strong>Sync Now</strong> to retry.</span>`;
+        }
+      } finally {
+        syncInProgress = false;
+        if (syncIcon) syncIcon.classList.remove("fa-spin");
+      }
     }
 
     function forceRefreshFromCloud() {
@@ -826,8 +838,9 @@
 
     function applyUrlParamOrCurrentInput() {
       const params = new URLSearchParams(window.location.search);
-      const paramReg = params.get("reg");
-      const paramName = params.get("name") || params.get("q");
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const paramReg = params.get("reg") || hashParams.get("reg");
+      const paramName = params.get("name") || params.get("q") || hashParams.get("name") || hashParams.get("q");
       const inputEl = document.getElementById("searchInput");
 
       if (!inputEl.value && (paramReg || paramName)) {
@@ -962,7 +975,9 @@
 
       if (!rosterEntry && matches.length === 0) {
         careerEl.classList.add("hidden");
-        emptyEl.innerHTML = `No record found for <strong>"${escapeHtml(regKey)}"</strong>.`;
+        emptyEl.innerHTML = syncInProgress
+          ? `Syncing live records for <strong>"${escapeHtml(regKey)}"</strong>...`
+          : `No record found for <strong>"${escapeHtml(regKey)}"</strong>.`;
         emptyEl.classList.remove("hidden");
         return;
       }
@@ -1062,9 +1077,11 @@
       if (matches.length === 0) {
         careerEl.classList.add("hidden");
         cardsEl.classList.add("hidden");
-        emptyEl.innerHTML = `No player found matching <strong>"${escapeHtml(raw)}"</strong>.`;
+        emptyEl.innerHTML = syncInProgress
+          ? `Auto-syncing live records... searching for <strong>"${escapeHtml(raw)}"</strong>.`
+          : `No player found matching <strong>"${escapeHtml(raw)}"</strong>.`;
         emptyEl.classList.remove("hidden");
-        countEl.textContent = "0 matches";
+        countEl.textContent = syncInProgress ? "Syncing..." : "0 matches";
         return;
       }
 
@@ -1097,7 +1114,7 @@
 
     // Automatic background re-sync on tab focus & network reconnect
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && Date.now() - lastSyncTimestamp > 30000) {
+      if (document.visibilityState === "visible" && Date.now() - lastSyncTimestamp > 20000) {
         fetchAllFromCloud(true, true);
       }
     });
@@ -1108,7 +1125,8 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
-      const paramQuery = params.get("reg") || params.get("q") || params.get("name");
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const paramQuery = params.get("reg") || params.get("q") || params.get("name") || hashParams.get("reg") || hashParams.get("q") || hashParams.get("name");
       if (paramQuery) {
         document.getElementById("searchInput").value = paramQuery;
       }
@@ -1119,7 +1137,7 @@
       // 2. Always auto-sync live from Google Sheets on open (silently if cache rendered, visibly if cold start)
       fetchAllFromCloud(true, loadedFromCache);
 
-      // 3. Keep Career View auto-synced every 3 minutes while page stays open
+      // 3. Keep Career View auto-synced every 2 minutes while page stays open
       setInterval(() => {
         if (document.visibilityState === "visible") {
           fetchAllFromCloud(true, true);
