@@ -271,41 +271,44 @@
     </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Footer (Links back to Single-Page Unified Results in index.html) -->
   <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto no-print">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
       <p class="font-semibold text-white">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
       <div class="flex flex-wrap gap-3 font-semibold">
         <a href="index.html" class="hover:text-saffron-400">Home</a>
-        <a href="result2026.html" class="hover:text-saffron-400">2026</a>
-        <a href="result2025.html" class="hover:text-saffron-400">2025</a>
-        <a href="result2024.html" class="hover:text-saffron-400">2024</a>
-        <a href="result2023.html" class="hover:text-saffron-400">2023</a>
-        <a href="result2022.html" class="hover:text-saffron-400">2022</a>
+        <a href="index.html?year=2026" class="hover:text-saffron-400">2026</a>
+        <a href="index.html?year=2025" class="hover:text-saffron-400">2025</a>
+        <a href="index.html?year=2024" class="hover:text-saffron-400">2024</a>
+        <a href="index.html?year=2023" class="hover:text-saffron-400">2023</a>
+        <a href="index.html?year=2022" class="hover:text-saffron-400">2022</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // =========================================================================
+    // SINGLE MASTER GOOGLE SHEET & SINGLE PHOTO FOLDER CONFIGURATION
+    // Sheet: https://docs.google.com/spreadsheets/d/1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ/
+    // Folder: https://drive.google.com/drive/folders/1atQBWEWEWw8dTNHLlzR69xORaRgkP99b
+    // =========================================================================
     const MASTER_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
     const PHOTO_INDEX_TAB = "PHOTO_INDEX";
     const MASTER_TAB = "MASTER";
 
-    const CACHE_KEY_CAREER = "dsga_career_archive_v8";
-    const CACHE_KEY_PHOTOS = "dsga_photo_index_v3";
-    const AUTO_SYNC_INTERVAL_MS = 120000; // Auto-sync every 2 minutes while open
+    const CACHE_KEY_CAREER = "dsga_career_archive_v9";
+    const CACHE_KEY_PHOTOS = "dsga_photo_index_v4";
+    const AUTO_SYNC_INTERVAL_MS = 120000;
 
-    // Projected column order for all years:
-    // [0:group, 1:event, 2:rank, 3:score, 4:unit, 5:name, 6:dob, 7:father, 8:regNo, 9:photo, 10:club]
+    // All years read directly from their respective worksheet inside the SINGLE Google Sheet
     const YEAR_SOURCES = [
-      { year: "2026", meet: "11th Chairman Cup (2026)", sheetId: "1QrLkW6TrxM6ZGZbM747NkJJIhVxS5GnePCMcuf0kgI0", tabs: ["RESULT 2026", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
-      { year: "2025", meet: "10th Chairman Cup (2025)", sheetId: "1knPNQAEotOREhvBcfibHF0DHf1PaUl78N9PHUD70TP4", tabs: ["RESULT 2025", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
-      { year: "2024", meet: "9th Chairman Cup (2024)",  sheetId: "1AgzwwKEr4zGaPJQF0sGC2SNCJxo0dEOgRdgsXMVNN6Y", tabs: ["RESULT 2024", "FINAL RESULT", "RESULT"], query: "SELECT C,D,E,G,H,J,K,L,M,N,O" },
-      { year: "2023", meet: "8th Chairman Cup (2023)",  sheetId: "1iTkXVntOtsZATB4OPCR5ij4yXG57Pe1MGR_j0gqyI1E", gid: "1927688538", tabs: ["RESULT 2023", "FINAL RESULT", "RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" },
-      { year: "2022", meet: "7th Chairman Cup (2022)",  sheetId: "1Rx0afOtSoHDx94EaFfkQdiDprTHQ1mXC6j3Pt_PlBy4", tabs: ["RESULT", "FINAL RESULT"], query: "SELECT A,B,C,E,F,H,I,J,K,L,M" }
+      { year: "2026", meet: "11th Chairman Cup (2026)", tab: "RESULT 2026" },
+      { year: "2025", meet: "10th Chairman Cup (2025)", tab: "RESULT 2025" },
+      { year: "2024", meet: "9th Chairman Cup (2024)",  tab: "RESULT 2024" },
+      { year: "2023", meet: "8th Chairman Cup (2023)",  tab: "RESULT 2023" },
+      { year: "2022", meet: "7th Chairman Cup (2022)",  tab: "RESULT 2022" }
     ];
 
-    // Active live dataset rendered in UI
     let athletesByReg = {};
     let photoIndexMap = {};
     let masterPhotoMap = {};
@@ -313,11 +316,9 @@
     let careerRecords = [];
     let unifiedDirectory = [];
 
-    // Sync state
     let syncInProgress = false;
     let lastSyncTimestamp = 0;
 
-    // UI navigation state
     let currentMatchedList = [];
     let activeProfileRegKey = null;
     let activeProfileFromList = false;
@@ -416,7 +417,6 @@
       return `<span class="font-bold text-slate-700">${escapeHtml(rank || "—")}</span>`;
     }
 
-    // Parse Google Visualization response text cleanly
     function parseGvizPayload(rawText) {
       const start = rawText.indexOf("{");
       const end = rawText.lastIndexOf("}");
@@ -424,7 +424,6 @@
       return JSON.parse(rawText.slice(start, end + 1));
     }
 
-    // Fetch Google Sheet query via fetch() with automatic timeout & JSONP fallback
     async function fetchSheetQuery(sheetId, tabOrGidParam, query, bypassCdn) {
       const cacheBuster = bypassCdn ? `&_ts=${Date.now()}_${Math.random().toString(36).slice(2, 7)}` : "";
       const baseUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${tabOrGidParam}tq=${encodeURIComponent(query)}${cacheBuster}`;
@@ -445,7 +444,7 @@
           }
         }
       } catch (e) {
-        // Fall through to JSONP fallback if CORS or network abort occurs
+        // Fall through to JSONP fallback
       }
 
       return new Promise(resolve => {
@@ -530,9 +529,10 @@
       if (res && res.table) {
         (res.table.rows || []).forEach(row => {
           const c = row.c || [];
-          const key = normalizeReg(getCellText(c[0]));
+          const rawReg = getCellText(c[0]).replace(/\.[^.]+$/, "");
+          const key = normalizeReg(rawReg);
           const photoVal = getCellText(c[1]);
-          if (key && photoVal) {
+          if (key && photoVal && key !== "REGNO") {
             pMap[key] = photoVal;
           }
         });
@@ -541,84 +541,111 @@
     }
 
     async function loadYearSource(src, bypassCdn) {
-      const candidates = [];
-      if (src.gid) candidates.push(`gid=${encodeURIComponent(src.gid)}&`);
-      src.tabs.forEach(t => candidates.push(`sheet=${encodeURIComponent(t)}&`));
-      if (!src.gid) candidates.push("gid=0&");
+      const res = await fetchSheetQuery(MASTER_SHEET_ID, `sheet=${encodeURIComponent(src.tab)}&`, "SELECT *", bypassCdn);
+      if (!res || !res.table || !(res.table.rows || []).length) {
+        return { records: [], photos: {} };
+      }
 
-      for (const tabParam of candidates) {
-        const res = await fetchSheetQuery(src.sheetId, tabParam, src.query, bypassCdn);
-        if (!res || !res.table || !(res.table.rows || []).length) continue;
+      const matrix = (res.table.rows || []).map(r => r.c || []);
+      const colLabels = (res.table.cols || []).map(c => String(c.label || "").trim().toUpperCase());
 
-        const yearRows = [];
-        const yearPhotos = {};
-
-        (res.table.rows || []).forEach(row => {
-          const c = row.c || [];
-          const group = getCellText(c[0]);
-          const event = getCellText(c[1]);
-          const rank = getCellText(c[2]);
-          const scoreVal = getCellText(c[3]);
-          const unitVal = getCellText(c[4]);
-          const name = getCellText(c[5]);
-          const dob = formatDate(c[6]);
-          const father = getCellText(c[7]);
-          const regNo = getCellText(c[8]);
-          const rawPhoto = getCellText(c[9]);
-          const club = getCellText(c[10]);
-
-          if (!name || !event) return;
-
-          const upperName = name.toUpperCase();
-          const upperGroup = group.toUpperCase();
-          if (
-            upperGroup === "GROUP" ||
-            upperGroup === "RESULT" ||
-            upperName === "NAME OF THE COMPETITORS" ||
-            upperName === "EVENT CANCELLED" ||
-            upperName === "X" ||
-            upperName.includes("CHAIRMAN CUP") ||
-            upperName.includes("DSGA, ALIPURDUAR")
-          ) {
-            return;
+      let headerRowIdx = -1;
+      let headerTexts = [];
+      if (colLabels.some(l => l === "GROUP" || l === "EVENTS" || l === "EVENT")) {
+        headerTexts = colLabels;
+      } else {
+        for (let r = 0; r < Math.min(matrix.length, 15); r++) {
+          const texts = matrix[r].map(cell => getCellText(cell).toUpperCase());
+          if (texts.includes("GROUP") && (texts.includes("EVENTS") || texts.includes("EVENT"))) {
+            headerRowIdx = r;
+            headerTexts = texts;
+            break;
           }
-
-          const realRegKey = normalizeReg(regNo);
-          const key = realRegKey || makeNameOnlyKey(name);
-
-          if (rawPhoto && !yearPhotos[key]) {
-            yearPhotos[key] = rawPhoto;
-          }
-
-          const cleanUnit = (unitVal && !/^\d+(\.\d+)?$/.test(unitVal) && unitVal.toLowerCase() !== "points") ? unitVal : "";
-          const scoreDisplay = scoreVal
-            ? (cleanUnit ? `${scoreVal} ${cleanUnit}` : scoreVal)
-            : "—";
-
-          const cleanClub = (club && club.toUpperCase() !== "X") ? club : "—";
-
-          yearRows.push({
-            year: src.year,
-            meet: src.meet,
-            regNo: realRegKey ? regNo : "N/A",
-            regKey: key,
-            name,
-            group: group || "—",
-            event: event || "—",
-            rank: rank || "—",
-            score: scoreDisplay,
-            dob: dob || "N/A",
-            father: father || "N/A",
-            club: cleanClub
-          });
-        });
-
-        if (yearRows.length > 0) {
-          return { records: yearRows, photos: yearPhotos };
         }
       }
 
-      return { records: [], photos: {} };
+      const findCol = (candidates, startIdx = 0) => {
+        for (let i = startIdx; i < headerTexts.length; i++) {
+          const h = headerTexts[i] || "";
+          if (candidates.some(cand => h === cand || h.includes(cand))) return i;
+        }
+        return -1;
+      };
+
+      const groupCol = findCol(["GROUP"]);
+      const eventCol = findCol(["EVENTS", "EVENT"], Math.max(0, groupCol));
+      const rankCol = findCol(["RANK", "POS"], Math.max(0, eventCol));
+      const scoreCol = findCol(["SCORE", "TIMING", "DISTANCE", "PERFORMANCE"], Math.max(0, eventCol));
+      const nameCol = findCol(["NAME OF THE COMPETITOR", "COMPETITOR", "ATHLETE"], Math.max(0, eventCol));
+      const dobCol = findCol(["DATE OF BIRTH", "DOB"], Math.max(0, eventCol));
+      const fatherCol = findCol(["FATHER"], Math.max(0, eventCol));
+      const regCol = findCol(["REG"], Math.max(0, eventCol));
+      const photoCol = findCol(["PHOTO"], Math.max(0, eventCol));
+      const clubCol = findCol(["NAME OF THE CLUB", "CLUB"], Math.max(0, nameCol > -1 ? nameCol : eventCol));
+
+      const yearRows = [];
+      const yearPhotos = {};
+
+      if (groupCol < 0 || eventCol < 0 || nameCol < 0) {
+        return { records: yearRows, photos: yearPhotos };
+      }
+
+      for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+        const c = matrix[r];
+        const group = getCellText(c[groupCol]);
+        const event = getCellText(c[eventCol]);
+        const rank = rankCol > -1 ? getCellText(c[rankCol]) : "";
+        const scoreVal = scoreCol > -1 ? getCellText(c[scoreCol]) : "";
+        const name = getCellText(c[nameCol]);
+        const dob = dobCol > -1 ? formatDate(c[dobCol]) : "N/A";
+        const father = fatherCol > -1 ? getCellText(c[fatherCol]) : "N/A";
+        const regNo = regCol > -1 ? getCellText(c[regCol]) : "";
+        const rawPhoto = photoCol > -1 ? getCellText(c[photoCol]) : "";
+        const club = clubCol > -1 ? getCellText(c[clubCol]) : "";
+
+        if (!name || !event) continue;
+
+        const upperName = name.toUpperCase();
+        const upperGroup = group.toUpperCase();
+        if (
+          upperGroup === "GROUP" ||
+          upperGroup === "RESULT" ||
+          upperName === "NAME OF THE COMPETITORS" ||
+          upperName === "EVENT CANCELLED" ||
+          upperName === "X" ||
+          upperName.includes("CHAIRMAN CUP") ||
+          upperName.includes("DSGA, ALIPURDUAR")
+        ) {
+          continue;
+        }
+
+        const realRegKey = normalizeReg(regNo);
+        const key = realRegKey || makeNameOnlyKey(name);
+
+        if (rawPhoto && !yearPhotos[key]) {
+          yearPhotos[key] = rawPhoto;
+        }
+
+        const scoreDisplay = (scoreVal && scoreVal.toUpperCase() !== "X") ? scoreVal : "—";
+        const cleanClub = (club && club.toUpperCase() !== "X") ? club.replace(/\s+/g, " ").trim() : "—";
+
+        yearRows.push({
+          year: src.year,
+          meet: src.meet,
+          regNo: realRegKey ? regNo : "N/A",
+          regKey: key,
+          name: name.replace(/\s+/g, " ").trim(),
+          group: group.replace(/\s+/g, " ").trim() || "—",
+          event: event.replace(/\s+/g, " ").trim() || "—",
+          rank: rank || "—",
+          score: scoreDisplay,
+          dob: dob || "N/A",
+          father: (father && father !== "--") ? father : "N/A",
+          club: cleanClub
+        });
+      }
+
+      return { records: yearRows, photos: yearPhotos };
     }
 
     function buildDirectoryFromData(athMap, nameIndex, directPhotos, records) {
@@ -691,7 +718,9 @@
           "dsga_career_archive_v5",
           "dsga_career_archive_v6",
           "dsga_career_archive_v7",
-          "dsga_photo_index_v2"
+          "dsga_career_archive_v8",
+          "dsga_photo_index_v2",
+          "dsga_photo_index_v3"
         ].forEach(oldKey => localStorage.removeItem(oldKey));
 
         const cachedPhotosRaw = localStorage.getItem(CACHE_KEY_PHOTOS);
@@ -749,7 +778,6 @@
           records: careerRecords
         }));
       } catch (e) {
-        // If localStorage is full, clear old keys and retry once without blocking UI
         try {
           localStorage.removeItem(CACHE_KEY_CAREER);
           localStorage.removeItem(CACHE_KEY_PHOTOS);
@@ -775,7 +803,7 @@
 
       if (!silent) {
         document.getElementById("statusBar").innerHTML =
-          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Auto-syncing live 2022–2026 records from Google Sheets...</span>`;
+          `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Auto-syncing live 2022–2026 records from Google Sheet...</span>`;
       }
 
       try {
@@ -815,7 +843,7 @@
         const statusEl = document.getElementById("statusBar");
 
         if (unifiedDirectory.length === 0) {
-          statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Could not reach Google Sheets. Click <strong>Sync Now</strong> to retry.</span>`;
+          statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-red-500"></span><span class="text-red-600">Could not reach Google Sheet. Click <strong>Sync Now</strong> to retry.</span>`;
         } else {
           statusEl.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Auto-Synced (${timeLabel}) • ${unifiedDirectory.length} athletes &amp; ${careerRecords.length} career records (2022–2026)</span>`;
         }
@@ -864,13 +892,11 @@
       const nameQuery = normalizeName(trimmed);
       const tokens = nameQuery.split(" ").filter(Boolean);
 
-      // 1. Exact Registration Number match takes top priority
       if (regKey) {
         const exactReg = unifiedDirectory.find(a => a.hasRealReg && a.regKey === regKey);
         if (exactReg) return [exactReg];
       }
 
-      // 2. Name or partial Reg No match (unlimited results)
       const results = [];
       for (const athlete of unifiedDirectory) {
         const allNameTokensMatch = tokens.length > 0 && tokens.every(t => athlete.nameLower.includes(t));
@@ -1112,7 +1138,6 @@
       if (e.key === "Enter") handleSearch();
     });
 
-    // Automatic background re-sync on tab focus & network reconnect
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && Date.now() - lastSyncTimestamp > 20000) {
         fetchAllFromCloud(true, true);
@@ -1131,13 +1156,9 @@
         document.getElementById("searchInput").value = paramQuery;
       }
 
-      // 1. Render cached records immediately if available
       const loadedFromCache = tryLoadFromLocalCache();
-
-      // 2. Always auto-sync live from Google Sheets on open (silently if cache rendered, visibly if cold start)
       fetchAllFromCloud(true, loadedFromCache);
 
-      // 3. Keep Career View auto-synced every 2 minutes while page stays open
       setInterval(() => {
         if (document.visibilityState === "visible") {
           fetchAllFromCloud(true, true);

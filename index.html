@@ -60,6 +60,96 @@
             }
         }
     </script>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+
+            /* Single-Page Official Slip Print Mode */
+            body.printing-slip > *:not(#athlete-modal) {
+                display: none !important;
+            }
+            body.printing-slip #athlete-modal {
+                position: static !important;
+                inset: auto !important;
+                display: block !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            body.printing-slip #athlete-modal-card {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: none !important;
+                height: auto !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+                border: 2px solid #cbd5e1 !important;
+                border-radius: 14px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            body.printing-slip #athlete-modal-header {
+                position: static !important;
+                padding: 10px 14px !important;
+            }
+            body.printing-slip #athlete-modal-body {
+                padding: 12px 14px !important;
+            }
+            body.printing-slip .slip-compact-text {
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+            }
+            body.printing-slip .slip-table th,
+            body.printing-slip .slip-table td {
+                padding: 4px 6px !important;
+                font-size: 10px !important;
+            }
+
+            /* Table Print Mode (when not printing single slip) */
+            body:not(.printing-slip) header,
+            body:not(.printing-slip) footer,
+            body:not(.printing-slip) #athlete-modal,
+            body:not(.printing-slip) #tab-home,
+            body:not(.printing-slip) #tab-meet-2026-27,
+            body:not(.printing-slip) #res-podium-view,
+            body:not(.printing-slip) #res-club-view,
+            body:not(.printing-slip) #res-empty,
+            body:not(.printing-slip) #res-loading,
+            body:not(.printing-slip) #res-error {
+                display: none !important;
+            }
+            body:not(.printing-slip) main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            body:not(.printing-slip) #print-area {
+                position: static !important;
+                width: 100% !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
     <script>
         // Exact fallback SVG matching the Alipurduar District Sports & Games Association (ESTD. - 2014) emblem
         function applyLogoFallback(imgEl) {
@@ -106,12 +196,30 @@
             </svg>`;
             imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
         }
+
+        function handlePhotoFallback(imgEl, fileId, initials) {
+            const attempt = Number(imgEl.dataset.attempt || "0");
+            if (fileId && attempt === 0) {
+                imgEl.dataset.attempt = "1";
+                imgEl.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w300`;
+                return;
+            }
+            if (fileId && attempt === 1) {
+                imgEl.dataset.attempt = "2";
+                imgEl.src = `https://drive.google.com/uc?export=view&id=${encodeURIComponent(fileId)}`;
+                return;
+            }
+            const box = imgEl.parentElement;
+            if (box) {
+                box.innerHTML = `<span class="font-display font-extrabold text-sm text-saffron-700">${initials}</span><span class="text-[9px] text-slate-400 mt-0.5 block">No Photo</span>`;
+            }
+        }
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen pb-20 lg:pb-0">
 
     <!-- Top Official Affiliation Strip -->
-    <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40">
+    <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40 no-print">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-0.5 text-center sm:text-left">
             <div class="flex items-center gap-1.5">
                 <span class="inline-block w-1.5 h-1.5 rounded-full bg-saffron-500 animate-pulse"></span>
@@ -126,10 +234,10 @@
     </div>
 
     <!-- Header & Navigation -->
-    <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200">
+    <header class="sticky top-0 z-40 shadow-md bg-white/95 backdrop-blur-md border-b border-saffron-200 no-print">
         <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 text-white py-2 px-3 sm:px-4">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+                <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 cursor-pointer" onclick="switchTab('home')">
                     <!-- Official DSGA Logo -->
                     <div class="w-10 h-10 sm:w-20 sm:h-20 rounded-full shadow-md flex-shrink-0 overflow-hidden bg-white">
                         <img src="DSGA logo.jpeg" alt="Alipurduar District Sports & Games Association Logo" onerror="applyLogoFallback(this)" class="w-full h-full object-contain rounded-full">
@@ -167,7 +275,7 @@
                             <span class="text-[10px] uppercase bg-white/20 px-1.5 py-0.5 rounded font-bold">Circular &amp; Forms</span>
                         </button>
 
-                        <!-- PROMINENT Results Dropdown (2022–2026) -->
+                        <!-- PROMINENT Results Dropdown (2022–2026 — Single-Page Unified Results) -->
                         <div class="relative" id="results-dropdown-wrapper">
                             <button type="button" id="results-dropdown-btn" aria-expanded="false" aria-haspopup="true"
                                 class="px-5 py-2.5 rounded-xl font-display font-extrabold text-base text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 shadow-md hover:shadow-lg ring-2 ring-emerald-200 transition-all duration-150 flex items-center gap-2">
@@ -178,26 +286,26 @@
 
                             <div id="results-dropdown-menu" class="hidden absolute left-0 top-full pt-2 w-60 z-50">
                                 <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 py-2 overflow-hidden">
-                                    <a href="result2026.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <button type="button" onclick="openYearResult('2026')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                         <span>2026 Results</span>
                                         <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                    </a>
-                                    <a href="result2025.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    </button>
+                                    <button type="button" onclick="openYearResult('2025')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                         <span>2025 Results</span>
                                         <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                    </a>
-                                    <a href="result2024.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    </button>
+                                    <button type="button" onclick="openYearResult('2024')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                         <span>2024 Results</span>
                                         <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                    </a>
-                                    <a href="result2023.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    </button>
+                                    <button type="button" onclick="openYearResult('2023')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                         <span>2023 Results</span>
                                         <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                    </a>
-                                    <a href="result2022.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    </button>
+                                    <button type="button" onclick="openYearResult('2022')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                         <span>2022 Results</span>
                                         <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -234,11 +342,11 @@
                             <i class="fa-solid fa-chevron-down text-sm text-white transition-transform duration-200" id="mobile-results-chevron"></i>
                         </button>
                         <div id="mobile-results-submenu" class="hidden bg-white divide-y divide-slate-100 border-t border-emerald-100 grid grid-cols-1">
-                            <a href="result2026.html" class="block px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2026 Results</a>
-                            <a href="result2025.html" class="block px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2025 Results</a>
-                            <a href="result2024.html" class="block px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2024 Results</a>
-                            <a href="result2023.html" class="block px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2023 Results</a>
-                            <a href="result2022.html" class="block px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2022 Results</a>
+                            <button type="button" onclick="openYearResult('2026')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2026 Results</button>
+                            <button type="button" onclick="openYearResult('2025')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2025 Results</button>
+                            <button type="button" onclick="openYearResult('2024')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2024 Results</button>
+                            <button type="button" onclick="openYearResult('2023')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2023 Results</button>
+                            <button type="button" onclick="openYearResult('2022')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2022 Results</button>
                         </div>
                     </div>
 
@@ -290,26 +398,26 @@
                         </button>
                         <div id="quick-results-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto top-full pt-2 w-full sm:w-56 z-50">
                             <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 py-2 overflow-hidden">
-                                <a href="result2026.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                <button type="button" onclick="openYearResult('2026')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                     <span>2026 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                </a>
-                                <a href="result2025.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                </button>
+                                <button type="button" onclick="openYearResult('2025')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                     <span>2025 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                </a>
-                                <a href="result2024.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                </button>
+                                <button type="button" onclick="openYearResult('2024')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                     <span>2024 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                </a>
-                                <a href="result2023.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                </button>
+                                <button type="button" onclick="openYearResult('2023')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                     <span>2023 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                </a>
-                                <a href="result2022.html" class="flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                </button>
+                                <button type="button" onclick="openYearResult('2022')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                     <span>2022 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -353,15 +461,15 @@
                         </span>
                         <h3 class="font-display text-lg font-extrabold text-slate-900">District Athletics Results (2022–2026)</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Browse year-wise event results, winners, and club standings from 2022 through 2026.
+                            Browse year-wise event podiums, athlete photos, club point tables, and multi-year career records for every winner directly inside this portal.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <a href="result2026.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-700 transition">2026</a>
-                        <a href="result2025.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2025</a>
-                        <a href="result2024.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2024</a>
-                        <a href="result2023.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2023</a>
-                        <a href="result2022.html" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2022</a>
+                        <button type="button" onclick="openYearResult('2026')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-700 transition">2026</button>
+                        <button type="button" onclick="openYearResult('2025')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2025</button>
+                        <button type="button" onclick="openYearResult('2024')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2024</button>
+                        <button type="button" onclick="openYearResult('2023')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2023</button>
+                        <button type="button" onclick="openYearResult('2022')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2022</button>
                     </div>
                 </div>
 
@@ -631,269 +739,1606 @@
             </article>
         </div>
 
-    </main>
+        <!-- ========================================================= -->
+        <!-- TAB 3: UNIFIED RESULTS ARCHIVE (2022–2026)                -->
+        <!-- ========================================================= -->
+        <div id="tab-results" class="tab-panel hidden space-y-4 sm:space-y-5">
+            <!-- Year Selector & Header Banner -->
+            <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border-2 border-emerald-200 shadow-md space-y-3 no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-700 font-extrabold text-xs uppercase tracking-wider">
+                                <i class="fa-solid fa-trophy text-amber-500"></i> Official Championship Results
+                            </span>
+                            <span id="res-sync-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                Loading...
+                            </span>
+                        </div>
+                        <h2 id="res-year-heading" class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+                            2026 Official Athletics Results
+                        </h2>
+                    </div>
 
-    <!-- Compact Footer with Manoj Guha Photo -->
-    <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto">
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-            <div class="flex items-center gap-3">
-                <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FF671F/FFFFFF?text=MG'" class="w-12 h-12 rounded-xl object-cover object-top border-2 border-saffron-400 flex-shrink-0">
-                <div>
-                    <p class="font-display font-bold text-white text-sm">Sri Manoj Guha • Hon' General Secretary (9434228808)</p>
-                    <p class="text-slate-400">Alipurduar District Sports &amp; Games Association (Regd. No. S/M/2340 of 2017)</p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs font-extrabold uppercase text-slate-500 mr-1">Year:</span>
+                        <button type="button" data-res-year="2026" onclick="openYearResult('2026')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600 text-white shadow-sm transition">2026</button>
+                        <button type="button" data-res-year="2025" onclick="openYearResult('2025')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2025</button>
+                        <button type="button" data-res-year="2024" onclick="openYearResult('2024')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2024</button>
+                        <button type="button" data-res-year="2023" onclick="openYearResult('2023')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2023</button>
+                        <button type="button" data-res-year="2022" onclick="openYearResult('2022')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2022</button>
+                        <button type="button" onclick="forceSyncCurrentYear()" title="Re-Sync from Google Sheet" class="ml-1 px-3 py-1.5 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-saffron-700 border border-saffron-200 font-bold text-xs inline-flex items-center gap-1 transition">
+                            <i class="fa-solid fa-rotate" id="res-sync-icon"></i>
+                            <span class="hidden sm:inline">Sync</span>
+                        </button>
+                    </div>
                 </div>
+
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+                    <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                        <p class="text-[10px] font-bold uppercase text-slate-500">Total Medalists</p>
+                        <p id="res-stat-medalists" class="font-display text-lg font-extrabold text-slate-900">—</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                        <p class="text-[10px] font-bold uppercase text-slate-500">Completed Events</p>
+                        <p id="res-stat-events" class="font-display text-lg font-extrabold text-slate-900">—</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                        <p class="text-[10px] font-bold uppercase text-slate-500">Participating Clubs</p>
+                        <p id="res-stat-clubs" class="font-display text-lg font-extrabold text-slate-900">—</p>
+                    </div>
+                    <div class="bg-athleticNavy text-white rounded-xl p-2.5 border border-saffron-500/40">
+                        <p class="text-[10px] font-bold uppercase text-saffron-300">Leading Club</p>
+                        <p id="res-stat-top-club" class="font-display text-xs sm:text-sm font-extrabold truncate">—</p>
+                        <p id="res-stat-top-pts" class="text-[10px] text-amber-300 font-semibold">—</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search, View Mode & Cascading Filters -->
+            <section class="bg-white rounded-2xl p-4 border border-saffron-200 shadow-sm space-y-3 no-print">
+                <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                    <div class="relative flex-grow">
+                        <input
+                            type="text"
+                            id="resSearchInput"
+                            placeholder="Search by Athlete Name, Bib No., Reg. No., Club, or Event..."
+                            autocomplete="off"
+                            class="w-full rounded-xl border-2 border-saffron-200 bg-saffron-50/40 focus:bg-white pl-10 pr-9 py-2 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:border-saffron-500 transition"
+                        >
+                        <i class="fa-solid fa-magnifying-glass text-saffron-500 absolute left-3.5 top-3 text-sm"></i>
+                        <button type="button" id="resClearSearchBtn" onclick="clearResSearch()" class="hidden absolute right-3 top-2.5 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto overflow-x-auto max-w-full">
+                        <button type="button" data-res-view="podium" onclick="switchResView('podium')" class="res-view-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition">
+                            <i class="fa-solid fa-award"></i>
+                            <span>Event Podium View</span>
+                        </button>
+                        <button type="button" data-res-view="table" onclick="switchResView('table')" class="res-view-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition">
+                            <i class="fa-solid fa-table-list"></i>
+                            <span>Table View</span>
+                        </button>
+                        <button type="button" data-res-view="clubtable" onclick="switchResView('clubtable')" class="res-view-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition">
+                            <i class="fa-solid fa-ranking-star"></i>
+                            <span>Club Points</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="res-filter-controls" class="space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <div>
+                            <label for="resGroupSelect" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">1. Age Group</label>
+                            <select id="resGroupSelect" onchange="onResGroupChange()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                                <option value="ALL">All Age Groups</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="resEventSelect" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">2. Event</label>
+                            <select id="resEventSelect" onchange="applyResFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                                <option value="ALL">All Events</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="resClubSelect" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">3. Club / School</label>
+                            <select id="resClubSelect" onchange="applyResFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                                <option value="ALL">All Clubs</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="resRankSelect" class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">4. Position</label>
+                            <select id="resRankSelect" onchange="applyResFilters()" class="w-full rounded-xl border border-saffron-200 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                                <option value="ALL">All Positions</option>
+                                <option value="1ST">1ST Place (Gold)</option>
+                                <option value="2ND">2ND Place (Silver)</option>
+                                <option value="3RD">3RD Place (Bronze)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                        <span id="res-match-label" class="font-bold text-slate-700">Loading...</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="resPhotoOnlyBtn" onclick="toggleResPhotoOnly()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition">
+                                <i class="fa-solid fa-camera text-saffron-600"></i>
+                                <span id="resPhotoOnlyLabel">All Candidates</span>
+                            </button>
+                            <button type="button" onclick="resetResFilters()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-saffron-100 hover:bg-saffron-200 text-saffron-900 font-extrabold transition">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading / Error -->
+            <div id="res-loading" class="bg-white rounded-2xl p-10 text-center border border-saffron-200 shadow-sm space-y-2">
+                <div class="w-10 h-10 mx-auto rounded-full bg-saffron-100 text-saffron-600 flex items-center justify-center text-lg animate-spin">
+                    <i class="fa-solid fa-circle-notch"></i>
+                </div>
+                <p id="res-loading-text" class="font-display text-base font-extrabold text-slate-900">Loading Official Results...</p>
             </div>
-            <div class="flex flex-wrap justify-center gap-3 font-semibold">
-                <button type="button" data-tab-target="meet-2026-27" class="tab-trigger hover:text-saffron-400 transition">Meet 2026-27</button>
-                <a href="forms.pdf" download="DSGA_Entry_Forms_2026_27.pdf" target="_blank" rel="noopener" class="hover:text-saffron-400 transition">Entry Forms (PDF)</a>
-                <a href="result2026.html" class="hover:text-saffron-400 transition">2026 Results</a>
-                <a href="result2025.html" class="hover:text-saffron-400 transition">2025 Results</a>
-                <a href="result2024.html" class="hover:text-saffron-400 transition">2024 Results</a>
-                <a href="result2023.html" class="hover:text-saffron-400 transition">2023 Results</a>
-                <a href="result2022.html" class="hover:text-saffron-400 transition">2022 Results</a>
-                <a href="registraion.html" class="hover:text-saffron-400 transition">Find Reg. No.</a>
+
+            <div id="res-error" class="hidden bg-red-50 rounded-2xl p-6 text-center border border-red-200 space-y-2">
+                <p id="res-error-text" class="font-display text-sm font-extrabold text-red-900">Unable to load worksheet.</p>
+                <button type="button" onclick="forceSyncCurrentYear()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs">Retry</button>
+            </div>
+
+            <!-- Sub-view 1: Event Podium View -->
+            <section id="res-podium-view" class="hidden space-y-4"></section>
+
+            <!-- Sub-view 2: Data Table View -->
+            <section id="res-table-view" class="hidden space-y-2.5">
+                <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-saffron-200 shadow-sm no-print">
+                    <span id="res-table-summary" class="text-xs font-bold text-slate-700">Showing 0 rows</span>
+                    <button type="button" onclick="printResultsTable()" class="px-3.5 py-1.5 rounded-xl bg-athleticNavy text-white font-bold text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> Print Table
+                    </button>
+                </div>
+                <div id="print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-athleticNavy text-white text-[11px] uppercase tracking-wider">
+                                    <th class="py-3 px-3 font-bold">Group</th>
+                                    <th class="py-3 px-3 font-bold">Event</th>
+                                    <th class="py-3 px-3 font-bold">Pos</th>
+                                    <th class="py-3 px-3 font-bold">Bib</th>
+                                    <th class="py-3 px-3 font-bold">Photo</th>
+                                    <th class="py-3 px-3 font-bold">Competitor Name</th>
+                                    <th class="py-3 px-3 font-bold">Reg. No.</th>
+                                    <th class="py-3 px-3 font-bold">Club / School</th>
+                                    <th class="py-3 px-3 font-bold">Performance</th>
+                                    <th class="py-3 px-3 font-bold text-center">Pts</th>
+                                    <th class="py-3 px-3 font-bold text-center no-print">Career View</th>
+                                </tr>
+                            </thead>
+                            <tbody id="res-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sub-view 3: Club-Wise Point Table -->
+            <section id="res-club-view" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 id="res-club-heading" class="font-display text-base font-extrabold text-slate-900">Club-Wise Point Table</h3>
+                    <input type="text" id="resClubSearch" oninput="renderResClubTable()" placeholder="Filter club name..." class="rounded-xl border border-saffron-200 bg-saffron-50/40 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-athleticNavy text-white uppercase tracking-wider text-[11px]">
+                                <th class="py-2.5 px-3 font-bold text-center">Rank</th>
+                                <th class="py-2.5 px-3 font-bold min-w-[180px]">Club Name</th>
+                                <th class="py-2.5 px-2 font-bold text-center">14B</th>
+                                <th class="py-2.5 px-2 font-bold text-center">14G</th>
+                                <th class="py-2.5 px-2 font-bold text-center">16B</th>
+                                <th class="py-2.5 px-2 font-bold text-center">16G</th>
+                                <th class="py-2.5 px-2 font-bold text-center">18B</th>
+                                <th class="py-2.5 px-2 font-bold text-center">18G</th>
+                                <th class="py-2.5 px-2 font-bold text-center">20B</th>
+                                <th class="py-2.5 px-2 font-bold text-center">20G</th>
+                                <th class="py-2.5 px-2 font-bold text-center">MEN</th>
+                                <th class="py-2.5 px-2 font-bold text-center">WOMEN</th>
+                                <th class="py-2.5 px-3 font-bold text-center bg-saffron-600 text-white">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-club-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Empty Filter Notice -->
+            <div id="res-empty" class="hidden bg-white rounded-2xl p-8 text-center border border-dashed border-saffron-300 space-y-2">
+                <p class="font-display text-base font-extrabold text-slate-900">No Matching Results Found</p>
+                <button type="button" onclick="resetResFilters()" class="px-4 py-2 rounded-xl bg-saffron-500 text-white font-bold text-xs">Reset Filters</button>
             </div>
         </div>
-    </footer>
 
-    <!-- Mobile Bottom Sheet Popup for Results (2022–2026) -->
-    <div id="bottom-results-sheet" class="hidden lg:hidden fixed inset-x-0 bottom-16 z-40 px-3 pb-2">
-        <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 overflow-hidden">
-            <div class="px-4 py-2.5 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
-                <span class="text-xs font-extrabold text-emerald-900 uppercase">Select Year Results</span>
-                <button type="button" id="close-bottom-results-sheet" class="text-slate-500 hover:text-slate-800 text-xs font-bold px-2 py-0.5">
+    </main>
+
+    <!-- ATHLETE OFFICIAL RECORD CARD & CAREER HISTORY MODAL (SINGLE-PAGE PRINTABLE) -->
+    <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true">
+        <div id="athlete-modal-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-saffron-300">
+            <div id="athlete-modal-header" class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 p-4 text-white flex items-center justify-between gap-3 sticky top-0 z-10">
+                <div class="flex items-center gap-2.5">
+                    <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Result &amp; Career Verification Slip (2022–2026)</p>
+                        <h3 id="modal-meet-subtitle" class="font-display text-sm sm:text-base font-extrabold leading-tight">DSGA, Alipurduar</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAthleteModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition no-print">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="grid grid-cols-5 divide-x divide-slate-100 text-center text-sm font-extrabold">
-                <a href="result2026.html" class="py-3.5 text-slate-800 active:bg-emerald-50 hover:text-emerald-700">2026</a>
-                <a href="result2025.html" class="py-3.5 text-slate-800 active:bg-emerald-50 hover:text-emerald-700">2025</a>
-                <a href="result2024.html" class="py-3.5 text-slate-800 active:bg-emerald-50 hover:text-emerald-700">2024</a>
-                <a href="result2023.html" class="py-3.5 text-slate-800 active:bg-emerald-50 hover:text-emerald-700">2023</a>
-                <a href="result2022.html" class="py-3.5 text-slate-800 active:bg-emerald-50 hover:text-emerald-700">2022</a>
+
+            <div id="athlete-modal-body" class="p-4 sm:p-5 space-y-3.5"></div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
+                <a id="modal-reg-link" href="registraion.html" class="text-xs font-bold text-saffron-700 hover:underline inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Open Registration Page</span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="printSingleCard()" class="px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print Slip (1 Page)</span>
+                    </button>
+                    <button type="button" onclick="closeAthleteModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">
+                        Close
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Sticky Mobile Bottom Action Bar (lg:hidden) -->
-    <nav aria-label="Mobile Quick Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-saffron-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
-        <div class="grid grid-cols-12 divide-x divide-slate-200 font-extrabold">
-            <button type="button" data-tab-target="home" class="tab-trigger col-span-2 flex flex-col items-center justify-center py-2.5 text-[10px] text-saffron-600 bg-saffron-50/50">
-                <i class="fa-solid fa-house text-sm mb-0.5"></i>
-                <span>Home</span>
+    <!-- Compact Footer with Manoj Guha Photo -->
+    <footer class="bg-athleticNavy text-slate-300 border-t-4 border-saffron-500 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <img src="manoj.jpg" alt="Sri Manoj Guha — Hon' General Secretary, DSGA, Alipurduar" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FF671F/FFFFFF?text=MG'" class="w-12 h-12 rounded-xl object-cover object-top border-2 border-saffron-400 flex-shrink-0">
+                <div>
+                    <p class="font-display font-extrabold text-white text-sm">Sri Manoj Guha</p>
+                    <p class="text-saffron-300 font-bold text-[11px]">Hon' General Secretary, DSGA, Alipurduar (Regd. No. S/M/2340 of 2017)</p>
+                    <p class="text-slate-400 text-[11px]">DSGA Office, Alipurduar Indoor Stadium, Alipurduar Court, Pin-736122 • Ph: 9434228808</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center sm:justify-end gap-2 font-bold">
+                <button type="button" onclick="switchTab('home')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">Home</button>
+                <button type="button" onclick="switchTab('meet-2026-27')" class="px-3 py-1.5 rounded-lg bg-saffron-500/25 hover:bg-saffron-500/40 text-saffron-300 transition">Meet 2026-27</button>
+                <button type="button" onclick="openYearResult('2026')" class="px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-300 transition">2026</button>
+                <button type="button" onclick="openYearResult('2025')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2025</button>
+                <button type="button" onclick="openYearResult('2024')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2024</button>
+                <button type="button" onclick="openYearResult('2023')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2023</button>
+                <button type="button" onclick="openYearResult('2022')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2022</button>
+                <a href="registraion.html" class="px-3 py-1.5 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white transition">Find Reg. No.</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Quick Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-md border-t border-saffron-200 px-2.5 py-2 shadow-lg no-print">
+        <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+            <button type="button" data-tab-target="meet-2026-27" class="tab-trigger py-2 px-2 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-500 text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Meet 26-27</span>
             </button>
-            <button type="button" data-tab-target="meet-2026-27" class="tab-trigger col-span-3 flex flex-col items-center justify-center py-2.5 text-[10px] text-saffron-700 active:bg-saffron-50">
-                <i class="fa-solid fa-bullhorn text-sm mb-0.5 text-saffron-500"></i>
-                <span>Meet 2026-27</span>
-            </button>
-            <button type="button" id="bottom-results-btn" aria-expanded="false" class="col-span-3 flex flex-col items-center justify-center py-2.5 text-[11px] bg-emerald-600 text-white active:bg-emerald-700">
-                <i class="fa-solid fa-trophy text-sm mb-0.5 text-amber-300"></i>
+            <button type="button" onclick="openYearResult(activeResultYear || '2026')" class="py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-trophy text-amber-300"></i>
                 <span>Results</span>
             </button>
-            <a href="registraion.html" class="col-span-4 flex flex-col items-center justify-center py-2.5 text-[11px] bg-athleticNavy text-white active:bg-slate-800">
-                <i class="fa-solid fa-id-card text-sm mb-0.5 text-saffron-400"></i>
-                <span>Find Reg. No.</span>
+            <a href="registraion.html" class="py-2 px-2 rounded-xl bg-athleticNavy text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-id-card text-saffron-400"></i>
+                <span>Reg. No.</span>
             </a>
         </div>
-    </nav>
+    </div>
 
     <script>
-        // Tab Switching Logic (Home vs MEET 2026-27)
-        const tabPanels = document.querySelectorAll(".tab-panel");
-        const tabTriggers = document.querySelectorAll(".tab-trigger");
+        // =========================================================================
+        // SINGLE MASTER GOOGLE SHEET & SINGLE PHOTO FOLDER CONFIGURATION
+        // Sheet: https://docs.google.com/spreadsheets/d/1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ/
+        // Folder: https://drive.google.com/drive/folders/1atQBWEWEWw8dTNHLlzR69xORaRgkP99b
+        // =========================================================================
+        const MASTER_SHEET_ID = "1d7wrMar2lOG6XjIQiac2aSYbku3gg1xA02aqMwwUmWQ";
+        const MASTER_TAB = "MASTER";
+        const PHOTO_INDEX_TAB = "PHOTO_INDEX";
+
+        const YEAR_WORKSHEETS = {
+            "2026": { year: "2026", tab: "RESULT 2026", meet: "11th Chairman Cup Inter Club Athletic Meet, 2026" },
+            "2025": { year: "2025", tab: "RESULT 2025", meet: "10th Chairman Cup Inter Club Athletic Meet, 2025" },
+            "2024": { year: "2024", tab: "RESULT 2024", meet: "9th Chairman Cup Inter Club Athletic Meet, 2024" },
+            "2023": { year: "2023", tab: "RESULT 2023", meet: "8th Chairman Cup Inter Club Athletic Meet, 2023" },
+            "2022": { year: "2022", tab: "RESULT 2022", meet: "7th Chairman Cup Inter Club Athletics Competition, 2022" }
+        };
+
+        const ALL_YEARS = ["2026", "2025", "2024", "2023", "2022"];
+        const CACHE_PREFIX = "dsga_unified_portal_v2_";
+
+        // Global caches
+        let masterAthletesByReg = {};
+        let masterNameToRegs = {};
+        let photoIndexMap = {};
+        let masterPhotoMap = {};
+        let metaLoaded = false;
+        let metaPromise = null;
+
+        const yearDataCache = {}; // year -> { rows, clubStandings, loadedAt }
+        const yearSyncPromises = {}; // year -> Promise
+        let activeResultYear = "2026";
+        let activeResView = "podium";
+        let resPhotoOnly = false;
+        let currentFilteredRows = [];
+
+        // =========================================================================
+        // HELPER UTILITIES
+        // =========================================================================
+        function normalizeReg(val) {
+            const cleaned = String(val || "").trim().replace(/\.0$/, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+            if (!cleaned || cleaned === "NA" || cleaned === "NIL" || cleaned === "NONE" || cleaned === "0" || cleaned === "X" || cleaned === "UNREGISTERED") return "";
+            return cleaned;
+        }
+
+        function normalizeName(val) {
+            return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function getInitials(name) {
+            const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+            if (!parts.length) return "DS";
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function extractDriveId(raw) {
+            if (!raw) return "";
+            const val = String(raw).trim();
+            const pats = [
+                /\/file\/d\/([a-zA-Z0-9_-]+)/,
+                /[?&]id=([a-zA-Z0-9_-]+)/,
+                /\/d\/([a-zA-Z0-9_-]+)/,
+                /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/
+            ];
+            for (const p of pats) {
+                const m = val.match(p);
+                if (m && m[1]) return m[1];
+            }
+            return /^[a-zA-Z0-9_-]{20,}$/.test(val) ? val : "";
+        }
+
+        function buildPhotoSource(rawVal) {
+            if (!rawVal) return { url: "", fileId: "" };
+            const trimmed = String(rawVal).trim();
+            const fid = extractDriveId(trimmed);
+            if (fid) {
+                return {
+                    url: `https://lh3.googleusercontent.com/d/${fid}=s300`,
+                    fileId: fid
+                };
+            }
+            if (/^https?:\/\//i.test(trimmed)) {
+                return { url: trimmed, fileId: "" };
+            }
+            return { url: "", fileId: "" };
+        }
+
+        function getAthletePhoto(regKey, inlinePhotoRaw) {
+            if (regKey && photoIndexMap[regKey]) return buildPhotoSource(photoIndexMap[regKey]);
+            if (regKey && masterPhotoMap[regKey]) return buildPhotoSource(masterPhotoMap[regKey]);
+            if (inlinePhotoRaw) return buildPhotoSource(inlinePhotoRaw);
+            return { url: "", fileId: "" };
+        }
+
+        function getCellText(cell) {
+            if (!cell) return "";
+            if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
+            if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+            return "";
+        }
+
+        function formatDate(cell) {
+            if (!cell) return "N/A";
+            if (cell.f && String(cell.f).trim()) return String(cell.f).trim();
+            if (cell.v === null || cell.v === undefined) return "N/A";
+            const s = String(cell.v).trim();
+            const m = s.match(/^Date\((\d+),(\d+),(\d+)\)/);
+            if (m) {
+                return `${String(parseInt(m[3], 10)).padStart(2, "0")}/${String(parseInt(m[2], 10) + 1).padStart(2, "0")}/${m[1]}`;
+            }
+            return s || "N/A";
+        }
+
+        function normalizeRank(raw) {
+            const r = String(raw || "").trim().toUpperCase();
+            if (r === "1" || r === "1ST") return "1ST";
+            if (r === "2" || r === "2ND") return "2ND";
+            if (r === "3" || r === "3RD") return "3RD";
+            return r;
+        }
+
+        function parseGvizPayload(rawText) {
+            const start = rawText.indexOf("{");
+            const end = rawText.lastIndexOf("}");
+            if (start === -1 || end === -1 || end <= start) return null;
+            return JSON.parse(rawText.slice(start, end + 1));
+        }
+
+        async function fetchSheetQuery(sheetId, sheetName, query, bypassCdn) {
+            const cacheBuster = bypassCdn ? `&_ts=${Date.now()}_${Math.random().toString(36).slice(2, 7)}` : "";
+            const baseUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tq=${encodeURIComponent(query)}${cacheBuster}`;
+
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 10000);
+                const resp = await fetch(`${baseUrl}&tqx=out:json`, {
+                    cache: "no-store",
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                if (resp.ok) {
+                    const text = await resp.text();
+                    const parsed = parseGvizPayload(text);
+                    if (parsed && parsed.status === "ok" && parsed.table) {
+                        return parsed;
+                    }
+                }
+            } catch (_) {
+                // Fall back to JSONP below
+            }
+
+            return new Promise(resolve => {
+                const cbName = `gvizCb_${Date.now()}_${Math.floor(Math.random() * 1000000)}`;
+                const script = document.createElement("script");
+                let settled = false;
+
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                };
+
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    resolve(null);
+                }, 10000);
+
+                window[cbName] = function (res) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    resolve(res && res.status === "ok" && res.table ? res : null);
+                };
+
+                script.onerror = () => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    resolve(null);
+                };
+
+                script.src = `${baseUrl}&tqx=${encodeURIComponent(`responseHandler:${cbName}`)}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        // =========================================================================
+        // LOAD MASTER & PHOTO_INDEX FROM SINGLE GOOGLE SHEET
+        // =========================================================================
+        async function ensureMasterAndPhotos(bypassCdn) {
+            if (metaLoaded && !bypassCdn) return;
+            if (metaPromise && !bypassCdn) return metaPromise;
+
+            metaPromise = (async () => {
+                const [masterRes, photoRes] = await Promise.all([
+                    fetchSheetQuery(MASTER_SHEET_ID, MASTER_TAB, "SELECT *", bypassCdn),
+                    fetchSheetQuery(MASTER_SHEET_ID, PHOTO_INDEX_TAB, "SELECT *", bypassCdn)
+                ]);
+
+                if (photoRes && photoRes.table) {
+                    const pMap = {};
+                    (photoRes.table.rows || []).forEach(row => {
+                        const c = row.c || [];
+                        const rawReg = getCellText(c[0]).replace(/\.[^.]+$/, "");
+                        const key = normalizeReg(rawReg);
+                        const fileId = getCellText(c[1]);
+                        if (key && fileId && key !== "REGNO") {
+                            pMap[key] = fileId;
+                        }
+                    });
+                    if (Object.keys(pMap).length > 0) {
+                        photoIndexMap = pMap;
+                    }
+                }
+
+                if (masterRes && masterRes.table) {
+                    const athMap = {};
+                    const nMap = {};
+                    const mPhotos = {};
+                    (masterRes.table.rows || []).forEach(row => {
+                        const c = row.c || [];
+                        const club = getCellText(c[1]);
+                        const group = getCellText(c[2]);
+                        const name = getCellText(c[3]);
+                        const regNo = getCellText(c[4]);
+                        const father = getCellText(c[5]);
+                        const dob = formatDate(c[6]);
+                        const photoVal = getCellText(c[8]);
+
+                        const key = normalizeReg(regNo);
+                        if (!key || !name || name.toUpperCase() === "NAME OF THE COMPETITORS") return;
+
+                        if (photoVal) mPhotos[key] = photoVal;
+                        athMap[key] = {
+                            club: club || "N/A",
+                            group: group || "N/A",
+                            name,
+                            regNo,
+                            father: father || "N/A",
+                            dob
+                        };
+                        const nKey = normalizeName(name);
+                        if (!nMap[nKey]) nMap[nKey] = [];
+                        if (!nMap[nKey].includes(key)) nMap[nKey].push(key);
+                    });
+
+                    if (Object.keys(athMap).length > 0) {
+                        masterAthletesByReg = athMap;
+                        masterNameToRegs = nMap;
+                        masterPhotoMap = mPhotos;
+                    }
+                }
+
+                metaLoaded = true;
+                try {
+                    localStorage.setItem(CACHE_PREFIX + "meta", JSON.stringify({
+                        photoIndexMap,
+                        masterPhotoMap,
+                        masterAthletesByReg,
+                        masterNameToRegs
+                    }));
+                } catch (_) {}
+            })();
+
+            try {
+                await metaPromise;
+            } finally {
+                metaPromise = null;
+            }
+        }
+
+        function hydrateAllFromLocalStorage() {
+            try {
+                const rawMeta = localStorage.getItem(CACHE_PREFIX + "meta");
+                if (rawMeta) {
+                    const parsed = JSON.parse(rawMeta);
+                    if (parsed) {
+                        photoIndexMap = parsed.photoIndexMap || {};
+                        masterPhotoMap = parsed.masterPhotoMap || {};
+                        masterAthletesByReg = parsed.masterAthletesByReg || {};
+                        masterNameToRegs = parsed.masterNameToRegs || {};
+                    }
+                }
+                ALL_YEARS.forEach(yr => {
+                    const cached = localStorage.getItem(CACHE_PREFIX + yr);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
+                            yearDataCache[yr] = parsed;
+                        }
+                    }
+                });
+            } catch (_) {}
+        }
+
+        // =========================================================================
+        // DYNAMICALLY PARSE ANY RESULT WORKSHEET (2022–2026) FROM SINGLE SHEET
+        // =========================================================================
+        function parseResultWorksheet(table, yearMeta) {
+            const rawRows = table.rows || [];
+            const colsMeta = table.cols || [];
+            const matrix = rawRows.map(r => r.c || []);
+
+            const colLabels = colsMeta.map(c => String(c.label || "").trim().toUpperCase());
+            let headerRowIdx = -1;
+            let headerTexts = [];
+
+            if (colLabels.some(l => l === "GROUP" || l === "EVENTS" || l === "EVENT")) {
+                headerTexts = colLabels;
+            } else {
+                for (let r = 0; r < Math.min(matrix.length, 15); r++) {
+                    const texts = matrix[r].map(cell => getCellText(cell).toUpperCase());
+                    if (texts.includes("GROUP") && (texts.includes("EVENTS") || texts.includes("EVENT"))) {
+                        headerRowIdx = r;
+                        headerTexts = texts;
+                        break;
+                    }
+                }
+            }
+
+            const findCol = (candidates, startIdx = 0, endIdx = headerTexts.length) => {
+                for (let i = startIdx; i < endIdx; i++) {
+                    const h = headerTexts[i] || "";
+                    if (candidates.some(cand => h === cand || h.includes(cand))) return i;
+                }
+                return -1;
+            };
+
+            const groupCol = findCol(["GROUP"]);
+            const eventCol = findCol(["EVENTS", "EVENT"], Math.max(0, groupCol));
+            const rankCol = findCol(["RANK", "POS"], Math.max(0, eventCol));
+            const bibCol = findCol(["BIB"], Math.max(0, eventCol));
+            const scoreCol = findCol(["SCORE", "TIMING", "DISTANCE", "PERFORMANCE"], Math.max(0, eventCol));
+            const recordCol = findCol(["RECORD"], Math.max(0, eventCol));
+            const nameCol = findCol(["NAME OF THE COMPETITOR", "COMPETITOR", "ATHLETE"], Math.max(0, eventCol));
+            const dobCol = findCol(["DATE OF BIRTH", "DOB"], Math.max(0, eventCol));
+            const fatherCol = findCol(["FATHER"], Math.max(0, eventCol));
+            const regCol = findCol(["REG"], Math.max(0, eventCol));
+            const photoCol = findCol(["PHOTO"], Math.max(0, eventCol));
+            const clubCol = findCol(["NAME OF THE CLUB", "CLUB"], Math.max(0, nameCol > -1 ? nameCol : eventCol));
+            const pointsCol = findCol(["POINT"], Math.max(0, clubCol > -1 ? clubCol : eventCol));
+
+            const clubTableSearchStart = pointsCol > -1 ? pointsCol + 1 : (clubCol > -1 ? clubCol + 1 : 12);
+            const ctClubCol = findCol(["NAME OF THE CLUB", "CLUB"], clubTableSearchStart);
+            const ctRankCol = ctClubCol > 0 ? findCol(["RANK"], clubTableSearchStart, ctClubCol + 1) : -1;
+            const ctTotalCol = ctClubCol > -1 ? findCol(["TOTAL"], ctClubCol) : -1;
+
+            const groupColMap = {};
+            if (ctClubCol > -1) {
+                const limit = ctTotalCol > -1 ? ctTotalCol : headerTexts.length;
+                for (let c = ctClubCol + 1; c < limit; c++) {
+                    const h = headerTexts[c] || "";
+                    if (h.includes("14") && h.includes("BOY")) groupColMap["14B"] = c;
+                    else if (h.includes("14") && h.includes("GIRL")) groupColMap["14G"] = c;
+                    else if (h.includes("16") && h.includes("BOY")) groupColMap["16B"] = c;
+                    else if (h.includes("16") && h.includes("GIRL")) groupColMap["16G"] = c;
+                    else if (h.includes("18") && h.includes("BOY")) groupColMap["18B"] = c;
+                    else if (h.includes("18") && h.includes("GIRL")) groupColMap["18G"] = c;
+                    else if (h.includes("20") && h.includes("BOY")) groupColMap["20B"] = c;
+                    else if (h.includes("20") && h.includes("GIRL")) groupColMap["20G"] = c;
+                    else if (h === "WOMEN" || h.includes("WOMEN")) groupColMap["WOMEN"] = c;
+                    else if (h === "MEN" || h.includes("MEN")) groupColMap["MEN"] = c;
+                }
+            }
+
+            const parsedRows = [];
+            const sheetClubStandings = [];
+
+            const startRow = headerRowIdx + 1;
+            for (let r = startRow; r < matrix.length; r++) {
+                const rowCells = matrix[r];
+
+                if (groupCol > -1 && eventCol > -1 && nameCol > -1) {
+                    const group = getCellText(rowCells[groupCol]);
+                    const event = getCellText(rowCells[eventCol]);
+                    const rankRaw = rankCol > -1 ? getCellText(rowCells[rankCol]) : "";
+                    const bib = bibCol > -1 ? getCellText(rowCells[bibCol]) : "";
+                    const score = scoreCol > -1 ? getCellText(rowCells[scoreCol]) : "";
+                    const recordNote = recordCol > -1 ? getCellText(rowCells[recordCol]) : "";
+                    const name = getCellText(rowCells[nameCol]);
+                    const dob = dobCol > -1 ? formatDate(rowCells[dobCol]) : "N/A";
+                    const father = fatherCol > -1 ? getCellText(rowCells[fatherCol]) : "N/A";
+                    let regNo = regCol > -1 ? getCellText(rowCells[regCol]) : "";
+                    const rawPhoto = photoCol > -1 ? getCellText(rowCells[photoCol]) : "";
+                    const club = clubCol > -1 ? getCellText(rowCells[clubCol]) : "";
+                    const ptsRaw = pointsCol > -1 ? getCellText(rowCells[pointsCol]) : "";
+
+                    const upperName = name.toUpperCase();
+                    const upperGroup = group.toUpperCase();
+                    if (
+                        group && event && name &&
+                        upperGroup !== "GROUP" &&
+                        upperName !== "NAME OF THE COMPETITORS" &&
+                        upperName !== "EVENT CANCELLED" &&
+                        upperName !== "X"
+                    ) {
+                        let regKey = normalizeReg(regNo);
+                        if (!regKey) {
+                            const nKey = normalizeName(name);
+                            if (masterNameToRegs[nKey] && masterNameToRegs[nKey].length === 1) {
+                                regKey = masterNameToRegs[nKey][0];
+                                regNo = (masterAthletesByReg[regKey] && masterAthletesByReg[regKey].regNo) || regKey;
+                            }
+                        }
+
+                        const rank = normalizeRank(rankRaw);
+                        let points = parseFloat(ptsRaw);
+                        if (isNaN(points)) {
+                            points = rank === "1ST" ? 5 : (rank === "2ND" ? 3 : (rank === "3RD" ? 1 : 0));
+                        }
+
+                        const cleanClub = (club && club.toUpperCase() !== "X") ? club.replace(/\s+/g, " ").trim() : "—";
+                        const masterInfo = regKey ? masterAthletesByReg[regKey] : null;
+
+                        parsedRows.push({
+                            year: yearMeta.year,
+                            meet: yearMeta.meet,
+                            group: group.replace(/\s+/g, " ").trim(),
+                            event: event.replace(/\s+/g, " ").trim(),
+                            rank: rank || "—",
+                            bib: (bib && bib.toUpperCase() !== "X") ? bib : "—",
+                            score: (score && score.toUpperCase() !== "X") ? score : "—",
+                            recordNote: (recordNote && recordNote.toUpperCase() !== "X") ? recordNote : "",
+                            name: name.replace(/\s+/g, " ").trim(),
+                            dob: (dob && dob !== "N/A") ? dob : ((masterInfo && masterInfo.dob) || "N/A"),
+                            father: (father && father !== "N/A" && father !== "--") ? father : ((masterInfo && masterInfo.father) || "N/A"),
+                            regNo: regKey ? (regNo || regKey) : "N/A",
+                            regKey,
+                            rawPhoto,
+                            club: cleanClub,
+                            points
+                        });
+                    }
+                }
+
+                if (ctClubCol > -1) {
+                    const cName = getCellText(rowCells[ctClubCol]).replace(/\s+/g, " ").trim();
+                    const upperClub = cName.toUpperCase();
+                    if (
+                        cName &&
+                        upperClub !== "NAME OF THE CLUB" &&
+                        upperClub !== "TOTAL" &&
+                        !upperClub.includes("CLUB WISE") &&
+                        cName !== "0"
+                    ) {
+                        const num = idx => {
+                            if (idx === undefined || idx < 0) return 0;
+                            const v = parseFloat(getCellText(rowCells[idx]));
+                            return isNaN(v) ? 0 : v;
+                        };
+                        const entry = {
+                            rank: ctRankCol > -1 ? getCellText(rowCells[ctRankCol]) : String(sheetClubStandings.length + 1),
+                            club: cName,
+                            "14B": num(groupColMap["14B"]),
+                            "14G": num(groupColMap["14G"]),
+                            "16B": num(groupColMap["16B"]),
+                            "16G": num(groupColMap["16G"]),
+                            "18B": num(groupColMap["18B"]),
+                            "18G": num(groupColMap["18G"]),
+                            "20B": num(groupColMap["20B"]),
+                            "20G": num(groupColMap["20G"]),
+                            "MEN": num(groupColMap["MEN"]),
+                            "WOMEN": num(groupColMap["WOMEN"]),
+                            total: ctTotalCol > -1 ? num(rowCells[ctTotalCol]) : 0
+                        };
+                        if (!entry.total) {
+                            entry.total = entry["14B"] + entry["14G"] + entry["16B"] + entry["16G"] +
+                                          entry["18B"] + entry["18G"] + entry["20B"] + entry["20G"] +
+                                          entry["MEN"] + entry["WOMEN"];
+                        }
+                        if (entry.total > 0 || entry.rank) {
+                            sheetClubStandings.push(entry);
+                        }
+                    }
+                }
+            }
+
+            let finalClubStandings = sheetClubStandings;
+            if (!finalClubStandings.length && parsedRows.length) {
+                const cMap = new Map();
+                parsedRows.forEach(item => {
+                    if (!item.club || item.club === "—") return;
+                    if (!cMap.has(item.club)) {
+                        cMap.set(item.club, {
+                            club: item.club,
+                            "14B": 0, "14G": 0, "16B": 0, "16G": 0,
+                            "18B": 0, "18G": 0, "20B": 0, "20G": 0,
+                            "MEN": 0, "WOMEN": 0, total: 0
+                        });
+                    }
+                    const rec = cMap.get(item.club);
+                    const g = item.group.toUpperCase();
+                    let bucket = "";
+                    if (g.includes("14") && g.includes("BOY")) bucket = "14B";
+                    else if (g.includes("14") && g.includes("GIRL")) bucket = "14G";
+                    else if (g.includes("16") && g.includes("BOY")) bucket = "16B";
+                    else if (g.includes("16") && g.includes("GIRL")) bucket = "16G";
+                    else if (g.includes("18") && g.includes("BOY")) bucket = "18B";
+                    else if (g.includes("18") && g.includes("GIRL")) bucket = "18G";
+                    else if (g.includes("20") && g.includes("BOY")) bucket = "20B";
+                    else if (g.includes("20") && g.includes("GIRL")) bucket = "20G";
+                    else if (g.includes("WOMEN")) bucket = "WOMEN";
+                    else if (g.includes("MEN")) bucket = "MEN";
+                    if (bucket) rec[bucket] += item.points;
+                    rec.total += item.points;
+                });
+                finalClubStandings = Array.from(cMap.values())
+                    .sort((a, b) => b.total - a.total || a.club.localeCompare(b.club))
+                    .map((item, idx) => ({ rank: String(idx + 1), ...item }));
+            }
+
+            return {
+                rows: parsedRows,
+                clubStandings: finalClubStandings
+            };
+        }
+
+        async function syncYearFromSheet(meta, silent) {
+            if (yearSyncPromises[meta.year]) {
+                return yearSyncPromises[meta.year];
+            }
+
+            const syncIcon = document.getElementById("res-sync-icon");
+            const badge = document.getElementById("res-sync-badge");
+            if (!silent && syncIcon) syncIcon.classList.add("fa-spin");
+
+            if (!silent && activeResultYear === meta.year) {
+                document.getElementById("res-loading").classList.remove("hidden");
+                document.getElementById("res-loading-text").textContent = `Loading ${meta.year} Official Results from Worksheet "${meta.tab}"...`;
+                document.getElementById("res-error").classList.add("hidden");
+                document.getElementById("res-podium-view").classList.add("hidden");
+                document.getElementById("res-table-view").classList.add("hidden");
+                document.getElementById("res-club-view").classList.add("hidden");
+                document.getElementById("res-empty").classList.add("hidden");
+                if (badge) badge.textContent = "Syncing...";
+            }
+
+            yearSyncPromises[meta.year] = (async () => {
+                try {
+                    await ensureMasterAndPhotos(silent);
+                    const tableRes = await fetchSheetQuery(MASTER_SHEET_ID, meta.tab, "SELECT *", true);
+
+                    if (!tableRes || !tableRes.table) {
+                        if (!yearDataCache[meta.year] && !silent && activeResultYear === meta.year) {
+                            document.getElementById("res-loading").classList.add("hidden");
+                            document.getElementById("res-error").classList.remove("hidden");
+                            document.getElementById("res-error-text").textContent = `Unable to load "${meta.tab}" worksheet. Check internet connection and retry.`;
+                            if (badge) badge.textContent = "Offline";
+                        }
+                        return;
+                    }
+
+                    const parsed = parseResultWorksheet(tableRes.table, meta);
+                    yearDataCache[meta.year] = {
+                        rows: parsed.rows,
+                        clubStandings: parsed.clubStandings,
+                        loadedAt: Date.now()
+                    };
+
+                    try {
+                        localStorage.setItem(CACHE_PREFIX + meta.year, JSON.stringify(yearDataCache[meta.year]));
+                    } catch (_) {}
+
+                    if (activeResultYear === meta.year && !silent) {
+                        renderLoadedYear(meta.year);
+                    }
+                } finally {
+                    delete yearSyncPromises[meta.year];
+                    if (!silent && syncIcon) syncIcon.classList.remove("fa-spin");
+                }
+            })();
+
+            return yearSyncPromises[meta.year];
+        }
+
+        async function ensureAllYearsLoadedForCareer() {
+            const tasks = ALL_YEARS.map(yr => {
+                if (yearDataCache[yr] && Array.isArray(yearDataCache[yr].rows) && yearDataCache[yr].rows.length) {
+                    return Promise.resolve();
+                }
+                return syncYearFromSheet(YEAR_WORKSHEETS[yr], true);
+            });
+            await Promise.all(tasks);
+        }
+
+        function getWinnerCareerRecords(item) {
+            const targetReg = item.regKey || normalizeReg(item.regNo);
+            const targetName = normalizeName(item.name);
+            const allRecords = [];
+
+            ALL_YEARS.forEach(yr => {
+                const cache = yearDataCache[yr];
+                if (!cache || !Array.isArray(cache.rows)) return;
+                cache.rows.forEach(r => {
+                    const rReg = r.regKey || normalizeReg(r.regNo);
+                    if (targetReg && rReg) {
+                        if (rReg === targetReg) allRecords.push(r);
+                    } else if (normalizeName(r.name) === targetName) {
+                        allRecords.push(r);
+                    }
+                });
+            });
+
+            allRecords.sort((a, b) => Number(b.year) - Number(a.year));
+            return allRecords;
+        }
+
+        async function loadYearResults(year, forceBypass = false) {
+            const meta = YEAR_WORKSHEETS[year] || YEAR_WORKSHEETS["2026"];
+            activeResultYear = meta.year;
+
+            document.querySelectorAll(".res-year-pill").forEach(btn => {
+                const isSelected = btn.getAttribute("data-res-year") === meta.year;
+                btn.className = isSelected
+                    ? "res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600 text-white shadow-sm transition"
+                    : "res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition";
+            });
+
+            document.getElementById("res-year-heading").textContent = `${meta.year} Official Athletics Results — ${meta.meet}`;
+            document.getElementById("res-club-heading").textContent = `Club-Wise Point Table — ${meta.year}`;
+
+            if (yearDataCache[meta.year] && !forceBypass) {
+                renderLoadedYear(meta.year);
+                // Pre-sync remaining years in background so every winner's Career View is instant
+                ensureAllYearsLoadedForCareer().then(() => {
+                    if (activeResultYear === meta.year) updateResViewVisibility();
+                });
+                if (Date.now() - (yearDataCache[meta.year].loadedAt || 0) > 120000) {
+                    syncYearFromSheet(meta, true);
+                }
+                return;
+            }
+
+            await syncYearFromSheet(meta, false);
+            // Also load all other years silently so every winner's multi-year Career View is ready
+            ensureAllYearsLoadedForCareer().then(() => {
+                if (activeResultYear === meta.year) updateResViewVisibility();
+            });
+        }
+
+        function forceSyncCurrentYear() {
+            const meta = YEAR_WORKSHEETS[activeResultYear] || YEAR_WORKSHEETS["2026"];
+            syncYearFromSheet(meta, false);
+        }
+
+        function renderLoadedYear(year) {
+            const data = yearDataCache[year];
+            if (!data) return;
+
+            document.getElementById("res-loading").classList.add("hidden");
+            document.getElementById("res-error").classList.add("hidden");
+
+            const timeStr = new Date(data.loadedAt || Date.now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+            document.getElementById("res-sync-badge").textContent = `Live Synced • ${timeStr}`;
+
+            const rows = data.rows || [];
+            const standings = data.clubStandings || [];
+
+            const uniqueEvents = new Set(rows.map(r => `${r.group}__${r.event}`));
+            const uniqueClubs = new Set(rows.map(r => r.club).filter(c => c && c !== "—"));
+
+            document.getElementById("res-stat-medalists").textContent = rows.length;
+            document.getElementById("res-stat-events").textContent = uniqueEvents.size;
+            document.getElementById("res-stat-clubs").textContent = Math.max(uniqueClubs.size, standings.length);
+
+            if (standings.length > 0) {
+                document.getElementById("res-stat-top-club").textContent = standings[0].club;
+                document.getElementById("res-stat-top-pts").textContent = `${standings[0].total} Points`;
+            } else {
+                document.getElementById("res-stat-top-club").textContent = "—";
+                document.getElementById("res-stat-top-pts").textContent = "—";
+            }
+
+            populateResDropdowns(rows);
+            applyResFilters();
+            renderResClubTable();
+        }
+
+        // =========================================================================
+        // CASCADING FILTERS, SEARCH & VIEW RENDERERS
+        // =========================================================================
+        function populateResDropdowns(rows) {
+            const groupSel = document.getElementById("resGroupSelect");
+            const clubSel = document.getElementById("resClubSelect");
+
+            const groups = Array.from(new Set(rows.map(r => r.group))).filter(Boolean);
+            const clubs = Array.from(new Set(rows.map(r => r.club))).filter(c => c && c !== "—").sort((a, b) => a.localeCompare(b));
+
+            groupSel.innerHTML = `<option value="ALL">All Age Groups (${groups.length})</option>` +
+                groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+
+            clubSel.innerHTML = `<option value="ALL">All Clubs (${clubs.length})</option>` +
+                clubs.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+            populateEventDropdown(rows, "ALL");
+        }
+
+        function populateEventDropdown(rows, selectedGroup) {
+            const eventSel = document.getElementById("resEventSelect");
+            const subset = selectedGroup === "ALL" ? rows : rows.filter(r => r.group === selectedGroup);
+            const events = Array.from(new Set(subset.map(r => r.event))).filter(Boolean);
+            eventSel.innerHTML = `<option value="ALL">All Events (${events.length})</option>` +
+                events.map(ev => `<option value="${escapeHtml(ev)}">${escapeHtml(ev)}</option>`).join("");
+        }
+
+        function onResGroupChange() {
+            const data = yearDataCache[activeResultYear];
+            if (!data) return;
+            const grp = document.getElementById("resGroupSelect").value;
+            populateEventDropdown(data.rows || [], grp);
+            applyResFilters();
+        }
+
+        function toggleResPhotoOnly() {
+            resPhotoOnly = !resPhotoOnly;
+            const btn = document.getElementById("resPhotoOnlyBtn");
+            const lbl = document.getElementById("resPhotoOnlyLabel");
+            if (resPhotoOnly) {
+                btn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-saffron-500 text-white border border-saffron-600 font-bold transition";
+                lbl.textContent = "With Photo Only";
+            } else {
+                btn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-saffron-100 text-slate-700 border border-slate-200 font-bold transition";
+                lbl.textContent = "All Candidates";
+            }
+            applyResFilters();
+        }
+
+        function clearResSearch() {
+            document.getElementById("resSearchInput").value = "";
+            document.getElementById("resClearSearchBtn").classList.add("hidden");
+            applyResFilters();
+        }
+
+        function resetResFilters() {
+            document.getElementById("resSearchInput").value = "";
+            document.getElementById("resClearSearchBtn").classList.add("hidden");
+            document.getElementById("resGroupSelect").value = "ALL";
+            const data = yearDataCache[activeResultYear];
+            if (data) populateEventDropdown(data.rows || [], "ALL");
+            document.getElementById("resEventSelect").value = "ALL";
+            document.getElementById("resClubSelect").value = "ALL";
+            document.getElementById("resRankSelect").value = "ALL";
+            if (resPhotoOnly) toggleResPhotoOnly();
+            else applyResFilters();
+        }
+
+        function applyResFilters() {
+            const data = yearDataCache[activeResultYear];
+            if (!data) return;
+
+            const allRows = data.rows || [];
+            const q = document.getElementById("resSearchInput").value.trim().toLowerCase();
+            const grp = document.getElementById("resGroupSelect").value;
+            const ev = document.getElementById("resEventSelect").value;
+            const club = document.getElementById("resClubSelect").value;
+            const rank = document.getElementById("resRankSelect").value;
+
+            document.getElementById("resClearSearchBtn").classList.toggle("hidden", !q);
+
+            currentFilteredRows = allRows.filter(item => {
+                if (grp !== "ALL" && item.group !== grp) return false;
+                if (ev !== "ALL" && item.event !== ev) return false;
+                if (club !== "ALL" && item.club !== club) return false;
+                if (rank !== "ALL" && item.rank !== rank) return false;
+                if (resPhotoOnly) {
+                    const p = getAthletePhoto(item.regKey, item.rawPhoto);
+                    if (!p.url) return false;
+                }
+                if (q) {
+                    const hay = `${item.name} ${item.bib} ${item.regNo} ${item.club} ${item.event} ${item.group}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById("res-match-label").textContent =
+                `Showing ${currentFilteredRows.length} of ${allRows.length} entries (${activeResultYear})`;
+            document.getElementById("res-table-summary").textContent =
+                `Showing ${currentFilteredRows.length} records (${activeResultYear})`;
+
+            updateResViewVisibility();
+        }
+
+        function switchResView(viewName) {
+            activeResView = viewName;
+            document.querySelectorAll(".res-view-btn").forEach(btn => {
+                const isActive = btn.getAttribute("data-res-view") === viewName;
+                btn.className = isActive
+                    ? "res-view-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-saffron-500 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap transition"
+                    : "res-view-btn px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 hover:text-saffron-700 flex items-center gap-1.5 whitespace-nowrap transition";
+            });
+            updateResViewVisibility();
+        }
+
+        function updateResViewVisibility() {
+            const podiumEl = document.getElementById("res-podium-view");
+            const tableEl = document.getElementById("res-table-view");
+            const clubEl = document.getElementById("res-club-view");
+            const emptyEl = document.getElementById("res-empty");
+
+            podiumEl.classList.add("hidden");
+            tableEl.classList.add("hidden");
+            clubEl.classList.add("hidden");
+            emptyEl.classList.add("hidden");
+
+            if (activeResView === "clubtable") {
+                clubEl.classList.remove("hidden");
+                renderResClubTable();
+                return;
+            }
+
+            if (!currentFilteredRows.length) {
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+
+            if (activeResView === "podium") {
+                podiumEl.classList.remove("hidden");
+                renderResPodiumView();
+            } else {
+                tableEl.classList.remove("hidden");
+                renderResTableView();
+            }
+        }
+
+        function renderAvatarHtml(item, sizeClass = "w-12 h-14") {
+            const photo = getAthletePhoto(item.regKey, item.rawPhoto);
+            const initials = getInitials(item.name);
+            if (photo.url) {
+                return `
+                    <div class="${sizeClass} rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center text-center">
+                        <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(item.name)}" referrerpolicy="no-referrer" data-attempt="0"
+                            class="w-full h-full object-cover"
+                            onerror="handlePhotoFallback(this, '${escapeHtml(photo.fileId)}', '${escapeHtml(initials)}')">
+                    </div>
+                `;
+            }
+            return `
+                <div class="${sizeClass} rounded-xl bg-saffron-50 border border-saffron-200 flex-shrink-0 flex flex-col items-center justify-center text-center p-1">
+                    <span class="font-display font-extrabold text-xs sm:text-sm text-saffron-700">${escapeHtml(initials)}</span>
+                </div>
+            `;
+        }
+
+        function renderResPodiumView() {
+            const container = document.getElementById("res-podium-view");
+            const grouped = new Map();
+
+            currentFilteredRows.forEach((item, idx) => {
+                const key = `${item.group}|||${item.event}`;
+                if (!grouped.has(key)) {
+                    grouped.set(key, { group: item.group, event: item.event, items: [] });
+                }
+                grouped.get(key).items.push({ ...item, _filteredIdx: idx });
+            });
+
+            const rankOrder = { "1ST": 1, "2ND": 2, "3RD": 3 };
+            let html = "";
+
+            grouped.forEach(bucket => {
+                bucket.items.sort((a, b) => (rankOrder[a.rank] || 9) - (rankOrder[b.rank] || 9));
+                html += `
+                    <div class="bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-r from-athleticNavy to-slate-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-saffron-500 text-white text-[11px] font-extrabold uppercase">${escapeHtml(bucket.group)}</span>
+                                <h3 class="font-display text-sm sm:text-base font-extrabold">${escapeHtml(bucket.event)}</h3>
+                            </div>
+                            <span class="text-[11px] text-slate-300 font-semibold">${activeResultYear} Official Podium</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                            ${bucket.items.map(item => {
+                                const isGold = item.rank === "1ST";
+                                const isSilver = item.rank === "2ND";
+                                const badgeCls = isGold
+                                    ? "bg-amber-100 text-amber-900 border-amber-300"
+                                    : (isSilver ? "bg-slate-200 text-slate-800 border-slate-300" : "bg-orange-100 text-orange-900 border-orange-300");
+                                const medalIcon = isGold ? "🥇" : (isSilver ? "🥈" : (item.rank === "3RD" ? "🥉" : "🏅"));
+                                const careerList = getWinnerCareerRecords(item);
+                                const careerBadge = careerList.length > 0
+                                    ? `${careerList.length} Meet${careerList.length > 1 ? "s" : ""}`
+                                    : "Career";
+                                return `
+                                    <div onclick="openAthleteModal(${item._filteredIdx})" role="button" tabindex="0"
+                                        class="p-3.5 hover:bg-saffron-50/60 transition cursor-pointer flex items-center gap-3 group">
+                                        ${renderAvatarHtml(item, "w-14 h-16")}
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center justify-between gap-1.5 mb-1">
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeCls}">
+                                                    ${medalIcon} ${escapeHtml(item.rank)}
+                                                </span>
+                                                <span class="text-[11px] font-extrabold text-saffron-700">${escapeHtml(item.score)}</span>
+                                            </div>
+                                            <p class="font-display font-extrabold text-sm text-slate-900 group-hover:text-saffron-700 transition truncate">${escapeHtml(item.name)}</p>
+                                            <p class="text-[11px] text-slate-600 font-semibold truncate">${escapeHtml(item.club)}</p>
+                                            <div class="flex flex-wrap items-center justify-between gap-1.5 mt-1.5">
+                                                <span class="text-[10px] font-bold text-slate-500">
+                                                    Bib: <strong class="text-slate-800">${escapeHtml(item.bib)}</strong> • Reg: <strong class="text-slate-800">${escapeHtml(item.regNo)}</strong>
+                                                </span>
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-saffron-100 group-hover:bg-saffron-500 text-saffron-900 group-hover:text-white text-[10px] font-extrabold transition">
+                                                    <i class="fa-solid fa-medal text-[9px]"></i>
+                                                    <span>Career View (${careerBadge})</span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderResTableView() {
+            const tbody = document.getElementById("res-table-body");
+            tbody.innerHTML = currentFilteredRows.map((item, idx) => {
+                const isGold = item.rank === "1ST";
+                const isSilver = item.rank === "2ND";
+                const badgeCls = isGold
+                    ? "bg-amber-100 text-amber-900 border-amber-300"
+                    : (isSilver ? "bg-slate-200 text-slate-800 border-slate-300" : "bg-orange-100 text-orange-900 border-orange-300");
+                const careerList = getWinnerCareerRecords(item);
+                const countLabel = careerList.length > 0 ? ` (${careerList.length})` : "";
+                return `
+                    <tr class="hover:bg-saffron-50/40 transition">
+                        <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(item.group)}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(item.event)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeCls}">${escapeHtml(item.rank)}</span>
+                        </td>
+                        <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(item.bib)}</td>
+                        <td class="py-2.5 px-3">${renderAvatarHtml(item, "w-10 h-12")}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-slate-900">
+                            <button type="button" onclick="openAthleteModal(${idx})" class="text-left hover:text-saffron-700 hover:underline font-extrabold">
+                                ${escapeHtml(item.name)}
+                            </button>
+                        </td>
+                        <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(item.regNo)}</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(item.club)}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(item.score)}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-center text-slate-900">${item.points}</td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">
+                            <button type="button" onclick="openAthleteModal(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs shadow-sm transition">
+                                <i class="fa-solid fa-medal text-[10px]"></i>
+                                <span>Career${countLabel}</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function renderResClubTable() {
+            const data = yearDataCache[activeResultYear];
+            const tbody = document.getElementById("res-club-tbody");
+            if (!data || !tbody) return;
+
+            const q = (document.getElementById("resClubSearch").value || "").trim().toLowerCase();
+            const list = (data.clubStandings || []).filter(c => !q || c.club.toLowerCase().includes(q));
+
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="13" class="py-6 text-center text-slate-500 font-semibold">No club point rows found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map((c, idx) => `
+                <tr class="${idx < 3 ? "bg-amber-50/40" : "hover:bg-slate-50"} transition">
+                    <td class="py-2.5 px-3 font-extrabold text-center text-slate-900">${escapeHtml(c.rank || String(idx + 1))}</td>
+                    <td class="py-2.5 px-3 font-extrabold text-slate-900">${escapeHtml(c.club)}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["14B"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["14G"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["16B"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["16G"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["18B"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["18G"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["20B"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["20G"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["MEN"] || 0}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-700">${c["WOMEN"] || 0}</td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-saffron-700 bg-saffron-50/70">${c.total}</td>
+                </tr>
+            `).join("");
+        }
+
+        // =========================================================================
+        // ATHLETE VERIFICATION & COMPLETE 2022–2026 CAREER VIEW MODAL
+        // =========================================================================
+        function buildCareerSectionHtml(item, careerRecords) {
+            let gold = 0, silver = 0, bronze = 0;
+            const yearsSet = new Set();
+            careerRecords.forEach(r => {
+                yearsSet.add(r.year);
+                if (r.rank === "1ST") gold++;
+                else if (r.rank === "2ND") silver++;
+                else if (r.rank === "3RD") bronze++;
+            });
+
+            const activeYearsText = yearsSet.size ? Array.from(yearsSet).sort((a, b) => Number(b) - Number(a)).join(", ") : item.year;
+
+            const rowsHtml = careerRecords.length
+                ? careerRecords.map(r => {
+                    const isCurrentRow = r.year === item.year && r.event === item.event && r.group === item.group;
+                    const medalBadge = r.rank === "1ST"
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">🥇 1ST</span>`
+                        : (r.rank === "2ND"
+                            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-800 border border-slate-300">🥈 2ND</span>`
+                            : (r.rank === "3RD"
+                                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-100 text-orange-900 border border-orange-300">🥉 3RD</span>`
+                                : `<span class="font-bold text-slate-700">${escapeHtml(r.rank)}</span>`));
+                    return `
+                        <tr class="${isCurrentRow ? "bg-saffron-50/80 font-semibold" : "hover:bg-slate-50"}">
+                            <td class="py-2 px-2.5 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.year)}</td>
+                            <td class="py-2 px-2.5 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
+                            <td class="py-2 px-2.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
+                            <td class="py-2 px-2.5 whitespace-nowrap">${medalBadge}</td>
+                            <td class="py-2 px-2.5 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.score)}</td>
+                            <td class="py-2 px-2.5 text-slate-600 font-semibold">${escapeHtml(r.club)}</td>
+                        </tr>
+                    `;
+                }).join("")
+                : `<tr><td colspan="6" class="py-3 px-3 text-center text-xs text-slate-500">Single meet record (${escapeHtml(item.year)}).</td></tr>`;
+
+            return `
+                <div class="space-y-2.5 pt-1">
+                    <div class="flex items-center justify-between">
+                        <h5 class="font-display text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide flex items-center gap-1.5">
+                            <i class="fa-solid fa-trophy text-saffron-500"></i>
+                            <span>Career Profile &amp; Achievements (2022 – 2026)</span>
+                        </h5>
+                        <span class="text-[11px] font-bold text-slate-500">Active: <strong class="text-slate-800">${escapeHtml(activeYearsText)}</strong></span>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+                            <p class="text-[9px] font-extrabold uppercase text-slate-500">Total Events</p>
+                            <p class="font-display text-base font-extrabold text-slate-900">${careerRecords.length}</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">
+                            <p class="text-[9px] font-extrabold uppercase text-amber-800">🥇 Gold (1st)</p>
+                            <p class="font-display text-base font-extrabold text-amber-700">${gold}</p>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-300 rounded-xl p-2">
+                            <p class="text-[9px] font-extrabold uppercase text-slate-600">🥈 Silver (2nd)</p>
+                            <p class="font-display text-base font-extrabold text-slate-700">${silver}</p>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 rounded-xl p-2">
+                            <p class="text-[9px] font-extrabold uppercase text-orange-800">🥉 Bronze (3rd)</p>
+                            <p class="font-display text-base font-extrabold text-orange-700">${bronze}</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-[11px] slip-table">
+                            <thead>
+                                <tr class="bg-athleticNavy text-white uppercase tracking-wider text-[10px]">
+                                    <th class="py-2 px-2.5 font-bold">Year</th>
+                                    <th class="py-2 px-2.5 font-bold">Group</th>
+                                    <th class="py-2 px-2.5 font-bold">Event</th>
+                                    <th class="py-2 px-2.5 font-bold">Pos</th>
+                                    <th class="py-2 px-2.5 font-bold">Performance</th>
+                                    <th class="py-2 px-2.5 font-bold">Club</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function openAthleteModal(filteredIdx) {
+            const item = currentFilteredRows[filteredIdx];
+            if (!item) return;
+
+            document.getElementById("modal-meet-subtitle").textContent = `${item.meet}`;
+            const regParam = item.regKey ? `reg=${encodeURIComponent(item.regNo)}` : `name=${encodeURIComponent(item.name)}`;
+            document.getElementById("modal-reg-link").href = `registraion.html?${regParam}`;
+
+            const body = document.getElementById("athlete-modal-body");
+            const renderModalBody = (careerList) => {
+                body.innerHTML = `
+                    <div class="space-y-3.5 slip-compact-text">
+                        <div class="flex items-center gap-3.5">
+                            ${renderAvatarHtml(item, "w-20 h-24 sm:w-24 sm:h-28")}
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-block bg-athleticNavy text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                                        DSGA REG. NO: ${escapeHtml(item.regNo)}
+                                    </span>
+                                    <span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-md border border-slate-200">
+                                        Bib: ${escapeHtml(item.bib)}
+                                    </span>
+                                </div>
+                                <h4 class="font-display text-base sm:text-xl font-extrabold text-slate-900 leading-tight">${escapeHtml(item.name)}</h4>
+                                <p class="text-xs text-slate-600 font-semibold">Father's Name: <strong class="text-slate-800">${escapeHtml(item.father)}</strong></p>
+                                <p class="text-xs text-slate-600 font-semibold">Date of Birth: <strong class="text-slate-800">${escapeHtml(item.dob)}</strong></p>
+                                <p class="text-xs text-slate-600 font-semibold">Club: <strong class="text-slate-800">${escapeHtml(item.club)}</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-saffron-50/80 border border-saffron-200 rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-slate-500">Group (${escapeHtml(item.year)})</p>
+                                <p class="font-display font-extrabold text-xs text-slate-900 mt-0.5">${escapeHtml(item.group)}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-slate-500">Event</p>
+                                <p class="font-display font-extrabold text-xs text-slate-900 mt-0.5">${escapeHtml(item.event)}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-slate-500">Position</p>
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-emerald-700 mt-0.5">${escapeHtml(item.rank)}</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-extrabold uppercase text-slate-500">Performance</p>
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-saffron-700 mt-0.5">${escapeHtml(item.score)}</p>
+                            </div>
+                        </div>
+
+                        ${buildCareerSectionHtml(item, careerList)}
+                    </div>
+                `;
+            };
+
+            // Render immediately with whatever years are already cached
+            renderModalBody(getWinnerCareerRecords(item));
+
+            const modal = document.getElementById("athlete-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            // Ensure all 2022–2026 worksheets are loaded and refresh modal career table if new rows arrived
+            await ensureAllYearsLoadedForCareer();
+            if (!modal.classList.contains("hidden")) {
+                renderModalBody(getWinnerCareerRecords(item));
+            }
+        }
+
+        function closeAthleteModal() {
+            document.body.classList.remove("printing-slip");
+            const modal = document.getElementById("athlete-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function printSingleCard() {
+            document.body.classList.add("printing-slip");
+            const cleanup = () => {
+                document.body.classList.remove("printing-slip");
+                window.removeEventListener("afterprint", cleanup);
+            };
+            window.addEventListener("afterprint", cleanup);
+            setTimeout(() => {
+                window.print();
+            }, 60);
+        }
+
+        function printResultsTable() {
+            document.body.classList.remove("printing-slip");
+            window.print();
+        }
+
+        // =========================================================================
+        // TAB NAVIGATION & DROPDOWNS
+        // =========================================================================
+        function closeAllDropdowns() {
+            const navMenu = document.getElementById("results-dropdown-menu");
+            const navChev = document.getElementById("results-dropdown-chevron");
+            if (navMenu) navMenu.classList.add("hidden");
+            if (navChev) navChev.classList.remove("rotate-180");
+
+            const quickMenu = document.getElementById("quick-results-menu");
+            const quickChev = document.getElementById("quick-results-chevron");
+            if (quickMenu) quickMenu.classList.add("hidden");
+            if (quickChev) quickChev.classList.remove("rotate-180");
+        }
 
         function switchTab(tabName) {
-            tabPanels.forEach(panel => {
+            closeAllDropdowns();
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenu) mobileMenu.classList.add("hidden");
+
+            document.querySelectorAll(".tab-panel").forEach(panel => {
                 panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
             });
 
-            // Highlight active Home button in desktop/mobile nav
-            document.querySelectorAll('[data-tab-target="home"]').forEach(btn => {
-                if (btn.classList.contains("col-span-2")) {
-                    btn.classList.toggle("text-saffron-600", tabName === "home");
-                    btn.classList.toggle("bg-saffron-50/50", tabName === "home");
-                    btn.classList.toggle("text-slate-600", tabName !== "home");
-                } else if (btn.classList.contains("px-3.5")) {
-                    btn.classList.toggle("bg-saffron-50", tabName === "home");
-                    btn.classList.toggle("text-saffron-600", tabName === "home");
-                    btn.classList.toggle("border-saffron-200", tabName === "home");
-                    btn.classList.toggle("text-slate-700", tabName !== "home");
-                    btn.classList.toggle("border-transparent", tabName !== "home");
-                }
-            });
-
-            // Highlight active Meet 2026-27 button in mobile bottom nav
-            document.querySelectorAll('[data-tab-target="meet-2026-27"]').forEach(btn => {
-                if (btn.classList.contains("col-span-3")) {
-                    btn.classList.toggle("bg-saffron-100", tabName === "meet-2026-27");
+            document.querySelectorAll(".tab-trigger[data-tab-target]").forEach(btn => {
+                const target = btn.getAttribute("data-tab-target");
+                if (target === "home") {
+                    btn.className = tabName === "home"
+                        ? "tab-trigger px-3.5 py-2 rounded-xl font-bold text-sm bg-saffron-50 text-saffron-600 border border-saffron-200 flex items-center gap-1.5 transition"
+                        : "tab-trigger px-3.5 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 flex items-center gap-1.5 transition";
                 }
             });
 
             window.scrollTo({ top: 0, behavior: "smooth" });
-            if (history.replaceState) {
-                history.replaceState(null, "", tabName === "meet-2026-27" ? "#meet-2026-27" : "#home");
-            }
         }
 
-        tabTriggers.forEach(trigger => {
-            trigger.addEventListener("click", () => {
-                const target = trigger.getAttribute("data-tab-target");
-                if (target) switchTab(target);
+        function openYearResult(year) {
+            const yr = YEAR_WORKSHEETS[year] ? year : "2026";
+            switchTab("results");
+            loadYearResults(yr, false);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            hydrateAllFromLocalStorage();
+
+            document.querySelectorAll(".tab-trigger[data-tab-target]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    switchTab(btn.getAttribute("data-tab-target"));
+                });
             });
-        });
 
-        // Open MEET 2026-27 automatically if URL hash is #meet-2026-27
-        if (window.location.hash === "#meet-2026-27") {
-            switchTab("meet-2026-27");
-        }
-
-        // Top Nav Results Dropdown
-        const resultsDropdownWrapper = document.getElementById("results-dropdown-wrapper");
-        const resultsDropdownBtn = document.getElementById("results-dropdown-btn");
-        const resultsDropdownMenu = document.getElementById("results-dropdown-menu");
-        const resultsDropdownChevron = document.getElementById("results-dropdown-chevron");
-        let dropdownCloseTimer = null;
-
-        function toggleResultsDropdown(forceState) {
-            if (!resultsDropdownMenu || !resultsDropdownBtn) return;
-            clearTimeout(dropdownCloseTimer);
-            const shouldOpen = typeof forceState === "boolean"
-                ? forceState
-                : resultsDropdownMenu.classList.contains("hidden");
-            resultsDropdownMenu.classList.toggle("hidden", !shouldOpen);
-            resultsDropdownBtn.setAttribute("aria-expanded", String(shouldOpen));
-            resultsDropdownChevron?.classList.toggle("rotate-180", shouldOpen);
-        }
-
-        resultsDropdownBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            toggleResultsDropdown();
-        });
-
-        resultsDropdownWrapper?.addEventListener("mouseenter", () => {
-            if (window.innerWidth >= 1024) {
-                clearTimeout(dropdownCloseTimer);
-                toggleResultsDropdown(true);
+            const resBtn = document.getElementById("results-dropdown-btn");
+            const resMenu = document.getElementById("results-dropdown-menu");
+            const resChev = document.getElementById("results-dropdown-chevron");
+            if (resBtn && resMenu) {
+                resBtn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    const isHidden = resMenu.classList.contains("hidden");
+                    closeAllDropdowns();
+                    if (isHidden) {
+                        resMenu.classList.remove("hidden");
+                        if (resChev) resChev.classList.add("rotate-180");
+                    }
+                });
             }
-        });
 
-        resultsDropdownWrapper?.addEventListener("mouseleave", () => {
-            if (window.innerWidth >= 1024) {
-                dropdownCloseTimer = setTimeout(() => {
-                    toggleResultsDropdown(false);
-                }, 150);
+            const quickBtn = document.getElementById("quick-results-btn");
+            const quickMenu = document.getElementById("quick-results-menu");
+            const quickChev = document.getElementById("quick-results-chevron");
+            if (quickBtn && quickMenu) {
+                quickBtn.addEventListener("click", e => {
+                    e.stopPropagation();
+                    const isHidden = quickMenu.classList.contains("hidden");
+                    closeAllDropdowns();
+                    if (isHidden) {
+                        quickMenu.classList.remove("hidden");
+                        if (quickChev) quickChev.classList.add("rotate-180");
+                    }
+                });
             }
-        });
 
-        // Quick-Action Bar Results Dropdown
-        const quickResultsWrapper = document.getElementById("quick-results-wrapper");
-        const quickResultsBtn = document.getElementById("quick-results-btn");
-        const quickResultsMenu = document.getElementById("quick-results-menu");
-        const quickResultsChevron = document.getElementById("quick-results-chevron");
-        let quickDropdownTimer = null;
-
-        function toggleQuickResultsDropdown(forceState) {
-            if (!quickResultsMenu || !quickResultsBtn) return;
-            clearTimeout(quickDropdownTimer);
-            const shouldOpen = typeof forceState === "boolean"
-                ? forceState
-                : quickResultsMenu.classList.contains("hidden");
-            quickResultsMenu.classList.toggle("hidden", !shouldOpen);
-            quickResultsBtn.setAttribute("aria-expanded", String(shouldOpen));
-            quickResultsChevron?.classList.toggle("rotate-180", shouldOpen);
-        }
-
-        quickResultsBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            toggleQuickResultsDropdown();
-        });
-
-        quickResultsWrapper?.addEventListener("mouseenter", () => {
-            if (window.innerWidth >= 1024) {
-                clearTimeout(quickDropdownTimer);
-                toggleQuickResultsDropdown(true);
+            const mobBtn = document.getElementById("mobile-menu-btn");
+            const mobMenu = document.getElementById("mobile-menu");
+            if (mobBtn && mobMenu) {
+                mobBtn.addEventListener("click", () => {
+                    mobMenu.classList.toggle("hidden");
+                });
             }
-        });
 
-        quickResultsWrapper?.addEventListener("mouseleave", () => {
-            if (window.innerWidth >= 1024) {
-                quickDropdownTimer = setTimeout(() => {
-                    toggleQuickResultsDropdown(false);
-                }, 150);
+            const mobResToggle = document.getElementById("mobile-results-toggle");
+            const mobResSub = document.getElementById("mobile-results-submenu");
+            const mobResChev = document.getElementById("mobile-results-chevron");
+            if (mobResToggle && mobResSub) {
+                mobResToggle.addEventListener("click", () => {
+                    mobResSub.classList.toggle("hidden");
+                    if (mobResChev) mobResChev.classList.toggle("rotate-180");
+                });
             }
-        });
 
-        // Mobile Bottom Bar Results Popup
-        const bottomResultsBtn = document.getElementById("bottom-results-btn");
-        const bottomResultsSheet = document.getElementById("bottom-results-sheet");
-        const closeBottomResultsSheet = document.getElementById("close-bottom-results-sheet");
+            document.addEventListener("click", () => closeAllDropdowns());
 
-        function toggleBottomResultsSheet(forceState) {
-            if (!bottomResultsSheet || !bottomResultsBtn) return;
-            const shouldOpen = typeof forceState === "boolean"
-                ? forceState
-                : bottomResultsSheet.classList.contains("hidden");
-            bottomResultsSheet.classList.toggle("hidden", !shouldOpen);
-            bottomResultsBtn.setAttribute("aria-expanded", String(shouldOpen));
-        }
-
-        bottomResultsBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            toggleBottomResultsSheet();
-        });
-
-        closeBottomResultsSheet?.addEventListener("click", () => {
-            toggleBottomResultsSheet(false);
-        });
-
-        document.addEventListener("click", (e) => {
-            if (resultsDropdownWrapper && !resultsDropdownWrapper.contains(e.target)) {
-                toggleResultsDropdown(false);
+            const resSearch = document.getElementById("resSearchInput");
+            if (resSearch) {
+                resSearch.addEventListener("input", applyResFilters);
             }
-            if (quickResultsWrapper && !quickResultsWrapper.contains(e.target)) {
-                toggleQuickResultsDropdown(false);
+
+            const params = new URLSearchParams(window.location.search);
+            const yrParam = params.get("year") || params.get("result");
+            const tabParam = params.get("tab");
+            if (yrParam && YEAR_WORKSHEETS[yrParam]) {
+                openYearResult(yrParam);
+            } else if (tabParam === "meet-2026-27" || tabParam === "meet") {
+                switchTab("meet-2026-27");
+            } else if (tabParam === "results") {
+                openYearResult("2026");
+            } else {
+                ensureMasterAndPhotos(false);
             }
-            if (bottomResultsSheet && !bottomResultsSheet.contains(e.target) && !bottomResultsBtn?.contains(e.target)) {
-                toggleBottomResultsSheet(false);
-            }
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                toggleResultsDropdown(false);
-                toggleQuickResultsDropdown(false);
-                toggleBottomResultsSheet(false);
-            }
-        });
-
-        // Mobile Hamburger Menu & Accordion
-        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        const mobileMenuIcon = document.getElementById("mobile-menu-icon");
-        const mobileResultsToggle = document.getElementById("mobile-results-toggle");
-        const mobileResultsSubmenu = document.getElementById("mobile-results-submenu");
-        const mobileResultsChevron = document.getElementById("mobile-results-chevron");
-
-        mobileResultsToggle?.addEventListener("click", () => {
-            const isHidden = mobileResultsSubmenu.classList.contains("hidden");
-            mobileResultsSubmenu.classList.toggle("hidden");
-            mobileResultsToggle.setAttribute("aria-expanded", String(isHidden));
-            mobileResultsChevron?.classList.toggle("rotate-180", isHidden);
-        });
-
-        mobileMenuBtn?.addEventListener("click", () => {
-            const isHidden = mobileMenu.classList.contains("hidden");
-            mobileMenu.classList.toggle("hidden");
-            mobileMenuIcon.classList.toggle("fa-bars", !isHidden);
-            mobileMenuIcon.classList.toggle("fa-xmark", isHidden);
-        });
-
-        document.querySelectorAll(".mobile-nav-link").forEach(link => {
-            link.addEventListener("click", () => {
-                mobileMenu.classList.add("hidden");
-                mobileMenuIcon.classList.add("fa-bars");
-                mobileMenuIcon.classList.remove("fa-xmark");
-            });
         });
     </script>
 </body>
