@@ -130,6 +130,7 @@
             body:not(.printing-slip) #athlete-modal,
             body:not(.printing-slip) #tab-home,
             body:not(.printing-slip) #tab-meet-2026-27,
+            body:not(.printing-slip) #tab-registration,
             body:not(.printing-slip) #res-podium-view,
             body:not(.printing-slip) #res-club-view,
             body:not(.printing-slip) #res-empty,
@@ -310,12 +311,11 @@
                             </div>
                         </div>
 
-                        <!-- PROMINENT Find Registration No. Tab -->
-                        <a href="registraion.html" class="px-5 py-2.5 rounded-xl font-display font-extrabold text-base text-white bg-gradient-to-r from-athleticNavy to-slate-800 hover:from-slate-800 hover:to-slate-900 shadow-md hover:shadow-lg ring-2 ring-saffron-300 transition-all duration-150 flex items-center gap-2">
+                        <!-- PROMINENT Find Registration No. Tab (Built directly inside index.html) -->
+                        <button type="button" data-tab-target="registration" class="tab-trigger px-5 py-2.5 rounded-xl font-display font-extrabold text-base text-white bg-gradient-to-r from-athleticNavy to-slate-800 hover:from-slate-800 hover:to-slate-900 shadow-md hover:shadow-lg ring-2 ring-saffron-300 transition-all duration-150 flex items-center gap-2">
                             <i class="fa-solid fa-id-card text-saffron-400 text-base"></i>
                             <span>Find Registration No.</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-300"></i>
-                        </a>
+                        </button>
                     </div>
 
                     <button type="button" data-tab-target="meet-2026-27" class="tab-trigger text-xs font-semibold text-saffron-800 bg-saffron-50 hover:bg-saffron-100 border border-saffron-200 px-3 py-1.5 rounded-lg transition">
@@ -351,10 +351,10 @@
                     </div>
 
                     <!-- PROMINENT Mobile Find Registration No. -->
-                    <a href="registraion.html" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 rounded-2xl font-display font-extrabold text-base text-white bg-gradient-to-r from-athleticNavy to-slate-800 shadow-sm ring-2 ring-saffron-300">
+                    <button type="button" data-tab-target="registration" class="tab-trigger mobile-nav-link w-full flex items-center justify-between px-4 py-3.5 rounded-2xl font-display font-extrabold text-base text-white bg-gradient-to-r from-athleticNavy to-slate-800 shadow-sm ring-2 ring-saffron-300">
                         <span><i class="fa-solid fa-id-card text-saffron-400 w-6"></i> Find Registration No.</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-sm text-saffron-300"></i>
-                    </a>
+                        <i class="fa-solid fa-arrow-right text-sm text-saffron-300"></i>
+                    </button>
                 </div>
             </div>
         </nav>
@@ -422,11 +422,10 @@
                         </div>
                     </div>
 
-                    <a href="registraion.html" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-athleticNavy to-slate-800 hover:from-slate-800 hover:to-slate-900 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-saffron-300 transition-all">
+                    <button type="button" data-tab-target="registration" class="tab-trigger inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-athleticNavy to-slate-800 hover:from-slate-800 hover:to-slate-900 active:scale-[0.99] text-white font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl ring-2 ring-saffron-300 transition-all">
                         <i class="fa-solid fa-id-card text-saffron-400 text-base"></i>
                         <span>Find Registration No.</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-saffron-300"></i>
-                    </a>
+                    </button>
                 </div>
             </section>
 
@@ -480,14 +479,14 @@
                         </span>
                         <h3 class="font-display text-lg font-extrabold text-slate-900">Find DSGA Registration Number</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Athletes who participated up to 2026 can look up their DSGA Registration Number to submit their entry with only one photograph.
+                            Athletes who participated up to 2026 can look up their DSGA Registration Number and view their full 2022–2026 career profile directly in this tab.
                         </p>
                     </div>
                     <div>
-                        <a href="registraion.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs transition">
+                        <button type="button" data-tab-target="registration" class="tab-trigger inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs transition">
                             <span>Search Registration No.</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -961,16 +960,98 @@
             </div>
         </div>
 
+        <!-- ========================================================= -->
+        <!-- TAB 4: INTEGRATED FIND REGISTRATION NO. & CAREER VIEW     -->
+        <!-- ========================================================= -->
+        <div id="tab-registration" class="tab-panel hidden space-y-4 sm:space-y-5">
+            <!-- Header & Search Box -->
+            <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-saffron-200 shadow-md space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-saffron-600 font-extrabold text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-id-card"></i> Official Athlete Roster &amp; Career Archive (2022–2026)
+                        </span>
+                        <h2 class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+                            Find DSGA Registration Number &amp; Career Profile
+                        </h2>
+                    </div>
+
+                    <button type="button" onclick="forceSyncRegistrationRoster()" title="Sync Roster & Results from Google Sheet" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-saffron-50 hover:bg-saffron-100 text-saffron-800 border border-saffron-200 font-bold text-xs inline-flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-rotate" id="reg-sync-icon"></i>
+                        <span>Sync Roster</span>
+                    </button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <label for="regSearchInput" class="block font-display text-xs sm:text-sm font-extrabold text-slate-800">
+                        Search by Player Name, DSGA Registration Number, Father's Name, or Club:
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="relative flex-1">
+                            <input
+                                type="text"
+                                id="regSearchInput"
+                                placeholder="Type Player Name or Reg. No. (e.g., AMRITA, 26200, 23196)..."
+                                autocomplete="off"
+                                class="w-full pl-10 pr-9 py-2.5 text-sm font-semibold border-2 border-saffron-200 bg-saffron-50/30 focus:bg-white rounded-xl focus:border-saffron-500 focus:outline-none transition"
+                            />
+                            <i class="fa-solid fa-magnifying-glass text-saffron-500 absolute left-3.5 top-3 text-sm"></i>
+                            <button type="button" id="regClearBtn" onclick="clearRegSearch()" class="hidden absolute right-3 top-2.5 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <button type="button" onclick="runRegSearch()" class="bg-athleticNavy hover:bg-slate-800 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass text-saffron-400"></i>
+                            <span>Search</span>
+                        </button>
+                        <button type="button" onclick="clearRegSearch()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2.5 rounded-xl transition">
+                            Clear
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold pt-1">
+                        <div id="reg-status-bar" class="text-slate-600 flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                            <span>Loading DSGA Registered Athletes &amp; 2022–2026 Career Archive...</span>
+                        </div>
+                        <span id="reg-match-count" class="text-saffron-700 font-extrabold"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empty / Initial Instruction Box -->
+            <div id="reg-empty-prompt" class="bg-white rounded-2xl p-8 border border-dashed border-saffron-300 text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-saffron-50 text-saffron-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <p class="font-display text-base font-extrabold text-slate-900">Search Any Registered Athlete (2022 – 2026)</p>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+                    Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and open their complete <strong>2022–2026 Career View &amp; Printable Slip</strong>.
+                </p>
+            </div>
+
+            <!-- Matching Athletes Grid -->
+            <section id="reg-cards-section" class="hidden space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-display text-sm sm:text-base font-extrabold text-slate-900">
+                        <i class="fa-solid fa-users text-saffron-500 mr-1.5"></i>Matching Registered Athletes (<span id="reg-cards-count">0</span>)
+                    </h3>
+                    <span class="text-xs text-slate-500 font-semibold">Click any athlete to open Career View &amp; Print Slip</span>
+                </div>
+                <div id="reg-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+        </div>
+
     </main>
 
-    <!-- ATHLETE OFFICIAL RECORD CARD & CAREER HISTORY MODAL (SINGLE-PAGE PRINTABLE) -->
+    <!-- ATHLETE OFFICIAL RECORD CARD & CAREER HISTORY MODAL (USED BY BOTH RESULTS & REGISTRATION TAB) -->
     <div id="athlete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true">
         <div id="athlete-modal-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-saffron-300">
             <div id="athlete-modal-header" class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-amber-500 p-4 text-white flex items-center justify-between gap-3 sticky top-0 z-10">
                 <div class="flex items-center gap-2.5">
                     <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
                     <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Result &amp; Career Verification Slip (2022–2026)</p>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Registration &amp; Career Verification Slip (2022–2026)</p>
                         <h3 id="modal-meet-subtitle" class="font-display text-sm sm:text-base font-extrabold leading-tight">DSGA, Alipurduar</h3>
                     </div>
                 </div>
@@ -982,10 +1063,10 @@
             <div id="athlete-modal-body" class="p-4 sm:p-5 space-y-3.5"></div>
 
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
-                <a id="modal-reg-link" href="registraion.html" class="text-xs font-bold text-saffron-700 hover:underline inline-flex items-center gap-1.5">
+                <button type="button" id="modal-open-reg-tab-btn" onclick="openRegistrationTabFromModal()" class="text-xs font-bold text-saffron-700 hover:underline inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-id-card"></i>
-                    <span>Open Registration Page</span>
-                </a>
+                    <span>Search in Find Registration No. Tab</span>
+                </button>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="printSingleCard()" class="px-4 py-2 rounded-xl bg-athleticNavy hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-sm">
                         <i class="fa-solid fa-print"></i>
@@ -1019,7 +1100,7 @@
                 <button type="button" onclick="openYearResult('2024')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2024</button>
                 <button type="button" onclick="openYearResult('2023')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2023</button>
                 <button type="button" onclick="openYearResult('2022')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2022</button>
-                <a href="registraion.html" class="px-3 py-1.5 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white transition">Find Reg. No.</a>
+                <button type="button" onclick="switchTab('registration')" class="px-3 py-1.5 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white transition">Find Reg. No.</button>
             </div>
         </div>
     </footer>
@@ -1035,10 +1116,10 @@
                 <i class="fa-solid fa-trophy text-amber-300"></i>
                 <span>Results</span>
             </button>
-            <a href="registraion.html" class="py-2 px-2 rounded-xl bg-athleticNavy text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+            <button type="button" data-tab-target="registration" class="tab-trigger py-2 px-2 rounded-xl bg-athleticNavy text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
                 <i class="fa-solid fa-id-card text-saffron-400"></i>
                 <span>Reg. No.</span>
-            </a>
+            </button>
         </div>
     </div>
 
@@ -1061,7 +1142,7 @@
         };
 
         const ALL_YEARS = ["2026", "2025", "2024", "2023", "2022"];
-        const CACHE_PREFIX = "dsga_unified_portal_v2_";
+        const CACHE_PREFIX = "dsga_unified_portal_v3_";
 
         // Global caches
         let masterAthletesByReg = {};
@@ -1078,6 +1159,11 @@
         let resPhotoOnly = false;
         let currentFilteredRows = [];
 
+        // Registration Directory State
+        let unifiedRegDirectory = [];
+        let currentRegMatches = [];
+        let modalSearchTermForRegTab = "";
+
         // =========================================================================
         // HELPER UTILITIES
         // =========================================================================
@@ -1089,6 +1175,10 @@
 
         function normalizeName(val) {
             return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function makeNameOnlyKey(name) {
+            return `NAME_${normalizeName(name).replace(/[^a-z0-9]/g, "")}`;
         }
 
         function escapeHtml(str) {
@@ -1308,6 +1398,7 @@
                 }
 
                 metaLoaded = true;
+                rebuildUnifiedRegDirectory();
                 try {
                     localStorage.setItem(CACHE_PREFIX + "meta", JSON.stringify({
                         photoIndexMap,
@@ -1346,6 +1437,7 @@
                         }
                     }
                 });
+                rebuildUnifiedRegDirectory();
             } catch (_) {}
         }
 
@@ -1613,6 +1705,8 @@
                         loadedAt: Date.now()
                     };
 
+                    rebuildUnifiedRegDirectory();
+
                     try {
                         localStorage.setItem(CACHE_PREFIX + meta.year, JSON.stringify(yearDataCache[meta.year]));
                     } catch (_) {}
@@ -1630,6 +1724,7 @@
         }
 
         async function ensureAllYearsLoadedForCareer() {
+            await ensureMasterAndPhotos(false);
             const tasks = ALL_YEARS.map(yr => {
                 if (yearDataCache[yr] && Array.isArray(yearDataCache[yr].rows) && yearDataCache[yr].rows.length) {
                     return Promise.resolve();
@@ -1637,6 +1732,7 @@
                 return syncYearFromSheet(YEAR_WORKSHEETS[yr], true);
             });
             await Promise.all(tasks);
+            rebuildUnifiedRegDirectory();
         }
 
         function getWinnerCareerRecords(item) {
@@ -1677,7 +1773,6 @@
 
             if (yearDataCache[meta.year] && !forceBypass) {
                 renderLoadedYear(meta.year);
-                // Pre-sync remaining years in background so every winner's Career View is instant
                 ensureAllYearsLoadedForCareer().then(() => {
                     if (activeResultYear === meta.year) updateResViewVisibility();
                 });
@@ -1688,7 +1783,6 @@
             }
 
             await syncYearFromSheet(meta, false);
-            // Also load all other years silently so every winner's multi-year Career View is ready
             ensureAllYearsLoadedForCareer().then(() => {
                 if (activeResultYear === meta.year) updateResViewVisibility();
             });
@@ -2042,6 +2136,271 @@
         }
 
         // =========================================================================
+        // INTEGRATED REGISTRATION ROSTER DIRECTORY (IN-PAGE TAB #tab-registration)
+        // =========================================================================
+        function rebuildUnifiedRegDirectory() {
+            const map = new Map();
+
+            Object.keys(masterAthletesByReg).forEach(key => {
+                const a = masterAthletesByReg[key];
+                map.set(key, {
+                    regKey: key,
+                    regNo: a.regNo || key,
+                    hasRealReg: true,
+                    name: a.name || "Athlete",
+                    father: a.father || "N/A",
+                    dob: a.dob || "N/A",
+                    club: a.club || "N/A",
+                    group: a.group || "N/A",
+                    rawPhoto: masterPhotoMap[key] || "",
+                    years: new Set()
+                });
+            });
+
+            ALL_YEARS.forEach(yr => {
+                const cache = yearDataCache[yr];
+                if (!cache || !Array.isArray(cache.rows)) return;
+                cache.rows.forEach(r => {
+                    const key = r.regKey || makeNameOnlyKey(r.name);
+                    const existing = map.get(key);
+                    if (existing) {
+                        if ((!existing.name || existing.name === "Athlete") && r.name) existing.name = r.name;
+                        if ((!existing.father || existing.father === "N/A") && r.father && r.father !== "N/A") existing.father = r.father;
+                        if ((!existing.dob || existing.dob === "N/A") && r.dob && r.dob !== "N/A") existing.dob = r.dob;
+                        if (r.club && r.club !== "—") existing.club = r.club;
+                        if (!existing.rawPhoto && r.rawPhoto) existing.rawPhoto = r.rawPhoto;
+                        existing.years.add(r.year);
+                    } else {
+                        const isSynthetic = key.startsWith("NAME_");
+                        map.set(key, {
+                            regKey: key,
+                            regNo: isSynthetic ? "N/A" : (r.regNo || key),
+                            hasRealReg: !isSynthetic,
+                            name: r.name || "Athlete",
+                            father: r.father || "N/A",
+                            dob: r.dob || "N/A",
+                            club: r.club || "N/A",
+                            group: r.group || "N/A",
+                            rawPhoto: r.rawPhoto || "",
+                            years: new Set([r.year])
+                        });
+                    }
+                });
+            });
+
+            unifiedRegDirectory = Array.from(map.values()).map(item => ({
+                ...item,
+                nameLower: normalizeName(item.name),
+                fatherLower: normalizeName(item.father),
+                clubLower: normalizeName(item.club),
+                yearsList: Array.from(item.years).sort((a, b) => Number(b) - Number(a))
+            }));
+
+            updateRegStatusBar();
+            const regTab = document.getElementById("tab-registration");
+            if (regTab && !regTab.classList.contains("hidden")) {
+                const q = (document.getElementById("regSearchInput").value || "").trim();
+                if (q) runRegSearch(false);
+            }
+        }
+
+        function updateRegStatusBar(syncing = false) {
+            const bar = document.getElementById("reg-status-bar");
+            if (!bar) return;
+            if (syncing) {
+                bar.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing DSGA Registration Roster &amp; 2022–2026 Career Archive...</span>`;
+                return;
+            }
+            const loadedYears = ALL_YEARS.filter(y => yearDataCache[y] && yearDataCache[y].rows && yearDataCache[y].rows.length);
+            bar.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Roster Ready • <strong>${unifiedRegDirectory.length}</strong> Registered Athletes (${loadedYears.length}/5 Years Synced)</span>`;
+        }
+
+        async function initRegistrationTab(forceRefresh = false) {
+            updateRegStatusBar(true);
+            const icon = document.getElementById("reg-sync-icon");
+            if (icon) icon.classList.add("fa-spin");
+
+            try {
+                await ensureMasterAndPhotos(forceRefresh);
+                if (forceRefresh) {
+                    await Promise.all(ALL_YEARS.map(yr => syncYearFromSheet(YEAR_WORKSHEETS[yr], true)));
+                } else {
+                    ensureAllYearsLoadedForCareer().then(() => updateRegStatusBar(false));
+                }
+            } finally {
+                if (icon) icon.classList.remove("fa-spin");
+                updateRegStatusBar(false);
+            }
+
+            const q = (document.getElementById("regSearchInput").value || "").trim();
+            if (q) runRegSearch(false);
+        }
+
+        function forceSyncRegistrationRoster() {
+            initRegistrationTab(true);
+        }
+
+        function findMatchingRegisteredAthletes(rawQuery) {
+            const trimmed = String(rawQuery || "").trim();
+            if (!trimmed) return [];
+
+            const regKey = normalizeReg(trimmed);
+            const queryLower = normalizeName(trimmed);
+            const tokens = queryLower.split(" ").filter(Boolean);
+
+            // 1. Exact Reg No match takes top priority
+            if (regKey) {
+                const exactReg = unifiedRegDirectory.find(a => a.hasRealReg && a.regKey === regKey);
+                if (exactReg) return [exactReg];
+            }
+
+            const results = [];
+            for (const athlete of unifiedRegDirectory) {
+                const hay = `${athlete.nameLower} ${athlete.fatherLower} ${athlete.clubLower}`;
+                const allTokensMatch = tokens.length > 0 && tokens.every(t => hay.includes(t));
+                const regPartialMatch = athlete.hasRealReg && regKey.length >= 2 && athlete.regKey.includes(regKey);
+
+                if (allTokensMatch || regPartialMatch) {
+                    let score = 0;
+                    if (athlete.nameLower === queryLower) score += 100;
+                    else if (athlete.nameLower.startsWith(queryLower)) score += 65;
+                    else if (tokens.every(t => athlete.nameLower.includes(t))) score += 40;
+                    else if (allTokensMatch) score += 20;
+                    if (regPartialMatch) score += 25;
+                    results.push({ athlete, score });
+                }
+            }
+
+            results.sort((a, b) => b.score - a.score || a.athlete.name.localeCompare(b.athlete.name));
+            return results.map(r => r.athlete);
+        }
+
+        function runRegSearch(autoOpenSingle = false) {
+            const inputEl = document.getElementById("regSearchInput");
+            const raw = (inputEl ? inputEl.value : "").trim();
+            const clearBtn = document.getElementById("regClearBtn");
+            const emptyEl = document.getElementById("reg-empty-prompt");
+            const cardsSection = document.getElementById("reg-cards-section");
+            const gridEl = document.getElementById("reg-cards-grid");
+            const countEl = document.getElementById("reg-match-count");
+            const cardsCountEl = document.getElementById("reg-cards-count");
+
+            if (clearBtn) clearBtn.classList.toggle("hidden", !raw);
+
+            if (!raw) {
+                currentRegMatches = [];
+                cardsSection.classList.add("hidden");
+                emptyEl.innerHTML = `
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-saffron-50 text-saffron-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <p class="font-display text-base font-extrabold text-slate-900">Search Any Registered Athlete (2022 – 2026)</p>
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+                        Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and open their complete <strong>2022–2026 Career View &amp; Printable Slip</strong>.
+                    </p>
+                `;
+                emptyEl.classList.remove("hidden");
+                countEl.textContent = "";
+                return;
+            }
+
+            const matches = findMatchingRegisteredAthletes(raw);
+            currentRegMatches = matches;
+
+            if (!matches.length) {
+                cardsSection.classList.add("hidden");
+                emptyEl.innerHTML = `
+                    <p class="font-display text-base font-extrabold text-slate-900">No Registered Athlete Found Matching "${escapeHtml(raw)}"</p>
+                    <p class="text-xs text-slate-500">Try searching by first name, surname, club name, or DSGA Registration Number.</p>
+                `;
+                emptyEl.classList.remove("hidden");
+                countEl.textContent = "0 matches";
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+            cardsSection.classList.remove("hidden");
+            countEl.textContent = `Showing ${matches.length} matching athlete${matches.length > 1 ? "s" : ""}`;
+            cardsCountEl.textContent = matches.length;
+
+            gridEl.innerHTML = matches.map((player, idx) => {
+                const careerList = getWinnerCareerRecords(player);
+                const yearsBadge = player.yearsList.length
+                    ? escapeHtml(player.yearsList.join(", "))
+                    : "Registered";
+                const careerCountText = careerList.length > 0
+                    ? `Career View (${careerList.length} Event${careerList.length > 1 ? "s" : ""})`
+                    : "Career View";
+
+                return `
+                    <div onclick="openRegAthleteCareer(${idx})" role="button" tabindex="0"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRegAthleteCareer(${idx});}"
+                        class="cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-saffron-400 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3 group">
+                        <div class="flex gap-3.5 items-start">
+                            ${renderAvatarHtml(player, "w-20 h-28")}
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1.5 mb-1">
+                                    <span class="bg-athleticNavy text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md">REG: ${escapeHtml(player.regNo)}</span>
+                                    <span class="text-[10px] font-bold text-saffron-700 bg-saffron-50 border border-saffron-200 px-2 py-0.5 rounded-md truncate max-w-[110px]">${yearsBadge}</span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-base text-slate-900 group-hover:text-saffron-700 transition truncate">${escapeHtml(player.name)}</h4>
+                                <p class="text-xs text-slate-600 mt-1 truncate"><span class="text-slate-400 font-semibold">Father:</span> ${escapeHtml(player.father)}</p>
+                                <p class="text-xs text-slate-600 truncate"><span class="text-slate-400 font-semibold">DOB:</span> ${escapeHtml(player.dob)}</p>
+                                <p class="text-xs text-slate-600 truncate"><span class="text-slate-400 font-semibold">Club:</span> ${escapeHtml(player.club)}</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-saffron-600 to-saffron-500 group-hover:from-saffron-700 group-hover:to-saffron-600 text-white shadow-sm group-hover:shadow transition flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold tracking-wide">
+                            <i class="fa-solid fa-medal text-amber-200"></i>
+                            <span>${careerCountText}</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            if (autoOpenSingle && matches.length === 1) {
+                openRegAthleteCareer(0);
+            }
+        }
+
+        function clearRegSearch() {
+            const inputEl = document.getElementById("regSearchInput");
+            if (inputEl) {
+                inputEl.value = "";
+                inputEl.focus();
+            }
+            runRegSearch(false);
+        }
+
+        function openRegAthleteCareer(matchIdx) {
+            const player = currentRegMatches[matchIdx];
+            if (!player) return;
+
+            const careerList = getWinnerCareerRecords(player);
+            const latestMeetRow = careerList[0] || null;
+
+            const unifiedAthlete = {
+                year: latestMeetRow ? latestMeetRow.year : "2022–2026",
+                meet: latestMeetRow ? latestMeetRow.meet : "Alipurduar District Sports & Games Association",
+                group: latestMeetRow ? latestMeetRow.group : (player.group || "Registered"),
+                event: latestMeetRow ? latestMeetRow.event : "Registered Athlete",
+                rank: latestMeetRow ? latestMeetRow.rank : "Registered",
+                bib: latestMeetRow ? latestMeetRow.bib : "—",
+                score: latestMeetRow ? latestMeetRow.score : "—",
+                name: player.name,
+                dob: player.dob,
+                father: player.father,
+                regNo: player.regNo,
+                regKey: player.hasRealReg ? player.regKey : "",
+                rawPhoto: player.rawPhoto,
+                club: player.club
+            };
+
+            openAthleteModalWithRecord(unifiedAthlete);
+        }
+
+        // =========================================================================
         // ATHLETE VERIFICATION & COMPLETE 2022–2026 CAREER VIEW MODAL
         // =========================================================================
         function buildCareerSectionHtml(item, careerRecords) {
@@ -2077,7 +2436,7 @@
                         </tr>
                     `;
                 }).join("")
-                : `<tr><td colspan="6" class="py-3 px-3 text-center text-xs text-slate-500">Single meet record (${escapeHtml(item.year)}).</td></tr>`;
+                : `<tr><td colspan="6" class="py-3 px-3 text-center text-xs text-slate-500">Registered in DSGA Master Roster (no podium rows recorded in 2022–2026).</td></tr>`;
 
             return `
                 <div class="space-y-2.5 pt-1">
@@ -2129,16 +2488,21 @@
             `;
         }
 
-        async function openAthleteModal(filteredIdx) {
+        function openAthleteModal(filteredIdx) {
             const item = currentFilteredRows[filteredIdx];
+            if (!item) return;
+            openAthleteModalWithRecord(item);
+        }
+
+        async function openAthleteModalWithRecord(item) {
             if (!item) return;
 
             document.getElementById("modal-meet-subtitle").textContent = `${item.meet}`;
-            const regParam = item.regKey ? `reg=${encodeURIComponent(item.regNo)}` : `name=${encodeURIComponent(item.name)}`;
-            document.getElementById("modal-reg-link").href = `registraion.html?${regParam}`;
+            modalSearchTermForRegTab = (item.regKey && item.regNo && item.regNo !== "N/A") ? item.regNo : item.name;
 
             const body = document.getElementById("athlete-modal-body");
             const renderModalBody = (careerList) => {
+                const highlight = careerList[0] || item;
                 body.innerHTML = `
                     <div class="space-y-3.5 slip-compact-text">
                         <div class="flex items-center gap-3.5">
@@ -2148,9 +2512,7 @@
                                     <span class="inline-block bg-athleticNavy text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
                                         DSGA REG. NO: ${escapeHtml(item.regNo)}
                                     </span>
-                                    <span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-md border border-slate-200">
-                                        Bib: ${escapeHtml(item.bib)}
-                                    </span>
+                                    ${item.bib && item.bib !== "—" ? `<span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-md border border-slate-200">Bib: ${escapeHtml(item.bib)}</span>` : ""}
                                 </div>
                                 <h4 class="font-display text-base sm:text-xl font-extrabold text-slate-900 leading-tight">${escapeHtml(item.name)}</h4>
                                 <p class="text-xs text-slate-600 font-semibold">Father's Name: <strong class="text-slate-800">${escapeHtml(item.father)}</strong></p>
@@ -2161,39 +2523,47 @@
 
                         <div class="bg-saffron-50/80 border border-saffron-200 rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                             <div>
-                                <p class="text-[10px] font-extrabold uppercase text-slate-500">Group (${escapeHtml(item.year)})</p>
-                                <p class="font-display font-extrabold text-xs text-slate-900 mt-0.5">${escapeHtml(item.group)}</p>
+                                <p class="text-[10px] font-extrabold uppercase text-slate-500">Group (${escapeHtml(highlight.year)})</p>
+                                <p class="font-display font-extrabold text-xs text-slate-900 mt-0.5">${escapeHtml(highlight.group)}</p>
                             </div>
                             <div>
                                 <p class="text-[10px] font-extrabold uppercase text-slate-500">Event</p>
-                                <p class="font-display font-extrabold text-xs text-slate-900 mt-0.5">${escapeHtml(item.event)}</p>
+                                <p class="font-display font-extrabold text-xs text-slate-900 mt-0.5">${escapeHtml(highlight.event)}</p>
                             </div>
                             <div>
                                 <p class="text-[10px] font-extrabold uppercase text-slate-500">Position</p>
-                                <p class="font-display font-extrabold text-xs sm:text-sm text-emerald-700 mt-0.5">${escapeHtml(item.rank)}</p>
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-emerald-700 mt-0.5">${escapeHtml(highlight.rank)}</p>
                             </div>
                             <div>
                                 <p class="text-[10px] font-extrabold uppercase text-slate-500">Performance</p>
-                                <p class="font-display font-extrabold text-xs sm:text-sm text-saffron-700 mt-0.5">${escapeHtml(item.score)}</p>
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-saffron-700 mt-0.5">${escapeHtml(highlight.score)}</p>
                             </div>
                         </div>
 
-                        ${buildCareerSectionHtml(item, careerList)}
+                        ${buildCareerSectionHtml(highlight, careerList)}
                     </div>
                 `;
             };
 
-            // Render immediately with whatever years are already cached
             renderModalBody(getWinnerCareerRecords(item));
 
             const modal = document.getElementById("athlete-modal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
 
-            // Ensure all 2022–2026 worksheets are loaded and refresh modal career table if new rows arrived
             await ensureAllYearsLoadedForCareer();
             if (!modal.classList.contains("hidden")) {
                 renderModalBody(getWinnerCareerRecords(item));
+            }
+        }
+
+        function openRegistrationTabFromModal() {
+            closeAthleteModal();
+            switchTab("registration");
+            if (modalSearchTermForRegTab) {
+                const inputEl = document.getElementById("regSearchInput");
+                if (inputEl) inputEl.value = modalSearchTermForRegTab;
+                runRegSearch(false);
             }
         }
 
@@ -2253,6 +2623,10 @@
                         : "tab-trigger px-3.5 py-2 rounded-xl font-bold text-sm text-slate-700 hover:bg-saffron-50 hover:text-saffron-600 flex items-center gap-1.5 transition";
                 }
             });
+
+            if (tabName === "registration") {
+                initRegistrationTab(false);
+            }
 
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -2327,10 +2701,28 @@
                 resSearch.addEventListener("input", applyResFilters);
             }
 
+            const regSearch = document.getElementById("regSearchInput");
+            if (regSearch) {
+                regSearch.addEventListener("input", () => runRegSearch(false));
+                regSearch.addEventListener("keydown", e => {
+                    if (e.key === "Enter") runRegSearch(true);
+                });
+            }
+
+            // Deep-link support (?year=2026, ?tab=registration, ?reg=26200, ?name=AMRITA, ?tab=meet-2026-27)
             const params = new URLSearchParams(window.location.search);
             const yrParam = params.get("year") || params.get("result");
             const tabParam = params.get("tab");
-            if (yrParam && YEAR_WORKSHEETS[yrParam]) {
+            const regParam = params.get("reg") || params.get("name") || params.get("q");
+
+            if (regParam) {
+                switchTab("registration");
+                const inputEl = document.getElementById("regSearchInput");
+                if (inputEl) inputEl.value = regParam;
+                initRegistrationTab(false).then(() => runRegSearch(true));
+            } else if (tabParam === "registration" || tabParam === "reg") {
+                switchTab("registration");
+            } else if (yrParam && YEAR_WORKSHEETS[yrParam]) {
                 openYearResult(yrParam);
             } else if (tabParam === "meet-2026-27" || tabParam === "meet") {
                 switchTab("meet-2026-27");
