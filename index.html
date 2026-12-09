@@ -2304,10 +2304,12 @@
                 return;
             }
 
-            const matches = findMatchingRegisteredAthletes(raw);
+            const allMatches = findMatchingRegisteredAthletes(raw);
+            const MAX_REG_RESULTS = 20;
+            const matches = allMatches.slice(0, MAX_REG_RESULTS);
             currentRegMatches = matches;
 
-            if (!matches.length) {
+            if (!allMatches.length) {
                 cardsSection.classList.add("hidden");
                 emptyEl.innerHTML = `
                     <p class="font-display text-base font-extrabold text-slate-900">No Registered Athlete Found Matching "${escapeHtml(raw)}"</p>
@@ -2320,8 +2322,12 @@
 
             emptyEl.classList.add("hidden");
             cardsSection.classList.remove("hidden");
-            countEl.textContent = `Showing ${matches.length} matching athlete${matches.length > 1 ? "s" : ""}`;
-            cardsCountEl.textContent = matches.length;
+            countEl.textContent = allMatches.length > MAX_REG_RESULTS
+                ? `Showing top ${MAX_REG_RESULTS} of ${allMatches.length} matching athletes (refine search to narrow down)`
+                : `Showing ${allMatches.length} matching athlete${allMatches.length > 1 ? "s" : ""}`;
+            cardsCountEl.textContent = allMatches.length > MAX_REG_RESULTS
+                ? `${MAX_REG_RESULTS} of ${allMatches.length}`
+                : matches.length;
 
             gridEl.innerHTML = matches.map((player, idx) => {
                 const careerList = getWinnerCareerRecords(player);
