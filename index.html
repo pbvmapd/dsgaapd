@@ -1849,7 +1849,7 @@
                 });
             });
 
-            allRecords.sort((a, b) => compareResultsByAgeGroup(a, b) || (Number(b.year) - Number(a.year)));
+            allRecords.sort((a, b) => (Number(b.year || 0) - Number(a.year || 0)) || compareResultsByAgeGroup(a, b));
             return allRecords;
         }
 
