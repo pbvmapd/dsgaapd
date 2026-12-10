@@ -276,7 +276,7 @@
                             <span class="text-[10px] uppercase bg-white/20 px-1.5 py-0.5 rounded font-bold">Circular &amp; Forms</span>
                         </button>
 
-                        <!-- PROMINENT Results Dropdown (2022–2026 — Single-Page Unified Results) -->
+                        <!-- PROMINENT Results Dropdown (2022–2027 — Single-Page Unified Results) -->
                         <div class="relative" id="results-dropdown-wrapper">
                             <button type="button" id="results-dropdown-btn" aria-expanded="false" aria-haspopup="true"
                                 class="px-5 py-2.5 rounded-xl font-display font-extrabold text-base text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 shadow-md hover:shadow-lg ring-2 ring-emerald-200 transition-all duration-150 flex items-center gap-2">
@@ -287,6 +287,10 @@
 
                             <div id="results-dropdown-menu" class="hidden absolute left-0 top-full pt-2 w-60 z-50">
                                 <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 py-2 overflow-hidden">
+                                    <button type="button" onclick="openYearResult('2027')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                        <span class="inline-flex items-center gap-1.5">2027 Results <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-white rounded-md animate-pulse">NEW</span></span>
+                                        <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                    </button>
                                     <button type="button" onclick="openYearResult('2026')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                         <span>2026 Results</span>
                                         <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
@@ -334,14 +338,15 @@
                         <span class="text-[10px] uppercase bg-white/20 px-2 py-0.5 rounded font-bold">Circular &amp; Entry Forms</span>
                     </button>
 
-                    <!-- PROMINENT Mobile Results Accordion (2022–2026) -->
+                    <!-- PROMINENT Mobile Results Accordion (2022–2027) -->
                     <div class="rounded-2xl border-2 border-emerald-300 overflow-hidden shadow-sm">
                         <button type="button" id="mobile-results-toggle" aria-expanded="false"
                             class="w-full flex items-center justify-between px-4 py-3.5 font-display font-extrabold text-base text-white bg-gradient-to-r from-emerald-600 to-teal-600">
-                            <span><i class="fa-solid fa-trophy text-amber-300 w-6"></i> Results (2022–2026)</span>
+                            <span><i class="fa-solid fa-trophy text-amber-300 w-6"></i> Results (2022–2027)</span>
                             <i class="fa-solid fa-chevron-down text-sm text-white transition-transform duration-200" id="mobile-results-chevron"></i>
                         </button>
                         <div id="mobile-results-submenu" class="hidden bg-white divide-y divide-slate-100 border-t border-emerald-100 grid grid-cols-1">
+                            <button type="button" onclick="openYearResult('2027')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50 flex items-center justify-between"><span>2027 Results</span><span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-white rounded-md animate-pulse">NEW</span></button>
                             <button type="button" onclick="openYearResult('2026')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2026 Results</button>
                             <button type="button" onclick="openYearResult('2025')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2025 Results</button>
                             <button type="button" onclick="openYearResult('2024')" class="mobile-nav-link w-full text-left px-6 py-3 text-sm font-extrabold text-slate-800 active:bg-emerald-50 hover:bg-emerald-50">2024 Results</button>
@@ -398,6 +403,10 @@
                         </button>
                         <div id="quick-results-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto top-full pt-2 w-full sm:w-56 z-50">
                             <div class="rounded-2xl bg-white shadow-2xl border-2 border-emerald-200 py-2 overflow-hidden">
+                                <button type="button" onclick="openYearResult('2027')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
+                                    <span class="inline-flex items-center gap-1.5">2027 Results <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-white rounded-md animate-pulse">NEW</span></span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
+                                </button>
                                 <button type="button" onclick="openYearResult('2026')" class="w-full flex items-center justify-between px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:bg-emerald-50 hover:text-emerald-700">
                                     <span>2026 Results</span>
                                     <i class="fa-solid fa-arrow-right text-xs text-emerald-600"></i>
@@ -458,13 +467,14 @@
                         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-emerald-700">
                             <i class="fa-solid fa-trophy"></i> Official Meet Archives
                         </span>
-                        <h3 class="font-display text-lg font-extrabold text-slate-900">District Athletics Results (2022–2026)</h3>
+                        <h3 class="font-display text-lg font-extrabold text-slate-900">District Athletics Results (2022–2027)</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Browse year-wise event podiums, athlete photos, club point tables, and multi-year career records for every winner directly inside this portal.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="openYearResult('2026')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-700 transition">2026</button>
+                        <button type="button" onclick="openYearResult('2027')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-700 transition inline-flex items-center gap-1"><span>2027</span><span class="px-1 py-0.2 text-[9px] font-extrabold uppercase bg-red-600 text-white rounded">NEW</span></button>
+                        <button type="button" onclick="openYearResult('2026')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2026</button>
                         <button type="button" onclick="openYearResult('2025')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2025</button>
                         <button type="button" onclick="openYearResult('2024')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2024</button>
                         <button type="button" onclick="openYearResult('2023')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-extrabold text-xs hover:bg-emerald-100 transition">2023</button>
@@ -479,7 +489,7 @@
                         </span>
                         <h3 class="font-display text-lg font-extrabold text-slate-900">Find DSGA Registration Number</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Athletes who participated up to 2026 can look up their DSGA Registration Number and view their full 2022–2026 career profile directly in this tab.
+                            Athletes who participated up to 2026 can look up their DSGA Registration Number and view their full 2022–2027 career profile directly in this tab.
                         </p>
                     </div>
                     <div>
@@ -739,7 +749,7 @@
         </div>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: UNIFIED RESULTS ARCHIVE (2022–2026)                -->
+        <!-- TAB 3: UNIFIED RESULTS ARCHIVE (2022–2027)                -->
         <!-- ========================================================= -->
         <div id="tab-results" class="tab-panel hidden space-y-4 sm:space-y-5">
             <!-- Year Selector & Header Banner -->
@@ -761,7 +771,9 @@
 
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-xs font-extrabold uppercase text-slate-500 mr-1">Year:</span>
-                        <button type="button" data-res-year="2026" onclick="openYearResult('2026')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600 text-white shadow-sm transition">2026</button>
+                        <button type="button" data-res-year="ALL" onclick="openYearResult('ALL')" class="res-year-pill px-3 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">All Years</button>
+                        <button type="button" data-res-year="2027" onclick="openYearResult('2027')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600 text-white shadow-sm transition inline-flex items-center gap-1"><span>2027</span><span class="px-1 py-0.2 text-[9px] font-extrabold uppercase bg-red-600 text-white rounded">NEW</span></button>
+                        <button type="button" data-res-year="2026" onclick="openYearResult('2026')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2026</button>
                         <button type="button" data-res-year="2025" onclick="openYearResult('2025')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2025</button>
                         <button type="button" data-res-year="2024" onclick="openYearResult('2024')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2024</button>
                         <button type="button" data-res-year="2023" onclick="openYearResult('2023')" class="res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">2023</button>
@@ -969,7 +981,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <span class="inline-flex items-center gap-1.5 text-saffron-600 font-extrabold text-xs uppercase tracking-wider">
-                            <i class="fa-solid fa-id-card"></i> Official Athlete Roster &amp; Career Archive (2022–2026)
+                            <i class="fa-solid fa-id-card"></i> Official Athlete Roster &amp; Career Archive (2022–2027)
                         </span>
                         <h2 class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5">
                             Find DSGA Registration Number &amp; Career Profile
@@ -1012,7 +1024,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold pt-1">
                         <div id="reg-status-bar" class="text-slate-600 flex items-center gap-2">
                             <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-                            <span>Loading DSGA Registered Athletes &amp; 2022–2026 Career Archive...</span>
+                            <span>Loading DSGA Registered Athletes &amp; 2022–2027 Career Archive...</span>
                         </div>
                         <span id="reg-match-count" class="text-saffron-700 font-extrabold"></span>
                     </div>
@@ -1024,9 +1036,9 @@
                 <div class="w-12 h-12 mx-auto rounded-2xl bg-saffron-50 text-saffron-600 flex items-center justify-center text-xl">
                     <i class="fa-solid fa-id-card"></i>
                 </div>
-                <p class="font-display text-base font-extrabold text-slate-900">Search Any Registered Athlete (2022 – 2026)</p>
+                <p class="font-display text-base font-extrabold text-slate-900">Search Any Registered Athlete (2022 – 2027)</p>
                 <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-                    Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and open their complete <strong>2022–2026 Career View &amp; Printable Slip</strong>.
+                    Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and open their complete <strong>2022–2027 Career View &amp; Printable Slip</strong>.
                 </p>
             </div>
 
@@ -1051,7 +1063,7 @@
                 <div class="flex items-center gap-2.5">
                     <img src="DSGA logo.jpeg" alt="DSGA Logo" onerror="applyLogoFallback(this)" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
                     <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Registration &amp; Career Verification Slip (2022–2026)</p>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-100">Official Registration &amp; Career Verification Slip (2022–2027)</p>
                         <h3 id="modal-meet-subtitle" class="font-display text-sm sm:text-base font-extrabold leading-tight">DSGA, Alipurduar</h3>
                     </div>
                 </div>
@@ -1095,7 +1107,8 @@
             <div class="flex flex-wrap justify-center sm:justify-end gap-2 font-bold">
                 <button type="button" onclick="switchTab('home')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">Home</button>
                 <button type="button" onclick="switchTab('meet-2026-27')" class="px-3 py-1.5 rounded-lg bg-saffron-500/25 hover:bg-saffron-500/40 text-saffron-300 transition">Meet 2026-27</button>
-                <button type="button" onclick="openYearResult('2026')" class="px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-300 transition">2026</button>
+                <button type="button" onclick="openYearResult('2027')" class="px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-300 transition inline-flex items-center gap-1"><span>2027</span><span class="px-1 text-[9px] font-extrabold uppercase bg-red-600 text-white rounded">NEW</span></button>
+                <button type="button" onclick="openYearResult('2026')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2026</button>
                 <button type="button" onclick="openYearResult('2025')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2025</button>
                 <button type="button" onclick="openYearResult('2024')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2024</button>
                 <button type="button" onclick="openYearResult('2023')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 transition">2023</button>
@@ -1112,7 +1125,7 @@
                 <i class="fa-solid fa-bullhorn"></i>
                 <span>Meet 26-27</span>
             </button>
-            <button type="button" onclick="openYearResult(activeResultYear || '2026')" class="py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+            <button type="button" onclick="openYearResult(activeResultYear || '2027')" class="py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-display font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm">
                 <i class="fa-solid fa-trophy text-amber-300"></i>
                 <span>Results</span>
             </button>
@@ -1134,6 +1147,7 @@
         const PHOTO_INDEX_TAB = "PHOTO_INDEX";
 
         const YEAR_WORKSHEETS = {
+            "2027": { year: "2027", tab: "RESULT 2027", meet: "12th Chairman Cup Inter Club Athletic Meet, 2026-27" },
             "2026": { year: "2026", tab: "RESULT 2026", meet: "11th Chairman Cup Inter Club Athletic Meet, 2026" },
             "2025": { year: "2025", tab: "RESULT 2025", meet: "10th Chairman Cup Inter Club Athletic Meet, 2025" },
             "2024": { year: "2024", tab: "RESULT 2024", meet: "9th Chairman Cup Inter Club Athletic Meet, 2024" },
@@ -1141,8 +1155,72 @@
             "2022": { year: "2022", tab: "RESULT 2022", meet: "7th Chairman Cup Inter Club Athletics Competition, 2022" }
         };
 
-        const ALL_YEARS = ["2026", "2025", "2024", "2023", "2022"];
-        const CACHE_PREFIX = "dsga_unified_portal_v3_";
+        const ALL_YEARS = ["2027", "2026", "2025", "2024", "2023", "2022"];
+        const AUTO_SYNC_INTERVAL_MS = 120000; // Auto-sync every 2 minutes
+        const CACHE_PREFIX = "dsga_unified_portal_v5_";
+        // =========================================================================
+        // AGE GROUP ORDERING (14 -> 16 -> 18 -> 20 -> MEN -> WOMEN)
+        // =========================================================================
+        function getAgeGroupSortRank(groupStr) {
+            const g = String(groupStr || "").trim().toUpperCase().replace(/\s+/g, " ");
+            if (!g || g === "—") return 999;
+
+            const hasBoys = g.includes("BOY") || /\b14B\b|\b16B\b|\b18B\b|\b20B\b/.test(g);
+            const hasGirls = g.includes("GIRL") || /\b14G\b|\b16G\b|\b18G\b|\b20G\b/.test(g);
+
+            if (g.includes("14")) {
+                if (hasBoys && !hasGirls) return 10;
+                if (hasGirls && !hasBoys) return 11;
+                return 12;
+            }
+            if (g.includes("16")) {
+                if (hasBoys && !hasGirls) return 20;
+                if (hasGirls && !hasBoys) return 21;
+                return 22;
+            }
+            if (g.includes("18")) {
+                if (hasBoys && !hasGirls) return 30;
+                if (hasGirls && !hasBoys) return 31;
+                return 32;
+            }
+            if (g.includes("20")) {
+                if (hasBoys && !hasGirls) return 40;
+                if (hasGirls && !hasBoys) return 41;
+                return 42;
+            }
+            if (g === "WOMEN" || (g.includes("WOMEN") && !g.includes("MEN"))) {
+                return 60;
+            }
+            if (g === "MEN" || g.includes("MEN")) {
+                return 50;
+            }
+            return 500;
+        }
+
+        function getRankSortOrder(rankStr) {
+            const r = String(rankStr || "").trim().toUpperCase();
+            if (r === "1ST" || r === "1") return 1;
+            if (r === "2ND" || r === "2") return 2;
+            if (r === "3RD" || r === "3") return 3;
+            return 9;
+        }
+
+        function compareResultsByAgeGroup(a, b) {
+            const grpDiff = getAgeGroupSortRank(a.group) - getAgeGroupSortRank(b.group);
+            if (grpDiff !== 0) return grpDiff;
+
+            const grpNameDiff = String(a.group || "").localeCompare(String(b.group || ""));
+            if (grpNameDiff !== 0) return grpNameDiff;
+
+            const evDiff = String(a.event || "").localeCompare(String(b.event || ""));
+            if (evDiff !== 0) return evDiff;
+
+            const rkDiff = getRankSortOrder(a.rank) - getRankSortOrder(b.rank);
+            if (rkDiff !== 0) return rkDiff;
+
+            return Number(b.year || 0) - Number(a.year || 0);
+        }
+
 
         // Global caches
         let masterAthletesByReg = {};
@@ -1154,7 +1232,7 @@
 
         const yearDataCache = {}; // year -> { rows, clubStandings, loadedAt }
         const yearSyncPromises = {}; // year -> Promise
-        let activeResultYear = "2026";
+        let activeResultYear = "2027";
         let activeResView = "podium";
         let resPhotoOnly = false;
         let currentFilteredRows = [];
@@ -1442,7 +1520,7 @@
         }
 
         // =========================================================================
-        // DYNAMICALLY PARSE ANY RESULT WORKSHEET (2022–2026) FROM SINGLE SHEET
+        // DYNAMICALLY PARSE ANY RESULT WORKSHEET (2022–2027) FROM SINGLE SHEET
         // =========================================================================
         function parseResultWorksheet(table, yearMeta) {
             const rawRows = table.rows || [];
@@ -1753,30 +1831,101 @@
                 });
             });
 
-            allRecords.sort((a, b) => Number(b.year) - Number(a.year));
+            allRecords.sort((a, b) => compareResultsByAgeGroup(a, b) || (Number(b.year) - Number(a.year)));
             return allRecords;
         }
 
+        function buildCombinedAllYearsData() {
+            const combinedRows = [];
+            const clubMap = new Map();
+            let latestTime = 0;
+
+            ALL_YEARS.forEach(yr => {
+                const cache = yearDataCache[yr];
+                if (!cache) return;
+                if ((cache.loadedAt || 0) > latestTime) latestTime = cache.loadedAt;
+                (cache.rows || []).forEach(r => combinedRows.push(r));
+                (cache.clubStandings || []).forEach(c => {
+                    if (!c.club) return;
+                    if (!clubMap.has(c.club)) {
+                        clubMap.set(c.club, {
+                            club: c.club,
+                            "14B": 0, "14G": 0, "16B": 0, "16G": 0,
+                            "18B": 0, "18G": 0, "20B": 0, "20G": 0,
+                            "MEN": 0, "WOMEN": 0, total: 0
+                        });
+                    }
+                    const agg = clubMap.get(c.club);
+                    ["14B", "14G", "16B", "16G", "18B", "18G", "20B", "20G", "MEN", "WOMEN"].forEach(k => {
+                        agg[k] += Number(c[k] || 0);
+                    });
+                    agg.total += Number(c.total || 0);
+                });
+            });
+
+            combinedRows.sort(compareResultsByAgeGroup);
+
+            const standings = Array.from(clubMap.values())
+                .sort((a, b) => b.total - a.total || a.club.localeCompare(b.club))
+                .map((item, idx) => ({ rank: String(idx + 1), ...item }));
+
+            return {
+                rows: combinedRows,
+                clubStandings: standings,
+                loadedAt: latestTime || Date.now()
+            };
+        }
+
         async function loadYearResults(year, forceBypass = false) {
-            const meta = YEAR_WORKSHEETS[year] || YEAR_WORKSHEETS["2026"];
+            const isAll = year === "ALL";
+            const meta = isAll
+                ? { year: "ALL", tab: "ALL WORKSHEETS", meet: "All Years Combined (2022–2027) • Sorted 14 to Men/Women" }
+                : (YEAR_WORKSHEETS[year] || YEAR_WORKSHEETS["2027"]);
             activeResultYear = meta.year;
 
             document.querySelectorAll(".res-year-pill").forEach(btn => {
-                const isSelected = btn.getAttribute("data-res-year") === meta.year;
-                btn.className = isSelected
+                const yrAttr = btn.getAttribute("data-res-year");
+                const isSelected = yrAttr === meta.year;
+                const extra = yrAttr === "2027" ? " inline-flex items-center gap-1" : "";
+                btn.className = (isSelected
                     ? "res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-emerald-600 text-white shadow-sm transition"
-                    : "res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition";
+                    : "res-year-pill px-3.5 py-1.5 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-emerald-50 transition") + extra;
             });
 
-            document.getElementById("res-year-heading").textContent = `${meta.year} Official Athletics Results — ${meta.meet}`;
-            document.getElementById("res-club-heading").textContent = `Club-Wise Point Table — ${meta.year}`;
+            document.getElementById("res-year-heading").textContent = isAll
+                ? `All Years Official Athletics Results (2022–2027) — Sorted 14 to Men/Women`
+                : `${meta.year} Official Athletics Results — ${meta.meet}`;
+            document.getElementById("res-club-heading").textContent = isAll
+                ? `Combined Club-Wise Point Table (2022–2027)`
+                : `Club-Wise Point Table — ${meta.year}`;
+
+            if (isAll) {
+                const hasAnyCached = ALL_YEARS.some(yr => yearDataCache[yr] && yearDataCache[yr].rows && yearDataCache[yr].rows.length);
+                if (hasAnyCached && !forceBypass) {
+                    renderLoadedYear("ALL");
+                    ensureAllYearsLoadedForCareer().then(() => {
+                        if (activeResultYear === "ALL") renderLoadedYear("ALL");
+                    });
+                    return;
+                }
+                document.getElementById("res-loading").classList.remove("hidden");
+                document.getElementById("res-loading-text").textContent = `Loading All Years Results (2022–2027) sorted by Age Group (14 to Men/Women)...`;
+                document.getElementById("res-error").classList.add("hidden");
+                document.getElementById("res-podium-view").classList.add("hidden");
+                document.getElementById("res-table-view").classList.add("hidden");
+                document.getElementById("res-club-view").classList.add("hidden");
+                document.getElementById("res-empty").classList.add("hidden");
+                await ensureAllYearsLoadedForCareer();
+                if (activeResultYear === "ALL") renderLoadedYear("ALL");
+                return;
+            }
 
             if (yearDataCache[meta.year] && !forceBypass) {
                 renderLoadedYear(meta.year);
                 ensureAllYearsLoadedForCareer().then(() => {
                     if (activeResultYear === meta.year) updateResViewVisibility();
                 });
-                if (Date.now() - (yearDataCache[meta.year].loadedAt || 0) > 120000) {
+                if (Date.now() - (yearDataCache[meta.year].loadedAt || 0) > AUTO_SYNC_INTERVAL_MS) {
                     syncYearFromSheet(meta, true);
                 }
                 return;
@@ -1789,21 +1938,25 @@
         }
 
         function forceSyncCurrentYear() {
-            const meta = YEAR_WORKSHEETS[activeResultYear] || YEAR_WORKSHEETS["2026"];
+            if (activeResultYear === "ALL") {
+                loadYearResults("ALL", true);
+                return;
+            }
+            const meta = YEAR_WORKSHEETS[activeResultYear] || YEAR_WORKSHEETS["2027"];
             syncYearFromSheet(meta, false);
         }
 
         function renderLoadedYear(year) {
-            const data = yearDataCache[year];
+            const data = year === "ALL" ? buildCombinedAllYearsData() : yearDataCache[year];
             if (!data) return;
 
             document.getElementById("res-loading").classList.add("hidden");
             document.getElementById("res-error").classList.add("hidden");
 
-            const timeStr = new Date(data.loadedAt || Date.now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-            document.getElementById("res-sync-badge").textContent = `Live Synced • ${timeStr}`;
+            const timeStr = new Date(data.loadedAt || Date.now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            document.getElementById("res-sync-badge").textContent = `Auto-Sync (2m) • ${timeStr}`;
 
-            const rows = data.rows || [];
+            const rows = (data.rows || []).slice().sort(compareResultsByAgeGroup);
             const standings = data.clubStandings || [];
 
             const uniqueEvents = new Set(rows.map(r => `${r.group}__${r.event}`));
@@ -1907,7 +2060,8 @@
 
             document.getElementById("resClearSearchBtn").classList.toggle("hidden", !q);
 
-            currentFilteredRows = allRows.filter(item => {
+            const sortedAllRows = allRows.slice().sort(compareResultsByAgeGroup);
+            currentFilteredRows = sortedAllRows.filter(item => {
                 if (grp !== "ALL" && item.group !== grp) return false;
                 if (ev !== "ALL" && item.event !== ev) return false;
                 if (club !== "ALL" && item.club !== club) return false;
@@ -2104,32 +2258,44 @@
         }
 
         function renderResClubTable() {
-            const data = yearDataCache[activeResultYear];
+            const data = activeResultYear === "ALL" ? buildCombinedAllYearsData() : yearDataCache[activeResultYear];
             const tbody = document.getElementById("res-club-tbody");
             if (!data || !tbody) return;
 
+            const allStandings = data.clubStandings || [];
+            const ageCols = ["14B", "14G", "16B", "16G", "18B", "18G", "20B", "20G", "MEN", "WOMEN"];
+            const maxByGroup = {};
+            ageCols.forEach(col => {
+                let maxVal = 0;
+                allStandings.forEach(row => {
+                    const v = Number(row[col] || 0);
+                    if (v > maxVal) maxVal = v;
+                });
+                maxByGroup[col] = maxVal;
+            });
+
             const q = (document.getElementById("resClubSearch").value || "").trim().toLowerCase();
-            const list = (data.clubStandings || []).filter(c => !q || c.club.toLowerCase().includes(q));
+            const list = allStandings.filter(c => !q || c.club.toLowerCase().includes(q));
 
             if (!list.length) {
                 tbody.innerHTML = `<tr><td colspan="13" class="py-6 text-center text-slate-500 font-semibold">No club point rows found.</td></tr>`;
                 return;
             }
 
+            const renderGroupCell = (c, col) => {
+                const val = Number(c[col] || 0);
+                const isHighest = val > 0 && val === maxByGroup[col];
+                if (isHighest) {
+                    return `<td class="py-2.5 px-2 text-center font-extrabold text-emerald-900 bg-amber-200/90 ring-1 ring-inset ring-amber-400">${val}</td>`;
+                }
+                return `<td class="py-2.5 px-2 text-center text-slate-700">${val}</td>`;
+            };
+
             tbody.innerHTML = list.map((c, idx) => `
                 <tr class="${idx < 3 ? "bg-amber-50/40" : "hover:bg-slate-50"} transition">
                     <td class="py-2.5 px-3 font-extrabold text-center text-slate-900">${escapeHtml(c.rank || String(idx + 1))}</td>
                     <td class="py-2.5 px-3 font-extrabold text-slate-900">${escapeHtml(c.club)}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["14B"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["14G"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["16B"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["16G"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["18B"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["18G"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["20B"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["20G"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["MEN"] || 0}</td>
-                    <td class="py-2.5 px-2 text-center text-slate-700">${c["WOMEN"] || 0}</td>
+                    ${ageCols.map(col => renderGroupCell(c, col)).join("")}
                     <td class="py-2.5 px-3 text-center font-extrabold text-saffron-700 bg-saffron-50/70">${c.total}</td>
                 </tr>
             `).join("");
@@ -2208,11 +2374,11 @@
             const bar = document.getElementById("reg-status-bar");
             if (!bar) return;
             if (syncing) {
-                bar.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing DSGA Registration Roster &amp; 2022–2026 Career Archive...</span>`;
+                bar.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>Syncing DSGA Registration Roster &amp; 2022–2027 Career Archive...</span>`;
                 return;
             }
             const loadedYears = ALL_YEARS.filter(y => yearDataCache[y] && yearDataCache[y].rows && yearDataCache[y].rows.length);
-            bar.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Roster Ready • <strong>${unifiedRegDirectory.length}</strong> Registered Athletes (${loadedYears.length}/5 Years Synced)</span>`;
+            bar.innerHTML = `<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>Live Roster Ready • <strong>${unifiedRegDirectory.length}</strong> Registered Athletes (${loadedYears.length}/6 Years Synced)</span>`;
         }
 
         async function initRegistrationTab(forceRefresh = false) {
@@ -2294,9 +2460,9 @@
                     <div class="w-12 h-12 mx-auto rounded-2xl bg-saffron-50 text-saffron-600 flex items-center justify-center text-xl">
                         <i class="fa-solid fa-id-card"></i>
                     </div>
-                    <p class="font-display text-base font-extrabold text-slate-900">Search Any Registered Athlete (2022 – 2026)</p>
+                    <p class="font-display text-base font-extrabold text-slate-900">Search Any Registered Athlete (2022 – 2027)</p>
                     <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-                        Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and open their complete <strong>2022–2026 Career View &amp; Printable Slip</strong>.
+                        Enter a player's <strong>Name</strong> or <strong>DSGA Registration Number</strong> above to view their registration card and open their complete <strong>2022–2027 Career View &amp; Printable Slip</strong>.
                     </p>
                 `;
                 emptyEl.classList.remove("hidden");
@@ -2387,7 +2553,7 @@
             const latestMeetRow = careerList[0] || null;
 
             const unifiedAthlete = {
-                year: latestMeetRow ? latestMeetRow.year : "2022–2026",
+                year: latestMeetRow ? latestMeetRow.year : "2022–2027",
                 meet: latestMeetRow ? latestMeetRow.meet : "Alipurduar District Sports & Games Association",
                 group: latestMeetRow ? latestMeetRow.group : (player.group || "Registered"),
                 event: latestMeetRow ? latestMeetRow.event : "Registered Athlete",
@@ -2407,7 +2573,7 @@
         }
 
         // =========================================================================
-        // ATHLETE VERIFICATION & COMPLETE 2022–2026 CAREER VIEW MODAL
+        // ATHLETE VERIFICATION & COMPLETE 2022–2027 CAREER VIEW MODAL
         // =========================================================================
         function buildCareerSectionHtml(item, careerRecords) {
             let gold = 0, silver = 0, bronze = 0;
@@ -2442,14 +2608,14 @@
                         </tr>
                     `;
                 }).join("")
-                : `<tr><td colspan="6" class="py-3 px-3 text-center text-xs text-slate-500">Registered in DSGA Master Roster (no podium rows recorded in 2022–2026).</td></tr>`;
+                : `<tr><td colspan="6" class="py-3 px-3 text-center text-xs text-slate-500">Registered in DSGA Master Roster (no podium rows recorded in 2022–2027).</td></tr>`;
 
             return `
                 <div class="space-y-2.5 pt-1">
                     <div class="flex items-center justify-between">
                         <h5 class="font-display text-xs sm:text-sm font-extrabold text-slate-900 uppercase tracking-wide flex items-center gap-1.5">
                             <i class="fa-solid fa-trophy text-saffron-500"></i>
-                            <span>Career Profile &amp; Achievements (2022 – 2026)</span>
+                            <span>Career Profile &amp; Achievements (2022 – 2027)</span>
                         </h5>
                         <span class="text-[11px] font-bold text-slate-500">Active: <strong class="text-slate-800">${escapeHtml(activeYearsText)}</strong></span>
                     </div>
@@ -2733,10 +2899,28 @@
             } else if (tabParam === "meet-2026-27" || tabParam === "meet") {
                 switchTab("meet-2026-27");
             } else if (tabParam === "results") {
-                openYearResult("2026");
+                openYearResult("2027");
             } else {
                 ensureMasterAndPhotos(false);
             }
+
+            // Auto-sync all results & roster every 2 minutes (120,000 ms)
+            setInterval(() => {
+                if (document.visibilityState === "visible") {
+                    ensureMasterAndPhotos(true).then(() => {
+                        return Promise.all(ALL_YEARS.map(yr => syncYearFromSheet(YEAR_WORKSHEETS[yr], true)));
+                    }).then(() => {
+                        const resTab = document.getElementById("tab-results");
+                        if (resTab && !resTab.classList.contains("hidden")) {
+                            if (activeResultYear === "ALL") {
+                                renderLoadedYear("ALL");
+                            } else if (yearDataCache[activeResultYear]) {
+                                renderLoadedYear(activeResultYear);
+                            }
+                        }
+                    });
+                }
+            }, AUTO_SYNC_INTERVAL_MS);
         });
     </script>
 </body>
