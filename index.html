@@ -1156,8 +1156,8 @@
         };
 
         const ALL_YEARS = ["2027", "2026", "2025", "2024", "2023", "2022"];
-        const AUTO_SYNC_INTERVAL_MS = 120000; // Auto-sync every 2 minutes
-        const CACHE_PREFIX = "dsga_unified_portal_v5_";
+        const AUTO_SYNC_INTERVAL_MS = 20000; // Real-time auto-sync every 20 seconds
+        const CACHE_PREFIX = "dsga_unified_portal_v6_";
         // =========================================================================
         // AGE GROUP ORDERING (14 -> 16 -> 18 -> 20 -> MEN -> WOMEN)
         // =========================================================================
@@ -1477,6 +1477,11 @@
 
                 metaLoaded = true;
                 rebuildUnifiedRegDirectory();
+                if (activeResultYear === "ALL") {
+                    renderLoadedYear("ALL");
+                } else if (yearDataCache[activeResultYear]) {
+                    renderLoadedYear(activeResultYear);
+                }
                 try {
                     localStorage.setItem(CACHE_PREFIX + "meta", JSON.stringify({
                         photoIndexMap,
@@ -1777,6 +1782,12 @@
                     }
 
                     const parsed = parseResultWorksheet(tableRes.table, meta);
+                    const prevSig = yearDataCache[meta.year]
+                        ? JSON.stringify({ r: yearDataCache[meta.year].rows, c: yearDataCache[meta.year].clubStandings })
+                        : "";
+                    const nextSig = JSON.stringify({ r: parsed.rows, c: parsed.clubStandings });
+                    const hasChanged = prevSig !== nextSig;
+
                     yearDataCache[meta.year] = {
                         rows: parsed.rows,
                         clubStandings: parsed.clubStandings,
@@ -1789,8 +1800,15 @@
                         localStorage.setItem(CACHE_PREFIX + meta.year, JSON.stringify(yearDataCache[meta.year]));
                     } catch (_) {}
 
-                    if (activeResultYear === meta.year && !silent) {
-                        renderLoadedYear(meta.year);
+                    const resTab = document.getElementById("tab-results");
+                    const isResTabVisible = resTab && !resTab.classList.contains("hidden");
+                    if (isResTabVisible && (activeResultYear === meta.year || activeResultYear === "ALL")) {
+                        if (!silent || hasChanged) {
+                            renderLoadedYear(activeResultYear, silent && hasChanged);
+                        } else {
+                            const timeStr = new Date(yearDataCache[meta.year].loadedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                            if (badge) badge.textContent = `Live Auto-Sync (20s) • ${timeStr}`;
+                        }
                     }
                 } finally {
                     delete yearSyncPromises[meta.year];
@@ -1922,12 +1940,11 @@
 
             if (yearDataCache[meta.year] && !forceBypass) {
                 renderLoadedYear(meta.year);
+                // Immediately check Google Sheet in background so any recent edit reflects within seconds
+                syncYearFromSheet(meta, true);
                 ensureAllYearsLoadedForCareer().then(() => {
                     if (activeResultYear === meta.year) updateResViewVisibility();
                 });
-                if (Date.now() - (yearDataCache[meta.year].loadedAt || 0) > AUTO_SYNC_INTERVAL_MS) {
-                    syncYearFromSheet(meta, true);
-                }
                 return;
             }
 
@@ -1946,7 +1963,7 @@
             syncYearFromSheet(meta, false);
         }
 
-        function renderLoadedYear(year) {
+        function renderLoadedYear(year, preserveFilters = false) {
             const data = year === "ALL" ? buildCombinedAllYearsData() : yearDataCache[year];
             if (!data) return;
 
@@ -1954,7 +1971,7 @@
             document.getElementById("res-error").classList.add("hidden");
 
             const timeStr = new Date(data.loadedAt || Date.now()).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-            document.getElementById("res-sync-badge").textContent = `Auto-Sync (2m) • ${timeStr}`;
+            document.getElementById("res-sync-badge").textContent = `Live Auto-Sync (20s) • ${timeStr}`;
 
             const rows = (data.rows || []).slice().sort(compareResultsByAgeGroup);
             const standings = data.clubStandings || [];
@@ -1974,7 +1991,28 @@
                 document.getElementById("res-stat-top-pts").textContent = "—";
             }
 
+            const prevGrp = preserveFilters ? document.getElementById("resGroupSelect").value : "ALL";
+            const prevEv = preserveFilters ? document.getElementById("resEventSelect").value : "ALL";
+            const prevClub = preserveFilters ? document.getElementById("resClubSelect").value : "ALL";
+
             populateResDropdowns(rows);
+
+            if (preserveFilters) {
+                const grpSel = document.getElementById("resGroupSelect");
+                if (Array.from(grpSel.options).some(o => o.value === prevGrp)) {
+                    grpSel.value = prevGrp;
+                    populateEventDropdown(rows, prevGrp);
+                }
+                const evSel = document.getElementById("resEventSelect");
+                if (Array.from(evSel.options).some(o => o.value === prevEv)) {
+                    evSel.value = prevEv;
+                }
+                const clubSel = document.getElementById("resClubSelect");
+                if (Array.from(clubSel.options).some(o => o.value === prevClub)) {
+                    clubSel.value = prevClub;
+                }
+            }
+
             applyResFilters();
             renderResClubTable();
         }
@@ -2007,7 +2045,7 @@
         }
 
         function onResGroupChange() {
-            const data = yearDataCache[activeResultYear];
+            const data = activeResultYear === "ALL" ? buildCombinedAllYearsData() : yearDataCache[activeResultYear];
             if (!data) return;
             const grp = document.getElementById("resGroupSelect").value;
             populateEventDropdown(data.rows || [], grp);
@@ -2038,7 +2076,7 @@
             document.getElementById("resSearchInput").value = "";
             document.getElementById("resClearSearchBtn").classList.add("hidden");
             document.getElementById("resGroupSelect").value = "ALL";
-            const data = yearDataCache[activeResultYear];
+            const data = activeResultYear === "ALL" ? buildCombinedAllYearsData() : yearDataCache[activeResultYear];
             if (data) populateEventDropdown(data.rows || [], "ALL");
             document.getElementById("resEventSelect").value = "ALL";
             document.getElementById("resClubSelect").value = "ALL";
@@ -2048,7 +2086,7 @@
         }
 
         function applyResFilters() {
-            const data = yearDataCache[activeResultYear];
+            const data = activeResultYear === "ALL" ? buildCombinedAllYearsData() : yearDataCache[activeResultYear];
             if (!data) return;
 
             const allRows = data.rows || [];
@@ -2666,8 +2704,9 @@
             openAthleteModalWithRecord(item);
         }
 
-        async function openAthleteModalWithRecord(item) {
+        async function openAthleteModalWithRecord(item, isLiveRefresh = false) {
             if (!item) return;
+            window._activeModalAthlete = item;
 
             document.getElementById("modal-meet-subtitle").textContent = `${item.meet}`;
             modalSearchTermForRegTab = (item.regKey && item.regNo && item.regNo !== "N/A") ? item.regNo : item.name;
@@ -2723,9 +2762,11 @@
             modal.classList.remove("hidden");
             modal.classList.add("flex");
 
-            await ensureAllYearsLoadedForCareer();
-            if (!modal.classList.contains("hidden")) {
-                renderModalBody(getWinnerCareerRecords(item));
+            if (!isLiveRefresh) {
+                await ensureAllYearsLoadedForCareer();
+                if (!modal.classList.contains("hidden")) {
+                    renderModalBody(getWinnerCareerRecords(item));
+                }
             }
         }
 
@@ -2740,6 +2781,7 @@
         }
 
         function closeAthleteModal() {
+            window._activeModalAthlete = null;
             document.body.classList.remove("printing-slip");
             const modal = document.getElementById("athlete-modal");
             modal.classList.add("hidden");
@@ -2804,7 +2846,7 @@
         }
 
         function openYearResult(year) {
-            const yr = YEAR_WORKSHEETS[year] ? year : "2026";
+            const yr = (year === "ALL" || YEAR_WORKSHEETS[year]) ? year : "2027";
             switchTab("results");
             loadYearResults(yr, false);
         }
@@ -2901,26 +2943,51 @@
             } else if (tabParam === "results") {
                 openYearResult("2027");
             } else {
-                ensureMasterAndPhotos(false);
+                // Immediately sync MASTER, PHOTO_INDEX, and all season worksheets in background
+                runLiveDatabaseSync();
             }
 
-            // Auto-sync all results & roster every 2 minutes (120,000 ms)
+            // Real-time auto-sync every 20 seconds + instant sync on tab focus / visibility return
+            let liveSyncInFlight = false;
+            async function runLiveDatabaseSync() {
+                if (liveSyncInFlight) return;
+                liveSyncInFlight = true;
+                try {
+                    await ensureMasterAndPhotos(true);
+                    await Promise.all(ALL_YEARS.map(yr => syncYearFromSheet(YEAR_WORKSHEETS[yr], true)));
+                    const resTab = document.getElementById("tab-results");
+                    if (resTab && !resTab.classList.contains("hidden")) {
+                        if (activeResultYear === "ALL") {
+                            renderLoadedYear("ALL", true);
+                        } else if (yearDataCache[activeResultYear]) {
+                            renderLoadedYear(activeResultYear, true);
+                        }
+                    }
+                    // Also refresh open athlete career modal if visible
+                    const modal = document.getElementById("athlete-modal");
+                    if (modal && !modal.classList.contains("hidden") && window._activeModalAthlete) {
+                        openAthleteModalWithRecord(window._activeModalAthlete, true);
+                    }
+                } finally {
+                    liveSyncInFlight = false;
+                }
+            }
+
             setInterval(() => {
                 if (document.visibilityState === "visible") {
-                    ensureMasterAndPhotos(true).then(() => {
-                        return Promise.all(ALL_YEARS.map(yr => syncYearFromSheet(YEAR_WORKSHEETS[yr], true)));
-                    }).then(() => {
-                        const resTab = document.getElementById("tab-results");
-                        if (resTab && !resTab.classList.contains("hidden")) {
-                            if (activeResultYear === "ALL") {
-                                renderLoadedYear("ALL");
-                            } else if (yearDataCache[activeResultYear]) {
-                                renderLoadedYear(activeResultYear);
-                            }
-                        }
-                    });
+                    runLiveDatabaseSync();
                 }
             }, AUTO_SYNC_INTERVAL_MS);
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") {
+                    runLiveDatabaseSync();
+                }
+            });
+
+            window.addEventListener("focus", () => {
+                runLiveDatabaseSync();
+            });
         });
     </script>
 </body>
