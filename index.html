@@ -1157,7 +1157,7 @@
 
         const ALL_YEARS = ["2027", "2026", "2025", "2024", "2023", "2022"];
         const AUTO_SYNC_INTERVAL_MS = 20000; // Real-time auto-sync every 20 seconds
-        const CACHE_PREFIX = "dsga_unified_portal_v7_";
+        const CACHE_PREFIX = "dsga_unified_portal_v12_";
         // =========================================================================
         // AGE GROUP ORDERING (14 -> 16 -> 18 -> 20 -> MEN -> WOMEN)
         // =========================================================================
@@ -1318,6 +1318,42 @@
             if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
             if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
             return "";
+        }
+
+        function getScoreCellText(cell) {
+            if (!cell) return "";
+            const fStr = (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : "";
+            const vStr = (cell.v !== undefined && cell.v !== null) ? String(cell.v).trim() : "";
+
+            // Prefer formatted text unless it looks like a raw Date(...) string or uninformative blank
+            if (fStr && !/^Date\(/i.test(fStr)) {
+                return fStr;
+            }
+
+            const raw = vStr || fStr;
+            if (!raw) return "";
+
+            // Google Sheets gviz serializes duration / time values as Date(1899,11,30,H,M,S) or Date(1899,11,30,H,M,S,ms)
+            const m = raw.match(/^Date\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?\s*\)/i);
+            if (m) {
+                const hrs = parseInt(m[4], 10) || 0;
+                const mins = parseInt(m[5], 10) || 0;
+                const secs = parseInt(m[6], 10) || 0;
+                const ms = m[7] ? parseInt(m[7], 10) : 0;
+                const frac = ms > 0 ? "." + String(ms).padStart(3, "0").replace(/0+$/, "") : "";
+                if (hrs > 0) {
+                    return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}${frac}`;
+                }
+                if (mins > 0) {
+                    return `${mins}:${String(secs).padStart(2, "0")}${frac}`;
+                }
+                if (secs > 0 || ms > 0) {
+                    return `${secs}${frac}`;
+                }
+                return "0:00";
+            }
+
+            return raw;
         }
 
         function formatDate(cell) {
@@ -1561,7 +1597,7 @@
             const eventCol = findCol(["EVENTS", "EVENT"], Math.max(0, groupCol));
             const rankCol = findCol(["RANK", "POS"], Math.max(0, eventCol));
             const bibCol = findCol(["BIB"], Math.max(0, eventCol));
-            const scoreCol = findCol(["SCORE", "TIMING", "DISTANCE", "PERFORMANCE"], Math.max(0, eventCol));
+            const scoreCol = findCol(["SCORE", "TIMING", "TIME", "DISTANCE", "HEIGHT", "MARK", "RESULT", "PERF"], Math.max(0, eventCol));
             const recordCol = findCol(["RECORD"], Math.max(0, eventCol));
             const nameCol = findCol(["NAME OF THE COMPETITOR", "COMPETITOR", "ATHLETE"], Math.max(0, eventCol));
             const dobCol = findCol(["DATE OF BIRTH", "DOB"], Math.max(0, eventCol));
@@ -1608,7 +1644,7 @@
                     const event = getCellText(rowCells[eventCol]);
                     const rankRaw = rankCol > -1 ? getCellText(rowCells[rankCol]) : "";
                     const bib = bibCol > -1 ? getCellText(rowCells[bibCol]) : "";
-                    const score = scoreCol > -1 ? getCellText(rowCells[scoreCol]) : "";
+                    const score = scoreCol > -1 ? getScoreCellText(rowCells[scoreCol]) : "";
                     const recordNote = recordCol > -1 ? getCellText(rowCells[recordCol]) : "";
                     const name = getCellText(rowCells[nameCol]);
                     const dob = dobCol > -1 ? formatDate(rowCells[dobCol]) : "N/A";
@@ -1647,6 +1683,18 @@
                             }
                         }
 
+                        let finalScore = (score && score.toUpperCase() !== "X") ? score : "—";
+                        // Convert raw Sheets serial day-fraction (e.g., 0.00214375 -> 3:05.22) for running events if unformatted
+                        const canonEvTmp = canonicalizeEventKey(event);
+                        if (!isFieldEvent(canonEvTmp, event) && /^0\.\d{4,}$/.test(finalScore)) {
+                            const totalSec = parseFloat(finalScore) * 86400;
+                            if (totalSec > 0 && totalSec < 86400) {
+                                const mins = Math.floor(totalSec / 60);
+                                const secs = (totalSec % 60).toFixed(2).replace(/\.00$/, "");
+                                finalScore = mins > 0 ? `${mins}:${secs.padStart(secs.includes(".") ? 5 : 2, "0")}` : secs;
+                            }
+                        }
+
                         const cleanClub = (club && club.toUpperCase() !== "X") ? club.replace(/\s+/g, " ").trim() : "—";
                         const masterInfo = regKey ? masterAthletesByReg[regKey] : null;
 
@@ -1657,7 +1705,7 @@
                             event: event.replace(/\s+/g, " ").trim(),
                             rank: rank || "—",
                             bib: (bib && bib.toUpperCase() !== "X") ? bib : "—",
-                            score: (score && score.toUpperCase() !== "X") ? score : "—",
+                            score: finalScore,
                             recordNote: (recordNote && recordNote.toUpperCase() !== "X") ? recordNote : "",
                             name: name.replace(/\s+/g, " ").trim(),
                             dob: (dob && dob !== "N/A") ? dob : ((masterInfo && masterInfo.dob) || "N/A"),
@@ -1812,12 +1860,17 @@
 
                     const resTab = document.getElementById("tab-results");
                     const isResTabVisible = resTab && !resTab.classList.contains("hidden");
-                    if (isResTabVisible && (activeResultYear === meta.year || activeResultYear === "ALL")) {
-                        if (!silent || hasChanged) {
-                            renderLoadedYear(activeResultYear, silent && hasChanged);
-                        } else {
-                            const timeStr = new Date(yearDataCache[meta.year].loadedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-                            if (badge) badge.textContent = `Live Auto-Sync (20s) • ${timeStr}`;
+                    if (isResTabVisible) {
+                        if (activeResultYear === meta.year || activeResultYear === "ALL") {
+                            if (!silent || hasChanged) {
+                                renderLoadedYear(activeResultYear, silent && hasChanged);
+                            } else {
+                                const timeStr = new Date(yearDataCache[meta.year].loadedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                                if (badge) badge.textContent = `Live Auto-Sync (20s) • ${timeStr}`;
+                            }
+                        } else if (hasChanged && activeResView === "podium") {
+                            // Re-render current year's podium headers so newly loaded cross-year records update immediately
+                            renderResPodiumView();
                         }
                     }
                 } finally {
@@ -2194,8 +2247,276 @@
             `;
         }
 
+
+        // =========================================================================
+        // EVENT RECORD CALCULATION ENGINE (ALL YEARS 2022–2027)
+        // =========================================================================
+        function canonicalizeGroupKey(groupStr) {
+            const g = String(groupStr || "").trim().toUpperCase().replace(/\s+/g, " ");
+            if (!g || g === "—") return "";
+            const isGirls = g.includes("GIRL") || /\b14G\b|\b16G\b|\b18G\b|\b20G\b/.test(g);
+            const isBoys = g.includes("BOY") || /\b14B\b|\b16B\b|\b18B\b|\b20B\b/.test(g);
+            if (g.includes("14")) return isGirls ? "14_GIRLS" : (isBoys ? "14_BOYS" : "14");
+            if (g.includes("16")) return isGirls ? "16_GIRLS" : (isBoys ? "16_BOYS" : "16");
+            if (g.includes("18")) return isGirls ? "18_GIRLS" : (isBoys ? "18_BOYS" : "18");
+            if (g.includes("20")) return isGirls ? "20_GIRLS" : (isBoys ? "20_BOYS" : "20");
+            if (g === "WOMEN" || (g.includes("WOMEN") && !g.includes("MEN"))) return "WOMEN";
+            if (g === "MEN" || g.includes("MEN")) return "MEN";
+            return g.replace(/[^A-Z0-9]/g, "");
+        }
+
+        function canonicalizeEventKey(eventStr) {
+            let e = String(eventStr || "").trim().toUpperCase();
+            if (!e || e === "—") return "";
+
+            // Remove commas inside numbers (e.g., 1,000M -> 1000M, 1,500M -> 1500M)
+            e = e.replace(/(\d),(\d)/g, "$1$2");
+
+            // Preserve triathlon variants cleanly
+            if (e.includes("TRIATHLON")) {
+                if (/TRIATHLON[\s\-]*A\b/.test(e)) return "TRIATHLON_A";
+                if (/TRIATHLON[\s\-]*B\b/.test(e)) return "TRIATHLON_B";
+                if (/TRIATHLON[\s\-]*C\b/.test(e)) return "TRIATHLON_C";
+                return e.replace(/[^A-Z0-9]+/g, "_");
+            }
+
+            // Normalize kilometer tokens (e.g., 1 KM, 1KM -> 1000M, 5 KM -> 5000M)
+            e = e.replace(/(\d+(?:\.\d+)?)\s*(?:KILOMETERS?|KILOMETRES?|KMS?|KM)\b/g, (_, num) => {
+                const meters = Math.round(parseFloat(num) * 1000);
+                return `${meters}M`;
+            });
+
+            // Normalize distance tokens (e.g., 1000 M, 1000 METERS, 1000MTS, 1000MT -> 1000M)
+            e = e.replace(/(\d+)\s*(?:METERS?|METRES?|MTS?|MT|M)\b/g, "$1M");
+
+            // Race walking variants (WALK, WALKING, RACE WALK, RACE WALKING, 1000M W, 1000M (W), etc.)
+            if (e.includes("WALK") || /\b\d+M\s*(?:\(\s*W\s*\)|W)\b/.test(e)) {
+                const distMatch = e.match(/(\d+M)/);
+                return distMatch ? `${distMatch[1]}_WALK` : "RACE_WALK";
+            }
+
+            // Hurdles / Relay variants
+            if (e.includes("HURDLE")) {
+                const distMatch = e.match(/(\d+M)/);
+                return distMatch ? `${distMatch[1]}_HURDLES` : "HURDLES";
+            }
+            if (e.includes("RELAY")) {
+                const distMatch = e.match(/(4\s*X\s*\d+M|\d+M)/);
+                return distMatch ? `${distMatch[1].replace(/\s+/g, "")}_RELAY` : "RELAY";
+            }
+
+            // Track running events: 1000M RUN = 1000M SPRINT = 1000M = 1000M RACE = 1000M. RUN = 1000M-RUN
+            const noParensTrack = e.replace(/\([^)]*\)/g, " ").replace(/[.\-_/]+/g, " ").replace(/\s+/g, " ").trim();
+            const trackDistMatch = noParensTrack.match(/^(\d+M)(?:\s+(?:RUN|RUNNING|SPRINT|DASH|RACE|FLAT|FINAL|HEATS?))?$/);
+            if (trackDistMatch) {
+                return trackDistMatch[1];
+            }
+
+            // Field & Throwing / Jumping events (strip trailing THROW / parenthetical specs)
+            const noParens = e.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+            if (noParens.includes("KIDS") && noParens.includes("JAVELIN")) return "KIDS_JAVELIN";
+            if (noParens.includes("JAVELIN")) return "JAVELIN";
+            if (noParens.includes("DISCUS")) return "DISCUS";
+            if (noParens.includes("SHOT") && noParens.includes("BACK")) return "SHOT_BACK_THROW";
+            if (noParens.includes("SHOT")) return "SHOT_PUT";
+            if (noParens.includes("HAMMER")) return "HAMMER";
+            if (noParens.includes("HIGH") && noParens.includes("JUMP")) return "HIGH_JUMP";
+            if (noParens.includes("LONG") && noParens.includes("JUMP")) return "LONG_JUMP";
+            if (noParens.includes("TRIPLE") && noParens.includes("JUMP")) return "TRIPLE_JUMP";
+            if (noParens.includes("POLE") && noParens.includes("VAULT")) return "POLE_VAULT";
+
+            return noParens.replace(/\bTHROW\b/g, "").replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+        }
+
+        function isFieldEvent(canonEvent, rawEvent) {
+            const c = `${canonEvent} ${String(rawEvent || "").toUpperCase()}`;
+            if (c.includes("TRIATHLON")) return true; // Triathlon uses highest points
+            const fieldKeywords = ["JUMP", "VAULT", "SHOT", "DISCUS", "JAVELIN", "HAMMER", "THROW"];
+            return fieldKeywords.some(kw => c.includes(kw));
+        }
+
+        function detectMeasurementMode(scoreStr, defaultIsField) {
+            const s = String(scoreStr || "").trim().toUpperCase();
+            if (!s) return defaultIsField ? "DISTANCE" : "TIME";
+
+            // Explicit time units: Sec / Seconds / S / Minutes / Min / Mins / : / ' / " / Date(...)
+            if (
+                /^DATE\(/i.test(s) ||
+                s.includes(":") ||
+                /\b(?:SECONDS?|SECS?|SEC|MINUTES?|MINS?|MIN)\b/i.test(s) ||
+                /\d\s*(?:SEC|MIN|S|'|")\b/i.test(s)
+            ) {
+                return "TIME";
+            }
+
+            // Explicit distance/height units: Meter / Meters / Metres / M / Mts / Mt / Cm (only when not a running event with 1m 05s)
+            if (
+                /\b(?:METERS?|METRES?|METER|MTS?|MT|CM)\b/i.test(s) ||
+                (defaultIsField && /\d\s*M\b/i.test(s))
+            ) {
+                return "DISTANCE";
+            }
+
+            return defaultIsField ? "DISTANCE" : "TIME";
+        }
+
+        function parsePerformanceValue(scoreStr, isField) {
+            if (!scoreStr) return null;
+            let s = String(scoreStr).trim().toUpperCase();
+            if (!s || s === "—" || s === "-" || s === "X" || s === "NT" || s === "DNS" || s === "DNF" || s === "DQ" || s === "NM") {
+                return null;
+            }
+
+            const mode = detectMeasurementMode(s, isField);
+
+            if (mode === "TIME") {
+                // Handle raw Date(1899,11,30,H,M,S,ms) duration string if ever passed directly
+                const dateDurMatch = s.match(/^DATE\(\d+,\d+,\d+,(\d+),(\d+),(\d+)(?:,(\d+))?\)/);
+                if (dateDurMatch) {
+                    const hrs = parseFloat(dateDurMatch[1]) || 0;
+                    const mins = parseFloat(dateDurMatch[2]) || 0;
+                    const secs = parseFloat(dateDurMatch[3]) || 0;
+                    const ms = dateDurMatch[4] ? parseFloat(dateDurMatch[4]) / 1000 : 0;
+                    const total = hrs * 3600 + mins * 60 + secs + ms;
+                    return total > 0 ? total : null;
+                }
+
+                // Strip trailing time unit words (Sec, Seconds, S, Min, Minutes, Mins)
+                const cleanTime = s.replace(/\s*(?:SECONDS?|SECS?|SEC|S|MINUTES?|MINS?|MIN)\.?$/i, "").trim();
+
+                // Support H:MM:SS.xx or MM:SS.xx (e.g., 1:05.22 = 1 Minute and 5.22 Seconds = 65.22s)
+                if (cleanTime.includes(":")) {
+                    const parts = cleanTime.split(":").map(p => p.replace(/[^0-9.]/g, ""));
+                    if (parts.some(p => p === "" || isNaN(Number(p)))) return null;
+                    if (parts.length === 2) {
+                        const mins = parseFloat(parts[0]);
+                        const secs = parseFloat(parts[1]);
+                        return mins * 60 + secs;
+                    } else if (parts.length === 3) {
+                        const p0 = parseFloat(parts[0]);
+                        const p1 = parseFloat(parts[1]);
+                        const p2 = parseFloat(parts[2]);
+                        // If entered as MM:SS:cc (e.g. 03:05:22 meaning 3 min 5.22 sec), treat p0 as minutes when p0 <= 30
+                        if (p0 > 0 && p0 <= 30 && !parts[2].includes(".") && p2 < 100) {
+                            return p0 * 60 + p1 + p2 / 100;
+                        }
+                        return p0 * 3600 + p1 * 60 + p2;
+                    }
+                    return null;
+                }
+
+                // Support formats like 3m05.22, 3 min 05.22 sec, 3 minutes 5.22 seconds, or 3'05.22" / 3'05"22
+                const minSecQuoteMatch = cleanTime.match(/^(\d+)\s*(?:M|MIN|MINS|MINUTES?|')\s*(\d+)(?:\s*(?:S|SEC|SECS|SECONDS?|")\s*(\d+))?(?:\.(\d+))?/);
+                if (minSecQuoteMatch) {
+                    const mins = parseFloat(minSecQuoteMatch[1]);
+                    const wholeSecs = parseFloat(minSecQuoteMatch[2]);
+                    const fracStr = minSecQuoteMatch[4] || minSecQuoteMatch[3] || "";
+                    const frac = fracStr ? parseFloat("0." + fracStr) : 0;
+                    return mins * 60 + wholeSecs + frac;
+                }
+
+                // Support explicit minutes-only values like "3 min" or "3.5 minutes"
+                if (/\b(?:MINUTES?|MINS?|MIN)\b/i.test(s) && !/\b(?:SECONDS?|SECS?|SEC|S)\b/i.test(s)) {
+                    const mOnly = cleanTime.match(/^(\d+(?:\.\d+)?)$/);
+                    if (mOnly) {
+                        const val = parseFloat(mOnly[1]);
+                        return isNaN(val) || val <= 0 ? null : val * 60;
+                    }
+                }
+
+                // Support dot-separated minutes.seconds.hundredths like 3.05.22
+                const twoDotMatch = cleanTime.match(/^(\d+)\.(\d{1,2})\.(\d{1,3})$/);
+                if (twoDotMatch) {
+                    const mins = parseFloat(twoDotMatch[1]);
+                    const secs = parseFloat(`${twoDotMatch[2]}.${twoDotMatch[3]}`);
+                    return mins * 60 + secs;
+                }
+
+                // Plain seconds (e.g., "11.45", "11.45 Sec", "11.45 Seconds", "65.22s")
+                const numMatch = cleanTime.match(/(\d+(?:\.\d+)?)/);
+                if (numMatch) {
+                    const val = parseFloat(numMatch[1]);
+                    return isNaN(val) || val <= 0 ? null : val;
+                }
+                return null;
+            } else {
+                // DISTANCE / HEIGHT / POINTS: highest value wins (Meter / Meters / Metres / M / Mts / Mt / Cm)
+                const cleanDist = s.replace(/\s*(?:METERS?|METRES?|METER|MTS?|MT|M|POINTS?|PTS?)\.?$/i, "").trim();
+
+                // Support compound meters + centimeters like "12m 45cm" or "12 Meter 45 Cm"
+                const mCmMatch = cleanDist.match(/^(\d+)\s*(?:METERS?|METRES?|METER|MTS?|MT|M)\s*(\d+(?:\.\d+)?)\s*(?:CM)?$/i);
+                if (mCmMatch) {
+                    return parseFloat(mCmMatch[1]) + parseFloat(mCmMatch[2]) / 100;
+                }
+
+                // Support centimeters-only values like "165 cm" -> 1.65m
+                if (/\bCM\b/i.test(s) && !/\b(?:METERS?|METRES?|METER|MTS?|MT|M)\b/i.test(s)) {
+                    const cmVal = parseFloat(cleanDist.replace(/[^0-9.]/g, ""));
+                    return isNaN(cmVal) || cmVal <= 0 ? null : cmVal / 100;
+                }
+
+                const numMatch = cleanDist.match(/(\d+(?:\.\d+)?)/);
+                if (numMatch) {
+                    const val = parseFloat(numMatch[1]);
+                    return isNaN(val) || val <= 0 ? null : val;
+                }
+                return null;
+            }
+        }
+
+        function computeEventRecordsMap() {
+            const recordsMap = new Map();
+
+            ALL_YEARS.forEach(yr => {
+                const cache = yearDataCache[yr];
+                if (!cache || !Array.isArray(cache.rows)) return;
+
+                cache.rows.forEach(item => {
+                    const gKey = canonicalizeGroupKey(item.group);
+                    const eKey = canonicalizeEventKey(item.event);
+                    if (!gKey || !eKey) return;
+
+                    const fieldFlag = isFieldEvent(eKey, item.event);
+                    const mode = detectMeasurementMode(item.score, fieldFlag);
+                    const isHigherBetter = mode === "DISTANCE";
+                    const numericVal = parsePerformanceValue(item.score, fieldFlag);
+                    if (numericVal === null) return;
+
+                    const mapKey = `${gKey}|||${eKey}`;
+                    const existing = recordsMap.get(mapKey);
+
+                    let isBetter = false;
+                    if (!existing) {
+                        isBetter = true;
+                    } else if (isHigherBetter) {
+                        // Distance / Height in Meter / Meters / M (and Triathlon pts): highest wins
+                        isBetter = numericVal > existing.numericVal;
+                    } else {
+                        // Time in Sec / Minutes / Min: lowest wins
+                        isBetter = numericVal < existing.numericVal;
+                    }
+
+                    if (isBetter) {
+                        recordsMap.set(mapKey, {
+                            numericVal,
+                            isField: isHigherBetter,
+                            score: item.score,
+                            name: item.name,
+                            year: item.year,
+                            club: item.club,
+                            group: item.group,
+                            event: item.event
+                        });
+                    }
+                });
+            });
+
+            return recordsMap;
+        }
+
         function renderResPodiumView() {
             const container = document.getElementById("res-podium-view");
+            const recordsMap = computeEventRecordsMap();
             const grouped = new Map();
 
             currentFilteredRows.forEach((item, idx) => {
@@ -2218,9 +2539,19 @@
                     : "bg-gradient-to-r from-athleticNavy to-slate-800";
                 const groupPillCls = isTrialEvent ? "bg-purple-500 text-white" : "bg-saffron-500 text-white";
                 const eventTitleCls = isTrialEvent ? "text-amber-200" : "text-white";
+
+                const recKey = `${canonicalizeGroupKey(bucket.group)}|||${canonicalizeEventKey(bucket.event)}`;
+                const rec = recordsMap.get(recKey);
+                const recordBadgeHtml = rec
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[11px] font-extrabold shadow-sm" title="Meet Record across 2022–2027">
+                        <i class="fa-solid fa-crown text-amber-300 text-[10px]"></i>
+                        <span>Record: <strong class="text-white">${escapeHtml(rec.score)}</strong> (${escapeHtml(rec.name)} • ${escapeHtml(rec.year)})</span>
+                       </span>`
+                    : "";
+
                 const rightBadgeHtml = isTrialEvent
-                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-300 text-purple-950 text-[11px] font-extrabold uppercase tracking-wide"><i class="fa-solid fa-flask"></i> TRIAL EVENT (No Points)</span>`
-                    : `<span class="text-[11px] text-slate-300 font-semibold">${activeResultYear} Official Podium</span>`;
+                    ? `<div class="flex flex-wrap items-center gap-2">${recordBadgeHtml}<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-300 text-purple-950 text-[11px] font-extrabold uppercase tracking-wide"><i class="fa-solid fa-flask"></i> TRIAL EVENT (No Points)</span></div>`
+                    : `<div class="flex flex-wrap items-center gap-2">${recordBadgeHtml}<span class="text-[11px] text-slate-300 font-semibold">${activeResultYear === "ALL" ? "All Years (2022–2027)" : activeResultYear} Official Podium</span></div>`;
 
                 html += `
                     <div class="bg-white rounded-2xl border ${cardBorderCls} shadow-sm overflow-hidden">
