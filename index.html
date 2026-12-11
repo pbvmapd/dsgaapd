@@ -1157,7 +1157,7 @@
 
         const ALL_YEARS = ["2027", "2026", "2025", "2024", "2023", "2022"];
         const AUTO_SYNC_INTERVAL_MS = 20000; // Real-time auto-sync every 20 seconds
-        const CACHE_PREFIX = "dsga_unified_portal_v6_";
+        const CACHE_PREFIX = "dsga_unified_portal_v7_";
         // =========================================================================
         // AGE GROUP ORDERING (14 -> 16 -> 18 -> 20 -> MEN -> WOMEN)
         // =========================================================================
@@ -1570,6 +1570,8 @@
             const photoCol = findCol(["PHOTO"], Math.max(0, eventCol));
             const clubCol = findCol(["NAME OF THE CLUB", "CLUB"], Math.max(0, nameCol > -1 ? nameCol : eventCol));
             const pointsCol = findCol(["POINT"], Math.max(0, clubCol > -1 ? clubCol : eventCol));
+            let remarksCol = findCol(["REMARK", "NOTE", "TRIAL"], Math.max(0, clubCol > -1 ? clubCol : eventCol));
+            if (remarksCol === -1) remarksCol = 13; // Default to Column N (0-based index 13)
 
             const clubTableSearchStart = pointsCol > -1 ? pointsCol + 1 : (clubCol > -1 ? clubCol + 1 : 12);
             const ctClubCol = findCol(["NAME OF THE CLUB", "CLUB"], clubTableSearchStart);
@@ -1615,6 +1617,8 @@
                     const rawPhoto = photoCol > -1 ? getCellText(rowCells[photoCol]) : "";
                     const club = clubCol > -1 ? getCellText(rowCells[clubCol]) : "";
                     const ptsRaw = pointsCol > -1 ? getCellText(rowCells[pointsCol]) : "";
+                    const remarksRaw = (remarksCol > -1 && rowCells[remarksCol] !== undefined) ? getCellText(rowCells[remarksCol]) : "";
+                    const isTrial = /\bTRIAL\b/i.test(remarksRaw);
 
                     const upperName = name.toUpperCase();
                     const upperGroup = group.toUpperCase();
@@ -1635,9 +1639,12 @@
                         }
 
                         const rank = normalizeRank(rankRaw);
-                        let points = parseFloat(ptsRaw);
-                        if (isNaN(points)) {
-                            points = rank === "1ST" ? 5 : (rank === "2ND" ? 3 : (rank === "3RD" ? 1 : 0));
+                        let points = 0;
+                        if (!isTrial) {
+                            points = parseFloat(ptsRaw);
+                            if (isNaN(points)) {
+                                points = rank === "1ST" ? 5 : (rank === "2ND" ? 3 : (rank === "3RD" ? 1 : 0));
+                            }
                         }
 
                         const cleanClub = (club && club.toUpperCase() !== "X") ? club.replace(/\s+/g, " ").trim() : "—";
@@ -1659,6 +1666,8 @@
                             regKey,
                             rawPhoto,
                             club: cleanClub,
+                            remarks: remarksRaw.trim(),
+                            isTrial,
                             points
                         });
                     }
@@ -1706,7 +1715,8 @@
                 }
             }
 
-            let finalClubStandings = sheetClubStandings;
+            const hasAnyTrial = parsedRows.some(r => r.isTrial);
+            let finalClubStandings = hasAnyTrial ? [] : sheetClubStandings;
             if (!finalClubStandings.length && parsedRows.length) {
                 const cMap = new Map();
                 parsedRows.forEach(item => {
@@ -2201,14 +2211,25 @@
 
             grouped.forEach(bucket => {
                 bucket.items.sort((a, b) => (rankOrder[a.rank] || 9) - (rankOrder[b.rank] || 9));
+                const isTrialEvent = bucket.items.some(it => it.isTrial);
+                const cardBorderCls = isTrialEvent ? "border-purple-300" : "border-saffron-200";
+                const headerBgCls = isTrialEvent
+                    ? "bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-800"
+                    : "bg-gradient-to-r from-athleticNavy to-slate-800";
+                const groupPillCls = isTrialEvent ? "bg-purple-500 text-white" : "bg-saffron-500 text-white";
+                const eventTitleCls = isTrialEvent ? "text-amber-200" : "text-white";
+                const rightBadgeHtml = isTrialEvent
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-300 text-purple-950 text-[11px] font-extrabold uppercase tracking-wide"><i class="fa-solid fa-flask"></i> TRIAL EVENT (No Points)</span>`
+                    : `<span class="text-[11px] text-slate-300 font-semibold">${activeResultYear} Official Podium</span>`;
+
                 html += `
-                    <div class="bg-white rounded-2xl border border-saffron-200 shadow-sm overflow-hidden">
-                        <div class="bg-gradient-to-r from-athleticNavy to-slate-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="bg-white rounded-2xl border ${cardBorderCls} shadow-sm overflow-hidden">
+                        <div class="${headerBgCls} text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 rounded-md bg-saffron-500 text-white text-[11px] font-extrabold uppercase">${escapeHtml(bucket.group)}</span>
-                                <h3 class="font-display text-sm sm:text-base font-extrabold">${escapeHtml(bucket.event)}</h3>
+                                <span class="px-2.5 py-0.5 rounded-md ${groupPillCls} text-[11px] font-extrabold uppercase">${escapeHtml(bucket.group)}</span>
+                                <h3 class="font-display text-sm sm:text-base font-extrabold ${eventTitleCls}">${escapeHtml(bucket.event)} ${isTrialEvent ? '<span class="ml-1.5 text-xs font-extrabold uppercase text-amber-300">[TRIAL]</span>' : ''}</h3>
                             </div>
-                            <span class="text-[11px] text-slate-300 font-semibold">${activeResultYear} Official Podium</span>
+                            ${rightBadgeHtml}
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
                             ${bucket.items.map(item => {
@@ -2267,9 +2288,12 @@
                 const careerList = getWinnerCareerRecords(item);
                 const countLabel = careerList.length > 0 ? ` (${careerList.length})` : "";
                 return `
-                    <tr class="hover:bg-saffron-50/40 transition">
+                    <tr class="${item.isTrial ? 'bg-purple-50/50 hover:bg-purple-50' : 'hover:bg-saffron-50/40'} transition">
                         <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(item.group)}</td>
-                        <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(item.event)}</td>
+                        <td class="py-2.5 px-3 font-extrabold whitespace-nowrap ${item.isTrial ? 'text-purple-700' : 'text-slate-900'}">
+                            ${escapeHtml(item.event)}
+                            ${item.isTrial ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800 border border-purple-300">TRIAL</span>' : ''}
+                        </td>
                         <td class="py-2.5 px-3 whitespace-nowrap">
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeCls}">${escapeHtml(item.rank)}</span>
                         </td>
@@ -2283,7 +2307,7 @@
                         <td class="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(item.regNo)}</td>
                         <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(item.club)}</td>
                         <td class="py-2.5 px-3 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(item.score)}</td>
-                        <td class="py-2.5 px-3 font-extrabold text-center text-slate-900">${item.points}</td>
+                        <td class="py-2.5 px-3 font-extrabold text-center ${item.isTrial ? 'text-purple-600 text-xs' : 'text-slate-900'}">${item.isTrial ? '—' : item.points}</td>
                         <td class="py-2.5 px-3 text-center whitespace-nowrap no-print">
                             <button type="button" onclick="openAthleteModal(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs shadow-sm transition">
                                 <i class="fa-solid fa-medal text-[10px]"></i>
@@ -2636,10 +2660,10 @@
                                 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-100 text-orange-900 border border-orange-300">🥉 3RD</span>`
                                 : `<span class="font-bold text-slate-700">${escapeHtml(r.rank)}</span>`));
                     return `
-                        <tr class="${isCurrentRow ? "bg-saffron-50/80 font-semibold" : "hover:bg-slate-50"}">
+                        <tr class="${r.isTrial ? "bg-purple-50/70" : (isCurrentRow ? "bg-saffron-50/80 font-semibold" : "hover:bg-slate-50")}">
                             <td class="py-2 px-2.5 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.year)}</td>
                             <td class="py-2 px-2.5 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(r.group)}</td>
-                            <td class="py-2 px-2.5 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(r.event)}</td>
+                            <td class="py-2 px-2.5 font-extrabold whitespace-nowrap ${r.isTrial ? "text-purple-700" : "text-slate-900"}">${escapeHtml(r.event)} ${r.isTrial ? '<span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-purple-100 text-purple-800 border border-purple-300">TRIAL</span>' : ''}</td>
                             <td class="py-2 px-2.5 whitespace-nowrap">${medalBadge}</td>
                             <td class="py-2 px-2.5 font-extrabold text-saffron-700 whitespace-nowrap">${escapeHtml(r.score)}</td>
                             <td class="py-2 px-2.5 text-slate-600 font-semibold">${escapeHtml(r.club)}</td>
