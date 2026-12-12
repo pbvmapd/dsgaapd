@@ -2543,9 +2543,9 @@
                 const recKey = `${canonicalizeGroupKey(bucket.group)}|||${canonicalizeEventKey(bucket.event)}`;
                 const rec = recordsMap.get(recKey);
                 const recordBadgeHtml = rec
-                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[11px] font-extrabold shadow-sm" title="Meet Record across 2022–2027">
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[11px] font-extrabold shadow-sm" title="DSGA Record across 2022–2027">
                         <i class="fa-solid fa-crown text-amber-300 text-[10px]"></i>
-                        <span>Record: <strong class="text-white">${escapeHtml(rec.score)}</strong> (${escapeHtml(rec.name)} • ${escapeHtml(rec.year)})</span>
+                        <span>DSGA Record: <strong class="text-white">${escapeHtml(rec.score)}</strong> (${escapeHtml(rec.name)} • ${escapeHtml(rec.year)})</span>
                        </span>`
                     : "";
 
