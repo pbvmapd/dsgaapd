@@ -127,8 +127,25 @@
             }
         }
     </script>
+    <style>
+        body.dsga-bg {
+            background-color: #0b1628;
+            background-image:
+                linear-gradient(180deg, rgba(11, 22, 40, 0.72) 0%, rgba(15, 23, 42, 0.62) 45%, rgba(248, 250, 252, 0.88) 100%),
+                url('dsga-banner-bg.png');
+            background-size: cover, cover;
+            background-position: center top, center center;
+            background-attachment: fixed, fixed;
+            background-repeat: no-repeat, no-repeat;
+        }
+        @media print {
+            body.dsga-bg {
+                background: #ffffff !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen pb-20 lg:pb-0">
+<body class="dsga-bg text-slate-800 antialiased selection:bg-saffron-500 selection:text-white flex flex-col min-h-screen pb-20 lg:pb-0">
 
     <!-- Top Official Affiliation Strip -->
     <div class="bg-athleticNavy text-slate-200 text-[10px] sm:text-xs py-1 px-3 sm:px-4 border-b border-saffron-500/40 no-print">
