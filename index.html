@@ -1068,7 +1068,6 @@
 
         const ALL_YEARS = ["2027", "2026", "2025", "2024", "2023", "2022"];
         const AUTO_SYNC_INTERVAL_MS = 20000; // Real-time auto-sync every 20 seconds
-        const CACHE_PREFIX = "dsga_unified_portal_v12_";
 
         // =========================================================================
         // AGE GROUP ORDERING (14 -> 16 -> 18 -> 20 -> MEN -> WOMEN)
@@ -1427,14 +1426,6 @@
                 } else if (yearDataCache[activeResultYear]) {
                     renderLoadedYear(activeResultYear);
                 }
-                try {
-                    localStorage.setItem(CACHE_PREFIX + "meta", JSON.stringify({
-                        photoIndexMap,
-                        masterPhotoMap,
-                        masterAthletesByReg,
-                        masterNameToRegs
-                    }));
-                } catch (_) {}
             })();
 
             try {
@@ -1442,31 +1433,6 @@
             } finally {
                 metaPromise = null;
             }
-        }
-
-        function hydrateAllFromLocalStorage() {
-            try {
-                const rawMeta = localStorage.getItem(CACHE_PREFIX + "meta");
-                if (rawMeta) {
-                    const parsed = JSON.parse(rawMeta);
-                    if (parsed) {
-                        photoIndexMap = parsed.photoIndexMap || {};
-                        masterPhotoMap = parsed.masterPhotoMap || {};
-                        masterAthletesByReg = parsed.masterAthletesByReg || {};
-                        masterNameToRegs = parsed.masterNameToRegs || {};
-                    }
-                }
-                ALL_YEARS.forEach(yr => {
-                    const cached = localStorage.getItem(CACHE_PREFIX + yr);
-                    if (cached) {
-                        const parsed = JSON.parse(cached);
-                        if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
-                            yearDataCache[yr] = parsed;
-                        }
-                    }
-                });
-                rebuildUnifiedRegDirectory();
-            } catch (_) {}
         }
 
         // =========================================================================
@@ -1762,9 +1728,6 @@
 
                     rebuildUnifiedRegDirectory();
 
-                    try {
-                        localStorage.setItem(CACHE_PREFIX + meta.year, JSON.stringify(yearDataCache[meta.year]));
-                    } catch (_) {}
 
                     const resTab = document.getElementById("tab-results");
                     const isResTabVisible = resTab && !resTab.classList.contains("hidden");
@@ -3088,8 +3051,6 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            hydrateAllFromLocalStorage();
-
             document.querySelectorAll(".tab-trigger[data-tab-target]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     switchTab(btn.getAttribute("data-tab-target"));
