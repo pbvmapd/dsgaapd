@@ -1546,7 +1546,7 @@
                     const club = clubCol > -1 ? getCellText(rowCells[clubCol]) : "";
                     const ptsRaw = pointsCol > -1 ? getCellText(rowCells[pointsCol]) : "";
                     const remarksRaw = (remarksCol > -1 && rowCells[remarksCol] !== undefined) ? getCellText(rowCells[remarksCol]) : "";
-                    const isTrial = /TRIAL/i.test(remarksRaw);
+                    const isTrial = /trial/i.test(String(remarksRaw || "").trim());
 
                     const upperName = name.toUpperCase();
                     const upperGroup = group.toUpperCase();
@@ -1654,8 +1654,26 @@
                 }
             }
 
-            const hasAnyTrial = parsedRows.some(r => r.isTrial);
-            let finalClubStandings = hasAnyTrial ? [] : sheetClubStandings;
+            // Propagate TRIAL flag to the entire event: if any row for (group + event) is marked TRIAL,
+            // zero out points for ALL rows in that event so no club ever receives points for it.
+            const trialEventKeys = new Set();
+            parsedRows.forEach(r => {
+                if (r.isTrial) {
+                    trialEventKeys.add(`${canonicalizeGroupKey(r.group)}|||${canonicalizeEventKey(r.event)}`);
+                }
+            });
+            if (trialEventKeys.size > 0) {
+                parsedRows.forEach(r => {
+                    const key = `${canonicalizeGroupKey(r.group)}|||${canonicalizeEventKey(r.event)}`;
+                    if (trialEventKeys.has(key)) {
+                        r.isTrial = true;
+                        r.points = 0;
+                    }
+                });
+            }
+
+            // Always recalculate club standings directly from parsedRows so TRIAL events NEVER award points
+            let finalClubStandings = [];
             if (!finalClubStandings.length && parsedRows.length) {
                 const cMap = new Map();
                 parsedRows.forEach(item => {
