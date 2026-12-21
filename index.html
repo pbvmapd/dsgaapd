@@ -32,6 +32,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
 
     <script>
         tailwind.config = {
@@ -60,97 +62,6 @@
             }
         }
     </script>
-    <style>
-        @page {
-            size: A4 portrait;
-            margin: 10mm;
-        }
-        @media print {
-            html, body {
-                background: #ffffff !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                height: auto !important;
-                min-height: 0 !important;
-                overflow: visible !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-
-            /* Single-Page Official Slip Print Mode */
-            body.printing-slip > *:not(#athlete-modal) {
-                display: none !important;
-            }
-            body.printing-slip #athlete-modal {
-                position: static !important;
-                inset: auto !important;
-                display: block !important;
-                background: #ffffff !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                width: 100% !important;
-                height: auto !important;
-                overflow: visible !important;
-            }
-            body.printing-slip #athlete-modal-card {
-                max-width: 100% !important;
-                width: 100% !important;
-                max-height: none !important;
-                height: auto !important;
-                overflow: visible !important;
-                box-shadow: none !important;
-                border: 2px solid #cbd5e1 !important;
-                border-radius: 14px !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-            }
-            body.printing-slip #athlete-modal-header {
-                position: static !important;
-                padding: 10px 14px !important;
-            }
-            body.printing-slip #athlete-modal-body {
-                padding: 12px 14px !important;
-            }
-            body.printing-slip .slip-compact-text {
-                font-size: 11px !important;
-                line-height: 1.35 !important;
-            }
-            body.printing-slip .slip-table th,
-            body.printing-slip .slip-table td {
-                padding: 4px 6px !important;
-                font-size: 10px !important;
-            }
-
-            /* Table Print Mode (when not printing single slip) */
-            body:not(.printing-slip) header,
-            body:not(.printing-slip) footer,
-            body:not(.printing-slip) #athlete-modal,
-            body:not(.printing-slip) #tab-home,
-            body:not(.printing-slip) #tab-meet-2026-27,
-            body:not(.printing-slip) #tab-registration,
-            body:not(.printing-slip) #res-podium-view,
-            body:not(.printing-slip) #res-club-view,
-            body:not(.printing-slip) #res-empty,
-            body:not(.printing-slip) #res-loading,
-            body:not(.printing-slip) #res-error {
-                display: none !important;
-            }
-            body:not(.printing-slip) main {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            body:not(.printing-slip) #print-area {
-                position: static !important;
-                width: 100% !important;
-                border: 1px solid #cbd5e1 !important;
-                box-shadow: none !important;
-            }
-        }
-    </style>
     <script>
         // Exact fallback SVG matching the Alipurduar District Sports & Games Association (ESTD. - 2014) emblem
         function applyLogoFallback(imgEl) {
@@ -1158,6 +1069,7 @@
         const ALL_YEARS = ["2027", "2026", "2025", "2024", "2023", "2022"];
         const AUTO_SYNC_INTERVAL_MS = 20000; // Real-time auto-sync every 20 seconds
         const CACHE_PREFIX = "dsga_unified_portal_v12_";
+
         // =========================================================================
         // AGE GROUP ORDERING (14 -> 16 -> 18 -> 20 -> MEN -> WOMEN)
         // =========================================================================
@@ -1165,8 +1077,8 @@
             const g = String(groupStr || "").trim().toUpperCase().replace(/\s+/g, " ");
             if (!g || g === "—") return 999;
 
-            const hasBoys = g.includes("BOY") || /\b14B\b|\b16B\b|\b18B\b|\b20B\b/.test(g);
-            const hasGirls = g.includes("GIRL") || /\b14G\b|\b16G\b|\b18G\b|\b20G\b/.test(g);
+            const hasBoys = g.includes("BOY") || /14B|16B|18B|20B/.test(g);
+            const hasGirls = g.includes("GIRL") || /14G|16G|18G|20G/.test(g);
 
             if (g.includes("14")) {
                 if (hasBoys && !hasGirls) return 10;
@@ -1220,7 +1132,6 @@
 
             return Number(b.year || 0) - Number(a.year || 0);
         }
-
 
         // Global caches
         let masterAthletesByReg = {};
@@ -1325,7 +1236,6 @@
             const fStr = (cell.f !== undefined && cell.f !== null) ? String(cell.f).trim() : "";
             const vStr = (cell.v !== undefined && cell.v !== null) ? String(cell.v).trim() : "";
 
-            // Prefer formatted text unless it looks like a raw Date(...) string or uninformative blank
             if (fStr && !/^Date\(/i.test(fStr)) {
                 return fStr;
             }
@@ -1333,7 +1243,6 @@
             const raw = vStr || fStr;
             if (!raw) return "";
 
-            // Google Sheets gviz serializes duration / time values as Date(1899,11,30,H,M,S) or Date(1899,11,30,H,M,S,ms)
             const m = raw.match(/^Date\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?\s*\)/i);
             if (m) {
                 const hrs = parseInt(m[4], 10) || 0;
@@ -1607,7 +1516,7 @@
             const clubCol = findCol(["NAME OF THE CLUB", "CLUB"], Math.max(0, nameCol > -1 ? nameCol : eventCol));
             const pointsCol = findCol(["POINT"], Math.max(0, clubCol > -1 ? clubCol : eventCol));
             let remarksCol = findCol(["REMARK", "NOTE", "TRIAL"], Math.max(0, clubCol > -1 ? clubCol : eventCol));
-            if (remarksCol === -1) remarksCol = 13; // Default to Column N (0-based index 13)
+            if (remarksCol === -1) remarksCol = 13;
 
             const clubTableSearchStart = pointsCol > -1 ? pointsCol + 1 : (clubCol > -1 ? clubCol + 1 : 12);
             const ctClubCol = findCol(["NAME OF THE CLUB", "CLUB"], clubTableSearchStart);
@@ -1654,7 +1563,7 @@
                     const club = clubCol > -1 ? getCellText(rowCells[clubCol]) : "";
                     const ptsRaw = pointsCol > -1 ? getCellText(rowCells[pointsCol]) : "";
                     const remarksRaw = (remarksCol > -1 && rowCells[remarksCol] !== undefined) ? getCellText(rowCells[remarksCol]) : "";
-                    const isTrial = /\bTRIAL\b/i.test(remarksRaw);
+                    const isTrial = /TRIAL/i.test(remarksRaw);
 
                     const upperName = name.toUpperCase();
                     const upperGroup = group.toUpperCase();
@@ -1684,7 +1593,6 @@
                         }
 
                         let finalScore = (score && score.toUpperCase() !== "X") ? score : "—";
-                        // Convert raw Sheets serial day-fraction (e.g., 0.00214375 -> 3:05.22) for running events if unformatted
                         const canonEvTmp = canonicalizeEventKey(event);
                         if (!isFieldEvent(canonEvTmp, event) && /^0\.\d{4,}$/.test(finalScore)) {
                             const totalSec = parseFloat(finalScore) * 86400;
@@ -1869,7 +1777,6 @@
                                 if (badge) badge.textContent = `Live Auto-Sync (20s) • ${timeStr}`;
                             }
                         } else if (hasChanged && activeResView === "podium") {
-                            // Re-render current year's podium headers so newly loaded cross-year records update immediately
                             renderResPodiumView();
                         }
                     }
@@ -2003,7 +1910,6 @@
 
             if (yearDataCache[meta.year] && !forceBypass) {
                 renderLoadedYear(meta.year);
-                // Immediately check Google Sheet in background so any recent edit reflects within seconds
                 syncYearFromSheet(meta, true);
                 ensureAllYearsLoadedForCareer().then(() => {
                     if (activeResultYear === meta.year) updateResViewVisibility();
@@ -2247,15 +2153,14 @@
             `;
         }
 
-
         // =========================================================================
         // EVENT RECORD CALCULATION ENGINE (ALL YEARS 2022–2027)
         // =========================================================================
         function canonicalizeGroupKey(groupStr) {
             const g = String(groupStr || "").trim().toUpperCase().replace(/\s+/g, " ");
             if (!g || g === "—") return "";
-            const isGirls = g.includes("GIRL") || /\b14G\b|\b16G\b|\b18G\b|\b20G\b/.test(g);
-            const isBoys = g.includes("BOY") || /\b14B\b|\b16B\b|\b18B\b|\b20B\b/.test(g);
+            const isGirls = g.includes("GIRL") || /14G|16G|18G|20G/.test(g);
+            const isBoys = g.includes("BOY") || /14B|16B|18B|20B/.test(g);
             if (g.includes("14")) return isGirls ? "14_GIRLS" : (isBoys ? "14_BOYS" : "14");
             if (g.includes("16")) return isGirls ? "16_GIRLS" : (isBoys ? "16_BOYS" : "16");
             if (g.includes("18")) return isGirls ? "18_GIRLS" : (isBoys ? "18_BOYS" : "18");
@@ -2269,33 +2174,27 @@
             let e = String(eventStr || "").trim().toUpperCase();
             if (!e || e === "—") return "";
 
-            // Remove commas inside numbers (e.g., 1,000M -> 1000M, 1,500M -> 1500M)
             e = e.replace(/(\d),(\d)/g, "$1$2");
 
-            // Preserve triathlon variants cleanly
             if (e.includes("TRIATHLON")) {
-                if (/TRIATHLON[\s\-]*A\b/.test(e)) return "TRIATHLON_A";
-                if (/TRIATHLON[\s\-]*B\b/.test(e)) return "TRIATHLON_B";
-                if (/TRIATHLON[\s\-]*C\b/.test(e)) return "TRIATHLON_C";
+                if (/TRIATHLON[\s\-]*A/.test(e)) return "TRIATHLON_A";
+                if (/TRIATHLON[\s\-]*B/.test(e)) return "TRIATHLON_B";
+                if (/TRIATHLON[\s\-]*C/.test(e)) return "TRIATHLON_C";
                 return e.replace(/[^A-Z0-9]+/g, "_");
             }
 
-            // Normalize kilometer tokens (e.g., 1 KM, 1KM -> 1000M, 5 KM -> 5000M)
-            e = e.replace(/(\d+(?:\.\d+)?)\s*(?:KILOMETERS?|KILOMETRES?|KMS?|KM)\b/g, (_, num) => {
+            e = e.replace(/(\d+(?:\.\d+)?)\s*(?:KILOMETERS?|KILOMETRES?|KMS?|KM)/g, (_, num) => {
                 const meters = Math.round(parseFloat(num) * 1000);
                 return `${meters}M`;
             });
 
-            // Normalize distance tokens (e.g., 1000 M, 1000 METERS, 1000MTS, 1000MT -> 1000M)
-            e = e.replace(/(\d+)\s*(?:METERS?|METRES?|MTS?|MT|M)\b/g, "$1M");
+            e = e.replace(/(\d+)\s*(?:METERS?|METRES?|METER|MTS?|MT|M)/g, "$1M");
 
-            // Race walking variants (WALK, WALKING, RACE WALK, RACE WALKING, 1000M W, 1000M (W), etc.)
-            if (e.includes("WALK") || /\b\d+M\s*(?:\(\s*W\s*\)|W)\b/.test(e)) {
+            if (e.includes("WALK") || /\d+M\s*(?:\(\s*W\s*\)|W)/.test(e)) {
                 const distMatch = e.match(/(\d+M)/);
                 return distMatch ? `${distMatch[1]}_WALK` : "RACE_WALK";
             }
 
-            // Hurdles / Relay variants
             if (e.includes("HURDLE")) {
                 const distMatch = e.match(/(\d+M)/);
                 return distMatch ? `${distMatch[1]}_HURDLES` : "HURDLES";
@@ -2305,14 +2204,12 @@
                 return distMatch ? `${distMatch[1].replace(/\s+/g, "")}_RELAY` : "RELAY";
             }
 
-            // Track running events: 1000M RUN = 1000M SPRINT = 1000M = 1000M RACE = 1000M. RUN = 1000M-RUN
             const noParensTrack = e.replace(/\([^)]*\)/g, " ").replace(/[.\-_/]+/g, " ").replace(/\s+/g, " ").trim();
             const trackDistMatch = noParensTrack.match(/^(\d+M)(?:\s+(?:RUN|RUNNING|SPRINT|DASH|RACE|FLAT|FINAL|HEATS?))?$/);
             if (trackDistMatch) {
                 return trackDistMatch[1];
             }
 
-            // Field & Throwing / Jumping events (strip trailing THROW / parenthetical specs)
             const noParens = e.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
             if (noParens.includes("KIDS") && noParens.includes("JAVELIN")) return "KIDS_JAVELIN";
             if (noParens.includes("JAVELIN")) return "JAVELIN";
@@ -2325,12 +2222,12 @@
             if (noParens.includes("TRIPLE") && noParens.includes("JUMP")) return "TRIPLE_JUMP";
             if (noParens.includes("POLE") && noParens.includes("VAULT")) return "POLE_VAULT";
 
-            return noParens.replace(/\bTHROW\b/g, "").replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+            return noParens.replace(/THROW/g, "").replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
         }
 
         function isFieldEvent(canonEvent, rawEvent) {
             const c = `${canonEvent} ${String(rawEvent || "").toUpperCase()}`;
-            if (c.includes("TRIATHLON")) return true; // Triathlon uses highest points
+            if (c.includes("TRIATHLON")) return true;
             const fieldKeywords = ["JUMP", "VAULT", "SHOT", "DISCUS", "JAVELIN", "HAMMER", "THROW"];
             return fieldKeywords.some(kw => c.includes(kw));
         }
@@ -2339,20 +2236,18 @@
             const s = String(scoreStr || "").trim().toUpperCase();
             if (!s) return defaultIsField ? "DISTANCE" : "TIME";
 
-            // Explicit time units: Sec / Seconds / S / Minutes / Min / Mins / : / ' / " / Date(...)
             if (
                 /^DATE\(/i.test(s) ||
                 s.includes(":") ||
-                /\b(?:SECONDS?|SECS?|SEC|MINUTES?|MINS?|MIN)\b/i.test(s) ||
-                /\d\s*(?:SEC|MIN|S|'|")\b/i.test(s)
+                /(?:SECONDS?|SECS?|SEC|MINUTES?|MINS?|MIN)/i.test(s) ||
+                /\d\s*(?:SEC|MIN|S|'|")/i.test(s)
             ) {
                 return "TIME";
             }
 
-            // Explicit distance/height units: Meter / Meters / Metres / M / Mts / Mt / Cm (only when not a running event with 1m 05s)
             if (
-                /\b(?:METERS?|METRES?|METER|MTS?|MT|CM)\b/i.test(s) ||
-                (defaultIsField && /\d\s*M\b/i.test(s))
+                /(?:METERS?|METRES?|METER|MTS?|MT|CM)/i.test(s) ||
+                (defaultIsField && /\d\s*M/i.test(s))
             ) {
                 return "DISTANCE";
             }
@@ -2370,7 +2265,6 @@
             const mode = detectMeasurementMode(s, isField);
 
             if (mode === "TIME") {
-                // Handle raw Date(1899,11,30,H,M,S,ms) duration string if ever passed directly
                 const dateDurMatch = s.match(/^DATE\(\d+,\d+,\d+,(\d+),(\d+),(\d+)(?:,(\d+))?\)/);
                 if (dateDurMatch) {
                     const hrs = parseFloat(dateDurMatch[1]) || 0;
@@ -2381,10 +2275,8 @@
                     return total > 0 ? total : null;
                 }
 
-                // Strip trailing time unit words (Sec, Seconds, S, Min, Minutes, Mins)
                 const cleanTime = s.replace(/\s*(?:SECONDS?|SECS?|SEC|S|MINUTES?|MINS?|MIN)\.?$/i, "").trim();
 
-                // Support H:MM:SS.xx or MM:SS.xx (e.g., 1:05.22 = 1 Minute and 5.22 Seconds = 65.22s)
                 if (cleanTime.includes(":")) {
                     const parts = cleanTime.split(":").map(p => p.replace(/[^0-9.]/g, ""));
                     if (parts.some(p => p === "" || isNaN(Number(p)))) return null;
@@ -2396,7 +2288,6 @@
                         const p0 = parseFloat(parts[0]);
                         const p1 = parseFloat(parts[1]);
                         const p2 = parseFloat(parts[2]);
-                        // If entered as MM:SS:cc (e.g. 03:05:22 meaning 3 min 5.22 sec), treat p0 as minutes when p0 <= 30
                         if (p0 > 0 && p0 <= 30 && !parts[2].includes(".") && p2 < 100) {
                             return p0 * 60 + p1 + p2 / 100;
                         }
@@ -2405,7 +2296,6 @@
                     return null;
                 }
 
-                // Support formats like 3m05.22, 3 min 05.22 sec, 3 minutes 5.22 seconds, or 3'05.22" / 3'05"22
                 const minSecQuoteMatch = cleanTime.match(/^(\d+)\s*(?:M|MIN|MINS|MINUTES?|')\s*(\d+)(?:\s*(?:S|SEC|SECS|SECONDS?|")\s*(\d+))?(?:\.(\d+))?/);
                 if (minSecQuoteMatch) {
                     const mins = parseFloat(minSecQuoteMatch[1]);
@@ -2415,8 +2305,7 @@
                     return mins * 60 + wholeSecs + frac;
                 }
 
-                // Support explicit minutes-only values like "3 min" or "3.5 minutes"
-                if (/\b(?:MINUTES?|MINS?|MIN)\b/i.test(s) && !/\b(?:SECONDS?|SECS?|SEC|S)\b/i.test(s)) {
+                if (/(?:MINUTES?|MINS?|MIN)/i.test(s) && !/(?:SECONDS?|SECS?|SEC|S)/i.test(s)) {
                     const mOnly = cleanTime.match(/^(\d+(?:\.\d+)?)$/);
                     if (mOnly) {
                         const val = parseFloat(mOnly[1]);
@@ -2424,7 +2313,6 @@
                     }
                 }
 
-                // Support dot-separated minutes.seconds.hundredths like 3.05.22
                 const twoDotMatch = cleanTime.match(/^(\d+)\.(\d{1,2})\.(\d{1,3})$/);
                 if (twoDotMatch) {
                     const mins = parseFloat(twoDotMatch[1]);
@@ -2432,7 +2320,6 @@
                     return mins * 60 + secs;
                 }
 
-                // Plain seconds (e.g., "11.45", "11.45 Sec", "11.45 Seconds", "65.22s")
                 const numMatch = cleanTime.match(/(\d+(?:\.\d+)?)/);
                 if (numMatch) {
                     const val = parseFloat(numMatch[1]);
@@ -2440,17 +2327,14 @@
                 }
                 return null;
             } else {
-                // DISTANCE / HEIGHT / POINTS: highest value wins (Meter / Meters / Metres / M / Mts / Mt / Cm)
                 const cleanDist = s.replace(/\s*(?:METERS?|METRES?|METER|MTS?|MT|M|POINTS?|PTS?)\.?$/i, "").trim();
 
-                // Support compound meters + centimeters like "12m 45cm" or "12 Meter 45 Cm"
                 const mCmMatch = cleanDist.match(/^(\d+)\s*(?:METERS?|METRES?|METER|MTS?|MT|M)\s*(\d+(?:\.\d+)?)\s*(?:CM)?$/i);
                 if (mCmMatch) {
                     return parseFloat(mCmMatch[1]) + parseFloat(mCmMatch[2]) / 100;
                 }
 
-                // Support centimeters-only values like "165 cm" -> 1.65m
-                if (/\bCM\b/i.test(s) && !/\b(?:METERS?|METRES?|METER|MTS?|MT|M)\b/i.test(s)) {
+                if (/CM/i.test(s) && !/(?:METERS?|METRES?|METER|MTS?|MT|M)/i.test(s)) {
                     const cmVal = parseFloat(cleanDist.replace(/[^0-9.]/g, ""));
                     return isNaN(cmVal) || cmVal <= 0 ? null : cmVal / 100;
                 }
@@ -2489,10 +2373,8 @@
                     if (!existing) {
                         isBetter = true;
                     } else if (isHigherBetter) {
-                        // Distance / Height in Meter / Meters / M (and Triathlon pts): highest wins
                         isBetter = numericVal > existing.numericVal;
                     } else {
-                        // Time in Sec / Minutes / Min: lowest wins
                         isBetter = numericVal < existing.numericVal;
                     }
 
@@ -2807,7 +2689,6 @@
             const queryLower = normalizeName(trimmed);
             const tokens = queryLower.split(" ").filter(Boolean);
 
-            // 1. Exact Reg No match takes top priority
             if (regKey) {
                 const exactReg = unifiedRegDirectory.find(a => a.hasRealReg && a.regKey === regKey);
                 if (exactReg) return [exactReg];
@@ -3298,7 +3179,6 @@
             } else if (tabParam === "results") {
                 openYearResult("2027");
             } else {
-                // Immediately sync MASTER, PHOTO_INDEX, and all season worksheets in background
                 runLiveDatabaseSync();
             }
 
@@ -3318,7 +3198,6 @@
                             renderLoadedYear(activeResultYear, true);
                         }
                     }
-                    // Also refresh open athlete career modal if visible
                     const modal = document.getElementById("athlete-modal");
                     if (modal && !modal.classList.contains("hidden") && window._activeModalAthlete) {
                         openAthleteModalWithRecord(window._activeModalAthlete, true);
