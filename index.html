@@ -1404,25 +1404,29 @@
                     const mPhotos = {};
                     (masterRes.table.rows || []).forEach(row => {
                         const c = row.c || [];
-                        const club = getCellText(c[1]);
-                        const group = getCellText(c[2]);
-                        const name = getCellText(c[3]);
-                        const regNo = getCellText(c[4]);
-                        const father = getCellText(c[5]);
-                        const dob = formatDate(c[6]);
-                        const photoVal = getCellText(c[8]);
+                        const sn = getCellText(c[0]);       // A = S/N
+                        const regNo = getCellText(c[3]);    // D = REG NO
+                        const club = getCellText(c[4]);     // E = NAME OF THE CLUB
+                        const group = getCellText(c[5]);    // F = GROUP
+                        const name = getCellText(c[6]);     // G = NAME OF COMPETITORS
+                        const father = getCellText(c[7]);   // H = FATHERS NAME
+                        const dob = formatDate(c[8]);       // I = DATE OF BIRTH
+                        const events = getCellText(c[9]);   // J = EVENTS
+                        const photoVal = getCellText(c[10]); // K = PHOTO
 
                         const key = normalizeReg(regNo);
-                        if (!key || !name || name.toUpperCase() === "NAME OF THE COMPETITORS") return;
+                        if (!key || !name || name.toUpperCase() === "NAME OF THE COMPETITORS" || name.toUpperCase() === "NAME OF COMPETITORS") return;
 
                         if (photoVal) mPhotos[key] = photoVal;
                         athMap[key] = {
+                            sn: sn || "",
                             club: club || "N/A",
                             group: group || "N/A",
                             name,
                             regNo,
                             father: father || "N/A",
-                            dob
+                            dob,
+                            events: events || ""
                         };
                         const nKey = normalizeName(name);
                         if (!nMap[nKey]) nMap[nKey] = [];
